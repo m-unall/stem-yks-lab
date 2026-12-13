@@ -6,403 +6,412 @@
   <title>Global STEM Simulation Lab</title>
   <style>
     :root {
-      --bg: #080d18;
-      --card: #10182b;
-      --card-2: #17233e;
-      --text: #f1f5f9;
+      --bg: #070c17;
+      --surface: #0e1628;
+      --surface-2: #15213b;
+      --text: #f8fafc;
       --muted: #94a3b8;
-      --accent: #22d3ee;
-      --accent-2: #a78bfa;
-      --ok: #34d399;
-      --warn: #fbbf24;
+      --cyan: #22d3ee;
+      --violet: #a78bfa;
+      --emerald: #34d399;
+      --amber: #fbbf24;
+      --rose: #fb7185;
       --border: rgba(255,255,255,0.1);
     }
-    * { box-sizing: border-box; margin: 0; padding: 0; font-family: system-ui, -apple-system, sans-serif; }
-    body { background: var(--bg); color: var(--text); min-height: 100vh; padding: 14px; }
-    header { max-width: 1180px; margin: 0 auto 16px; display: flex; flex-wrap: wrap; gap: 12px; justify-content: space-between; align-items: center; }
-    h1 { font-size: 1.35rem; background: linear-gradient(90deg, var(--accent), var(--accent-2)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
-    .sub { font-size: 0.84rem; color: var(--muted); }
-    .filters { display: flex; flex-wrap: wrap; gap: 8px; max-width: 1180px; margin: 0 auto 14px; }
-    button, input {
-      background: var(--card); color: var(--text); border: 1px solid var(--border);
-      padding: 8px 13px; border-radius: 10px; font-size: 0.86rem; cursor: pointer; transition: 0.15s;
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; }
+    body {
+      background: radial-gradient(circle at 15% 0%, rgba(34,211,238,0.08), transparent 45%),
+                  radial-gradient(circle at 85% 10%, rgba(167,139,250,0.09), transparent 45%),
+                  var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      padding: 14px;
     }
-    button:hover { border-color: rgba(34,211,238,0.45); }
-    button.active { background: var(--accent); color: #041018; font-weight: 700; border-color: transparent; }
-    input { flex: 1; min-width: 190px; cursor: text; }
-    .grid { max-width: 1180px; margin: 0 auto 18px; display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 10px; }
-    .topic-card { background: var(--card); border: 1px solid var(--border); border-radius: 13px; padding: 12px; transition: 0.18s; }
-    .topic-card:hover, .topic-card.selected { border-color: var(--accent); background: var(--card-2); transform: translateY(-1px); }
-    .badge { display: inline-block; font-size: 0.7rem; font-weight: 700; padding: 2px 8px; border-radius: 999px; background: rgba(34,211,238,0.14); color: var(--accent); margin-bottom: 5px; }
-    .topic-card h3 { font-size: 0.96rem; margin-bottom: 3px; }
-    .topic-card p { font-size: 0.79rem; color: var(--muted); line-height: 1.35; }
-    .stage { max-width: 1180px; margin: 0 auto; background: var(--card); border: 1px solid var(--border); border-radius: 16px; padding: 16px; }
-    .stage-top { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 10px; align-items: center; margin-bottom: 12px; }
-    canvas { width: 100%; height: 320px; background: #060a13; border-radius: 12px; border: 1px solid var(--border); display: block; }
-    .controls { display: flex; flex-wrap: wrap; gap: 16px; align-items: center; margin-top: 14px; }
-    label { font-size: 0.86rem; color: var(--muted); display: flex; align-items: center; gap: 8px; background: rgba(255,255,255,0.03); padding: 7px 11px; border-radius: 10px; border: 1px solid var(--border); }
-    .val-pill { color: var(--text); font-weight: 700; min-width: 34px; text-align: right; }
-    .info-box { margin-top: 12px; padding: 12px 14px; border-radius: 12px; background: rgba(255,255,255,0.04); font-size: 0.88rem; line-height: 1.55; }
+    .wrap { max-width: 1220px; margin: 0 auto; }
+    header {
+      display: flex; flex-wrap: wrap; gap: 12px; justify-content: space-between; align-items: center;
+      margin-bottom: 16px; padding: 14px 16px; background: rgba(14,22,40,0.85);
+      border: 1px solid var(--border); border-radius: 16px; backdrop-filter: blur(10px);
+    }
+    h1 {
+      font-size: 1.38rem; letter-spacing: -0.02em;
+      background: linear-gradient(90deg, var(--cyan), var(--violet), var(--emerald));
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+    }
+    .sub { font-size: 0.84rem; color: var(--muted); margin-top: 2px; }
+    .top-actions { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+    button, input {
+      background: var(--surface); color: var(--text); border: 1px solid var(--border);
+      padding: 8px 13px; border-radius: 10px; font-size: 0.85rem; cursor: pointer; transition: 0.15s ease;
+    }
+    button:hover { border-color: rgba(34,211,238,0.5); transform: translateY(-1px); }
+    button.active { background: linear-gradient(90deg, var(--cyan), #38bdf8); color: #031018; font-weight: 700; border-color: transparent; }
+    .lang-btn { font-weight: 700; border-color: rgba(167,139,250,0.45); background: rgba(167,139,250,0.14); }
+    .toolbar { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; }
+    input { flex: 1; min-width: 210px; cursor: text; background: var(--surface); }
+    input:focus { outline: none; border-color: var(--cyan); }
+    .grid {
+      display: grid; grid-template-columns: repeat(auto-fill, minmax(225px, 1fr));
+      gap: 10px; margin-bottom: 18px;
+    }
+    .card {
+      background: var(--surface); border: 1px solid var(--border); border-radius: 14px;
+      padding: 12px 13px; transition: 0.16s ease; cursor: pointer;
+    }
+    .card:hover { border-color: rgba(34,211,238,0.45); background: var(--surface-2); }
+    .card.selected { border-color: var(--cyan); background: linear-gradient(180deg, rgba(34,211,238,0.11), var(--surface-2)); box-shadow: 0 0 0 1px rgba(34,211,238,0.25); }
+    .badge {
+      display: inline-block; font-size: 0.68rem; font-weight: 800; letter-spacing: 0.04em;
+      padding: 2px 8px; border-radius: 999px; margin-bottom: 6px;
+    }
+    .b-Physics { background: rgba(34,211,238,0.15); color: var(--cyan); }
+    .b-Chemistry { background: rgba(167,139,250,0.16); color: var(--violet); }
+    .b-Biology { background: rgba(52,211,153,0.15); color: var(--emerald); }
+    .b-Math { background: rgba(251,191,36,0.15); color: var(--amber); }
+    .card h3 { font-size: 0.96rem; margin-bottom: 4px; }
+    .card p { font-size: 0.78rem; color: var(--muted); line-height: 1.38; }
+
+    .lab {
+      background: var(--surface); border: 1px solid var(--border); border-radius: 18px; padding: 16px;
+    }
+    .lab-head {
+      display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center;
+      gap: 10px; margin-bottom: 12px;
+    }
+    .lab-title-row { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+    .readout {
+      font-size: 0.86rem; font-weight: 700; color: var(--cyan);
+      background: rgba(34,211,238,0.09); border: 1px solid rgba(34,211,238,0.24);
+      padding: 6px 11px; border-radius: 999px;
+    }
+    canvas {
+      width: 100%; height: 340px; background: #050912;
+      border-radius: 14px; border: 1px solid var(--border); display: block;
+    }
+    .subbar {
+      display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center;
+      gap: 10px; margin-top: 12px;
+    }
+    .presets { display: flex; flex-wrap: wrap; gap: 7px; align-items: center; }
+    .preset-btn { padding: 6px 11px; font-size: 0.8rem; background: var(--surface-2); }
+    .preset-btn:hover { border-color: var(--violet); }
+    .sim-actions { display: flex; gap: 7px; }
+    .controls { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 10px; margin-top: 12px; }
+    .slider-box {
+      background: rgba(255,255,255,0.03); border: 1px solid var(--border);
+      border-radius: 12px; padding: 10px 12px; display: flex; flex-direction: column; gap: 6px;
+    }
+    .slider-top { display: flex; justify-content: space-between; font-size: 0.84rem; color: var(--muted); }
+    .slider-val { color: var(--text); font-weight: 700; }
+    input[type="range"] { width: 100%; padding: 0; accent-color: var(--cyan); cursor: pointer; background: transparent; border: none; }
+
+    .panels { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 10px; margin-top: 12px; }
+    .info-panel, .mission-panel {
+      padding: 12px 14px; border-radius: 12px; border: 1px solid var(--border);
+      background: rgba(255,255,255,0.03); font-size: 0.86rem; line-height: 1.5;
+    }
+    .mission-panel.done { border-color: rgba(52,211,153,0.5); background: rgba(52,211,153,0.08); }
+    .mission-tag {
+      display: inline-block; font-size: 0.72rem; font-weight: 700; padding: 2px 8px;
+      border-radius: 999px; margin-bottom: 6px; background: rgba(251,191,36,0.15); color: var(--amber);
+    }
+    .mission-panel.done .mission-tag { background: rgba(52,211,153,0.2); color: var(--emerald); }
   </style>
 </head>
 <body>
-  <header>
-    <div>
-      <h1 id="siteTitle">Global STEM Simulation Lab</h1>
-      <p class="sub" id="siteSub">Interactive Physics, Chemistry, Biology & Math Simulations (EN / TR)</p>
-    </div>
-    <button id="langBtn">TR</button>
-  </header>
+  <div class="wrap">
+    <header>
+      <div>
+        <h1 id="siteTitle">Global STEM Simulation Lab</h1>
+        <p class="sub" id="siteSub">Interactive Physics, Chemistry, Biology & Math Sandbox (16 Live Simulations)</p>
+      </div>
+      <div class="top-actions">
+        <button class="lang-btn" id="langBtn">TR</button>
+      </div>
+    </header>
 
-  <div class="filters" id="lessonFilter">
-    <button class="active" data-lesson="ALL" id="btnAll">All (12)</button>
-    <button data-lesson="Physics" id="btnPhy">Physics (4)</button>
-    <button data-lesson="Chemistry" id="btnChem">Chemistry (3)</button>
-    <button data-lesson="Biology" id="btnBio">Biology (2)</button>
-    <button data-lesson="Math" id="btnMath">Math (3)</button>
-    <input id="searchInput" type="text" placeholder="Search topic..." />
+    <div class="toolbar" id="filterBar">
+      <button class="active" data-cat="ALL" id="fAll">All (16)</button>
+      <button data-cat="Physics" id="fPhy">Physics (5)</button>
+      <button data-cat="Chemistry" id="fChem">Chemistry (4)</button>
+      <button data-cat="Biology" id="fBio">Biology (3)</button>
+      <button data-cat="Math" id="fMath">Math (4)</button>
+      <input id="searchBox" type="text" placeholder="Search simulation..." />
+    </div>
+
+    <div class="grid" id="simGrid"></div>
+
+    <section class="lab">
+      <div class="lab-head">
+        <div class="lab-title-row">
+          <span class="badge b-Physics" id="labBadge">PHYSICS</span>
+          <h2 id="labTitle">Convex Lens Optics</h2>
+        </div>
+        <div class="readout" id="labReadout">Ready</div>
+      </div>
+
+      <canvas id="canvas" width="1040" height="340"></canvas>
+
+      <div class="subbar">
+        <div class="presets" id="presetBar"></div>
+        <div class="sim-actions">
+          <button id="playBtn">Pause</button>
+          <button id="resetBtn">Reset</button>
+        </div>
+      </div>
+
+      <div class="controls">
+        <div class="slider-box">
+          <div class="slider-top">
+            <span id="p1Name">Parameter 1</span>
+            <span class="slider-val" id="p1Val">0</span>
+          </div>
+          <input id="p1" type="range" min="0" max="100" value="50" />
+        </div>
+        <div class="slider-box">
+          <div class="slider-top">
+            <span id="p2Name">Parameter 2</span>
+            <span class="slider-val" id="p2Val">0</span>
+          </div>
+          <input id="p2" type="range" min="0" max="100" value="50" />
+        </div>
+      </div>
+
+      <div class="panels">
+        <div class="info-panel" id="infoPanel"></div>
+        <div class="mission-panel" id="missionPanel"></div>
+      </div>
+    </section>
   </div>
 
-  <div class="grid" id="topicGrid"></div>
-
-  <section class="stage">
-    <div class="stage-top">
-      <div>
-        <span class="badge" id="activeBadge">PHYSICS</span>
-        <h2 id="activeTitle">Convex Lens Optics</h2>
-      </div>
-      <span id="readout" style="font-size:0.88rem;color:var(--accent);font-weight:700;"></span>
-    </div>
-
-    <canvas id="simCanvas" width="960" height="320"></canvas>
-
-    <div class="controls">
-      <label>
-        <span id="p1Label">Param 1</span>:
-        <input id="param1" type="range" min="10" max="100" value="65" />
-        <span class="val-pill" id="val1">65</span>
-      </label>
-      <label>
-        <span id="p2Label">Param 2</span>:
-        <input id="param2" type="range" min="10" max="100" value="40" />
-        <span class="val-pill" id="val2">40</span>
-      </label>
-    </div>
-
-    <div class="info-box" id="infoBox"></div>
-  </section>
-
   <script>
-    const ui = {
+    const TEXT = {
       en: {
         title: "Global STEM Simulation Lab",
-        sub: "Interactive Physics, Chemistry, Biology & Math Simulations (EN / TR)",
-        all: "All (12)", phy: "Physics (4)", chem: "Chemistry (3)", bio: "Biology (2)", math: "Math (3)",
-        search: "Search simulation (lens, projectile, gas, pH, enzyme, parabola...)",
-        formula: "Core Relation",
+        sub: "Interactive Physics, Chemistry, Biology & Math Sandbox (16 Live Simulations)",
+        all: "All (16)", phy: "Physics (5)", chem: "Chemistry (4)", bio: "Biology (3)", math: "Math (4)",
+        search: "Search simulation (lens, wave, gas, pH, osmosis, parabola...)",
+        play: "Pause", paused: "Play", reset: "Reset",
+        formula: "Core Relation", presets: "Presets:",
+        missionLabel: "Lab Challenge", missionDone: "Challenge Completed!",
         empty: "No matching simulations found."
       },
       tr: {
         title: "Global STEM Simülasyon Laboratuvarı",
-        sub: "İnteraktif Fizik, Kimya, Biyoloji ve Matematik Simülasyonları (EN / TR)",
-        all: "Tümü (12)", phy: "Fizik (4)", chem: "Kimya (3)", bio: "Biyoloji (2)", math: "Matematik (3)",
-        search: "Simülasyon ara (mercek, atış, gaz, pH, enzim, parabol...)",
-        formula: "Temel Bağıntı",
+        sub: "İnteraktif Fizik, Kimya, Biyoloji ve Matematik Laboratuvarı (16 Canlı Simülasyon)",
+        all: "Tümü (16)", phy: "Fizik (5)", chem: "Kimya (4)", bio: "Biyoloji (3)", math: "Matematik (4)",
+        search: "Simülasyon ara (mercek, dalga, gaz, pH, ozmoz, parabol...)",
+        play: "Duraklat", paused: "Oynat", reset: "Sıfırla",
+        formula: "Temel Bağıntı", presets: "Senaryolar:",
+        missionLabel: "Deney Görevi", missionDone: "Görev Tamamlandı!",
         empty: "Eşleşen simülasyon bulunamadı."
       }
     };
 
-    const subjLabel = {
-      en: { Physics: "Physics", Chemistry: "Chemistry", Biology: "Biology", Math: "Mathematics" },
+    const CAT_MAP = {
+      en: { Physics: "Physics", Chemistry: "Chemistry", Biology: "Biology", Math: "Math" },
       tr: { Physics: "Fizik", Chemistry: "Kimya", Biology: "Biyoloji", Math: "Matematik" }
     };
 
-    const sims = [
+    const SIMS = [
       {
-        id: "lens", lesson: "Physics", p1: [20, 160, 85], p2: [25, 90, 50],
+        id: "lens", cat: "Physics", animated: false,
+        r1: [25, 170, 115], r2: [30, 95, 55],
+        presets: [
+          { en: "Beyond 2F", tr: "2F Dışı", v1: 155, v2: 50 },
+          { en: "Inside F (Virtual)", tr: "F İçi (Sanal)", v1: 35, v2: 65 }
+        ],
+        check: (a, b) => a < b * 1.4,
         en: {
-          title: "Convex Lens Optics", desc: "Object distance, focal length, image position & ray paths.",
-          p1: "Object Dist (do)", p2: "Focal Len (f)", formula: "1/f = 1/do + 1/di  |  m = -di/do",
-          note: "Move object inside or outside focal length f to see real vs. virtual image formation."
+          title: "Convex Lens Optics", desc: "Real & virtual image formation, focal length and principal rays.",
+          p1: "Object Distance (do)", p2: "Focal Length (f)",
+          formula: "1/f = 1/do + 1/di  |  m = -di / do",
+          note: "Place the object closer than f to produce an upright, magnified virtual image.",
+          mission: "Set Object Distance smaller than Focal Length to form a virtual image."
         },
         tr: {
-          title: "İnce Kenarlı Mercek", desc: "Cisim uzaklığı, odak, görüntü yeri ve ışın kırılımı.",
-          p1: "Cisim Uzaklığı (do)", p2: "Odak Uzaklığı (f)", formula: "1/f = 1/do + 1/di  |  b = -di/do",
-          note: "Cismi odak uzaklığının içine veya dışına kaydırarak gerçek ve sanal görüntüyü incele."
+          title: "İnce Kenarlı Mercek", desc: "Gerçek ve sanal görüntü oluşumu, odak uzaklığı ve ışınlar.",
+          p1: "Cisim Uzaklığı (do)", p2: "Odak Uzaklığı (f)",
+          formula: "1/f = 1/do + 1/di  |  b = -di / do",
+          note: "Cismi odak uzaklığının içine aldığında düz ve büyümüş sanal görüntü oluşur.",
+          mission: "Sanal görüntü oluşturmak için Cisim Uzaklığını Odak'tan küçük yap."
         }
       },
       {
-        id: "projectile", lesson: "Physics", p1: [20, 100, 65], p2: [15, 85, 50],
+        id: "projectile", cat: "Physics", animated: true,
+        r1: [20, 100, 72], r2: [15, 85, 45],
+        presets: [
+          { en: "Max Range (45 deg)", tr: "Maks. Menzil (45 deg)", v1: 80, v2: 45 },
+          { en: "High Arc (75 deg)", tr: "Yüksek Atış (75 deg)", v1: 75, v2: 75 }
+        ],
+        check: (a, b) => Math.abs(b - 45) <= 2 && a >= 60,
         en: {
-          title: "Projectile Motion", desc: "Launch speed and angle with parabolic trajectory & range.",
-          p1: "Speed (v0)", p2: "Angle (°)", formula: "R = (v0²·sin 2θ)/g  |  H = (v0²·sin²θ)/(2g)",
-          note: "45° maximizes horizontal range on level ground under uniform gravity."
+          title: "Projectile Motion", desc: "Parabolic trajectory, flight time, peak height and range.",
+          p1: "Launch Speed (v0)", p2: "Launch Angle (deg)",
+          formula: "Range = (v0^2 * sin 2t) / g  |  Hmax = (v0^2 * sin^2 t) / (2g)",
+          note: "At equal speeds on flat ground, 45 degrees gives the farthest horizontal range.",
+          mission: "Set Speed >= 60 and Angle around 45 deg for maximum range."
         },
         tr: {
-          title: "Eğik Atış Hareketi", desc: "Atış hızı ve açısına göre parabolik yörünge, menzil ve yükseklik.",
-          p1: "İlk Hız (v0)", p2: "Açı (°)", formula: "Menzil = (v0²·sin 2θ)/g  |  Yükseklik = (v0²·sin²θ)/(2g)",
-          note: "Yatay düzlemde 45° açı menzili en büyük yapar."
+          title: "Eğik Atış Hareketi", desc: "Parabolik yörünge, uçuş süresi, tepe yüksekliği ve menzil.",
+          p1: "İlk Hız (v0)", p2: "Atış Açısı (deg)",
+          formula: "Menzil = (v0^2 * sin 2t) / g  |  Yükseklik = (v0^2 * sin^2 t) / (2g)",
+          note: "Yatay zeminde eşit hızla atılan cisimlerde 45 derece en büyük menzili verir.",
+          mission: "En uzun menzil için Hızı >= 60 ve Açıyı 45 deg civarına getir."
         }
       },
       {
-        id: "pendulum", lesson: "Physics", p1: [20, 100, 60], p2: [10, 45, 25],
+        id: "pendulum", cat: "Physics", animated: true,
+        r1: [20, 100, 65], r2: [8, 45, 24],
+        presets: [
+          { en: "Long String", tr: "Uzun İp", v1: 95, v2: 20 },
+          { en: "Short String", tr: "Kısa İp", v1: 25, v2: 25 }
+        ],
+        check: (a, b) => a >= 85 && b <= 25,
         en: {
-          title: "Simple Pendulum", desc: "String length and amplitude angle with period estimate.",
-          p1: "Length Scale", p2: "Max Angle (°)", formula: "T ≈ 2π·√(L/g)",
-          note: "Period depends primarily on pendulum length L rather than small amplitude."
+          title: "Simple Pendulum", desc: "Harmonic swing, string length and natural oscillation period.",
+          p1: "String Length", p2: "Amplitude (deg)",
+          formula: "T = 2 * pi * sqrt(L / g)",
+          note: "Increasing string length increases the oscillation period noticeably.",
+          mission: "Set String Length >= 85 and Amplitude <= 25 deg."
         },
         tr: {
-          title: "Basit Sarkaç", desc: "İp boyu ve genlik açısına göre salınım ve periyot davranışı.",
-          p1: "İp Boyu Ölçeği", p2: "Maks. Açı (°)", formula: "T ≈ 2π·√(L/g)",
-          note: "Küçük açılarda periyot kütleden bağımsızdır ve ip boyunun kareköküyle artar."
+          title: "Basit Sarkaç", desc: "Harmonik salınım, ip uzunluğu ve doğal salınım periyodu.",
+          p1: "İp Uzunluğu", p2: "Genlik (deg)",
+          formula: "T = 2 * pi * sqrt(L / g)",
+          note: "İp boyu uzadıkça sarkacın bir tam salınım süresi (periyodu) artar.",
+          mission: "İp Uzunluğunu >= 85 ve Genliği <= 25 deg yap."
         }
       },
       {
-        id: "ohms", lesson: "Physics", p1: [10, 100, 60], p2: [10, 100, 40],
+        id: "ohms", cat: "Physics", animated: true,
+        r1: [10, 100, 70], r2: [10, 100, 35],
+        presets: [
+          { en: "High Current", tr: "Yüksek Akım", v1: 95, v2: 15 },
+          { en: "High Resistance", tr: "Yüksek Direnç", v1: 40, v2: 90 }
+        ],
+        check: (a, b) => (a / b) >= 4.0,
         en: {
-          title: "Ohm's Law Circuit", desc: "Voltage and resistance driving current and power.",
-          p1: "Voltage (V)", p2: "Resistance (Ω)", formula: "I = V / R  |  P = V · I",
-          note: "Increasing voltage boosts current; increasing resistance restricts charge flow."
+          title: "Ohm's Law & Power", desc: "Charge flow speed, current intensity and electrical power.",
+          p1: "Voltage (V)", p2: "Resistance (Ohm)",
+          formula: "I = V / R  |  P = V * I",
+          note: "High voltage paired with low resistance creates a strong current and higher power.",
+          mission: "Reach Current I >= 4.00 A by adjusting Voltage and Resistance."
         },
         tr: {
-          title: "Ohm Yasası Devresi", desc: "Gerilim ve dirence göre akım ve güç değişimi.",
-          p1: "Gerilim (V)", p2: "Direnç (Ω)", formula: "İ = V / R  |  P = V · İ",
-          note: "Gerilim arttıkça akım artar, direnç arttıkça akım azalır."
+          title: "Ohm Yasası ve Güç", desc: "Yük akış hızı, akım şiddeti ve elektriksel güç.",
+          p1: "Gerilim (V)", p2: "Direnç (Ohm)",
+          formula: "İ = V / R  |  P = V * İ",
+          note: "Yüksek gerilim ve düşük direnç birlikte daha hızlı yük akışı ve yüksek güç sağlar.",
+          mission: "Gerilim ve Direnci ayarlayarak Akımı (I) >= 4.00 A yap."
         }
       },
       {
-        id: "gas", lesson: "Chemistry", p1: [25, 100, 65], p2: [10, 100, 50],
+        id: "wave", cat: "Physics", animated: true,
+        r1: [15, 90, 45], r2: [10, 100, 50],
+        presets: [
+          { en: "High Frequency", tr: "Yüksek Frekans", v1: 65, v2: 85 },
+          { en: "Large Amplitude", tr: "Büyük Genlik", v1: 85, v2: 35 }
+        ],
+        check: (a, b) => a >= 75 && b >= 70,
         en: {
-          title: "Ideal Gas Piston", desc: "Gas particles, volume chamber, temperature & relative pressure.",
-          p1: "Volume (V)", p2: "Temperature (T)", formula: "P · V = n · R · T",
-          note: "Compressing volume or raising temperature increases particle speed and pressure."
+          title: "Wave Propagation", desc: "Transverse wave crests, amplitude and oscillation frequency.",
+          p1: "Amplitude (A)", p2: "Frequency (f)",
+          formula: "v = lambda * f  |  E ~ A^2",
+          note: "Amplitude sets wave height; frequency sets how rapidly crests pass a point.",
+          mission: "Set Amplitude >= 75 and Frequency >= 70 for a high-energy fast wave."
         },
         tr: {
-          title: "İdeal Gaz Pistonu", desc: "Gaz tanecikleri, hacim, sıcaklık ve basınç ilişkisi.",
-          p1: "Hacim (V)", p2: "Sıcaklık (T)", formula: "P · V = n · R · T",
-          note: "Hacim küçüldüğünde veya sıcaklık arttığında tanecik hızı ve basınç artar."
+          title: "Dalga Hareketi", desc: "Enine dalga tepeleri, genlik ve titreşim frekansı.",
+          p1: "Genlik (A)", p2: "Frekans (f)",
+          formula: "v = dalga_boyu * f  |  Enerji ~ A^2",
+          note: "Genlik dalga yüksekliğini, frekans ise birim zamandaki titreşim sayısını belirler.",
+          mission: "Genliği >= 75 ve Frekansı >= 70 yaparak güçlü dalga oluştur."
         }
       },
       {
-        id: "ph", lesson: "Chemistry", p1: [0, 100, 35], p2: [0, 100, 65],
+        id: "gas", cat: "Chemistry", animated: true,
+        r1: [25, 100, 60], r2: [10, 100, 65],
+        presets: [
+          { en: "Compressed Hot Gas", tr: "Sıkışık Sıcak Gaz", v1: 30, v2: 90 },
+          { en: "Expanded Cool Gas", tr: "Geniş Soğuk Gaz", v1: 95, v2: 20 }
+        ],
+        check: (a, b) => (b / a) >= 2.2,
         en: {
-          title: "Acid–Base & pH Balance", desc: "Acid vs. base contribution shifting pH across 0–14.",
-          p1: "Acidic Drive", p2: "Basic Drive", formula: "pH = -log10[H⁺]  |  pH + pOH = 14",
-          note: "pH < 7 is acidic, pH = 7 is neutral, and pH > 7 is basic."
+          title: "Ideal Gas Piston", desc: "Molecular motion, chamber volume, temperature and pressure.",
+          p1: "Chamber Volume (V)", p2: "Temperature (T)",
+          formula: "P * V = n * R * T",
+          note: "Higher temperature speeds up particles; smaller volume increases wall collisions.",
+          mission: "Push relative pressure ratio (T/V) to >= 2.20."
         },
         tr: {
-          title: "Asit–Baz & pH Dengesi", desc: "Asit ve baz etkisine göre 0–14 aralığında pH değişimi.",
-          p1: "Asitlik Etkisi", p2: "Bazlık Etkisi", formula: "pH = -log10[H⁺]  |  pH + pOH = 14",
-          note: "pH < 7 asidik, pH = 7 nötr, pH > 7 bazik ortamı gösterir."
+          title: "İdeal Gaz Pistonu", desc: "Tanecik hareketi, kap hacmi, sıcaklık ve basınç.",
+          p1: "Kap Hacmi (V)", p2: "Sıcaklık (T)",
+          formula: "P * V = n * R * T",
+          note: "Sıcaklık arttıkça tanecikler hızlanır, hacim azaldıkça çarpma sıklığı artar.",
+          mission: "Bağıl basınç oranını (T/V) >= 2.20 seviyesine çıkar."
         }
       },
       {
-        id: "decay", lesson: "Chemistry", p1: [10, 100, 40], p2: [10, 100, 50],
+        id: "ph", cat: "Chemistry", animated: false,
+        r1: [0, 100, 75], r2: [0, 100, 20],
+        presets: [
+          { en: "Strong Acid (pH ~3)", tr: "Asidik Ortam (pH ~3)", v1: 85, v2: 25 },
+          { en: "Strong Base (pH ~11)", tr: "Bazik Ortam (pH ~11)", v1: 25, v2: 85 }
+        ],
+        check: (a, b) => (a - b) >= 55,
         en: {
-          title: "Radioactive Decay", desc: "Elapsed time and half-life decay curve of remaining nuclei.",
-          p1: "Elapsed Time (t)", p2: "Half-Life (t1/2)", formula: "N(t) = N0 · (1/2)^(t / t1/2)",
-          note: "After each half-life interval, half of the remaining unstable nuclei decay."
+          title: "Acid–Base & pH Scale", desc: "Acidity vs. basicity shifting pH from 0 to 14.",
+          p1: "Acid Strength", p2: "Base Strength",
+          formula: "pH = -log10[H+]  |  pH + pOH = 14",
+          note: "Values below 7 indicate acidic solutions; values above 7 indicate basic ones.",
+          mission: "Create an acidic solution with pH <= 3.5."
         },
         tr: {
-          title: "Radyoaktif Bozunma", desc: "Geçen süre ve yarı ömre göre kalan çekirdek eğrisi.",
-          p1: "Geçen Süre (t)", p2: "Yarı Ömür (t1/2)", formula: "N(t) = N0 · (1/2)^(t / t1/2)",
-          note: "Her yarı ömür sonunda kararsız çekirdeklerin yarısı bozunur."
+          title: "Asit–Baz ve pH Skalası", desc: "Asitlik ve bazlık dengesine göre 0-14 arası pH değişimi.",
+          p1: "Asit Etkisi", p2: "Baz Etkisi",
+          formula: "pH = -log10[H+]  |  pH + pOH = 14",
+          note: "pH 7'nin altında asidik, 7'de nötr, 7'nin üzerinde bazik özellik gösterir.",
+          mission: "pH değeri <= 3.5 olan asidik bir ortam elde et."
         }
       },
       {
-        id: "nephron", lesson: "Biology", p1: [20, 100, 75], p2: [10, 80, 35],
+        id: "decay", cat: "Chemistry", animated: false,
+        r1: [0, 100, 50], r2: [10, 100, 50],
+        presets: [
+          { en: "1 Half-Life (50%)", tr: "1 Yarı Ömür (%50)", v1: 50, v2: 50 },
+          { en: "2 Half-Lives (25%)", tr: "2 Yarı Ömür (%25)", v1: 80, v2: 40 }
+        ],
+        check: (a, b) => Math.abs((a / b) - 2) <= 0.15,
         en: {
-          title: "Glomerular Filtration", desc: "Capillary pressure vs. opposing pressures and net filtration.",
-          p1: "Capillary P", p2: "Opposing P", formula: "P_net = P_glom - (P_osm + P_caps)",
-          note: "Higher net filtration pressure drives faster fluid movement into Bowman's capsule."
+          title: "Radioactive Decay", desc: "Exponential decay curve and remaining unstable nuclei.",
+          p1: "Elapsed Time (t)", p2: "Half-Life (t1/2)",
+          formula: "N(t) = N0 * (1/2)^(t / t1/2)",
+          note: "After two half-lives (t = 2 * t1/2), 25% of the initial nuclei remain.",
+          mission: "Set Elapsed Time to 2x Half-Life (t / t1/2 = 2.0) so 25% remains."
         },
         tr: {
-          title: "Glomerulus Süzülmesi", desc: "Kılcal basıncı ile karşı basınçlara göre net süzülme.",
-          p1: "Kılcal Basınç", p2: "Karşı Basınç", formula: "P_net = P_glom - (P_ozm + P_kapsül)",
-          note: "Net süzülme basıncı arttıkça Bowman kapsülüne geçen süzüntü artar."
+          title: "Radyoaktif Bozunma", desc: "Üstel bozunma eğrisi ve bozunmadan kalan çekirdek oranı.",
+          p1: "Geçen Süre (t)", p2: "Yarı Ömür (t1/2)",
+          formula: "N(t) = N0 * (1/2)^(t / t1/2)",
+          note: "İki yarı ömür sonunda (t = 2 * t1/2) çekirdeklerin %25'i bozunmadan kalır.",
+          mission: "Kalan oranı %25 yapmak için Geçen Süreyi Yarı Ömrün 2 katı yap (t / t1/2 = 2.0)."
         }
       },
       {
-        id: "enzyme", lesson: "Biology", p1: [5, 70, 37], p2: [10, 100, 75],
+        id: "collision", cat: "Chemistry", animated: true,
+        r1: [15, 100, 65], r2: [20, 100, 70],
+        presets: [
+          { en: "High Energy & Conc.", tr: "Yüksek Enerji & Derişim", v1: 90, v2: 90 },
+          { en: "Low Temp & Conc.", tr: "Düşük Enerji & Derişim", v1: 25, v2: 30 }
+        ],
+        check: (a, b) => a >= 80 && b >= 80,
         en: {
-          title: "Enzyme Activity & Temp", desc: "Temperature optimum and substrate saturation on reaction rate.",
-          p1: "Temp (°C)", p2: "Substrate %", formula: "Rate = f(T, [S])  •  Optimum ~37°C",
-          note: "Excessive temperature denatures enzyme active sites and drops activity sharply."
+          title: "Collision & Reaction Rate", desc: "Particle concentration, kinetic energy and effective collisions.",
+          p1: "Kinetic Temp", p2: "Concentration %",
+          formula: "Rate ~ Effective Collisions / s",
+          note: "More particles and faster motion raise the chance of successful collisions.",
+          mission: "Set both Kinetic Temp >= 80 and Concentration >= 80%."
         },
         tr: {
-          title: "Enzim Hızı & Sıcaklık", desc: "Sıcaklık ve substrat miktarının tepkime hızına etkisi.",
-          p1: "Sıcaklık (°C)", p2: "Substrat %", formula: "Hız = f(T, [S])  •  Optimum ~37°C",
-          note: "Çok yüksek sıcaklık enzim yapısını bozarak (denatürasyon) hızı düşürür."
-        }
-      },
-      {
-        id: "circle", lesson: "Math", p1: [0, 360, 45], p2: [30, 110, 85],
-        en: {
-          title: "Unit Circle & Trig", desc: "Angle θ, cosine (x), sine (y), and tangent projection.",
-          p1: "Angle θ (°)", p2: "Circle Radius", formula: "cos²θ + sin²θ = 1  |  tanθ = sinθ/cosθ",
-          note: "Drag angle slider to trace x = r·cosθ and y = r·sinθ on the circle."
-        },
-        tr: {
-          title: "Birim Çember & Trigonometri", desc: "θ açısına göre kosinüs, sinüs ve tanjant gösterimi.",
-          p1: "Açı θ (°)", p2: "Yarıçap", formula: "cos²θ + sin²θ = 1  |  tanθ = sinθ/cosθ",
-          note: "Açıyı değiştirerek x = r·cosθ ve y = r·sinθ bileşenlerini izle."
-        }
-      },
-      {
-        id: "parabola", lesson: "Math", p1: [10, 100, 55], p2: [10, 100, 50],
-        en: {
-          title: "Quadratic Parabola", desc: "Curvature coefficient a and vertex shift b on y = a·x² - b.",
-          p1: "Curvature (a)", p2: "Shift (b)", formula: "y = a·x² - b  |  Vertex (0, -b)",
-          note: "Larger curvature narrows the opening; shift moves the parabola vertically."
-        },
-        tr: {
-          title: "İkinci Dereceden Parabol", desc: "y = a·x² - b denkleminde kol açıklığı ve eksen kayması.",
-          p1: "Eğrilik (a)", p2: "Kayma (b)", formula: "y = a·x² - b  |  Tepe (0, -b)",
-          note: "a büyüdükçe kollar daralır, b arttıkça tepe noktası aşağı kayar."
-        }
-      },
-      {
-        id: "line", lesson: "Math", p1: [0, 100, 65], p2: [0, 100, 50],
-        en: {
-          title: "Linear Slope & Intercept", desc: "Slope m and y-intercept c on y = m·x + c.",
-          p1: "Slope Scale", p2: "Intercept (c)", formula: "y = m·x + c  |  m = Δy / Δx",
-          note: "Slope controls steepness and direction; intercept shifts where the line crosses y-axis."
-        },
-        tr: {
-          title: "Doğru Denklemi & Eğim", desc: "y = m·x + c doğrusunda eğim (m) ve y-ekseni kesimi (c).",
-          p1: "Eğim Ölçeği", p2: "Kesim (c)", formula: "y = m·x + c  |  m = Δy / Δx",
-          note: "Eğim doğrunun dikliğini ve yönünü, kesim değeri ise y eksenindeki yerini belirler."
-        }
-      }
-    ];
-
-    let state = { lang: "en", lesson: "ALL", search: "", selectedId: "lens", tick: 0 };
-    const grid = document.getElementById("topicGrid");
-    const canvas = document.getElementById("simCanvas");
-    const ctx = canvas.getContext("2d");
-    const p1 = document.getElementById("param1");
-    const p2 = document.getElementById("param2");
-
-    function applyLang() {
-      const d = ui[state.lang];
-      document.documentElement.lang = state.lang;
-      document.getElementById("siteTitle").textContent = d.title;
-      document.getElementById("siteSub").textContent = d.sub;
-      document.getElementById("btnAll").textContent = d.all;
-      document.getElementById("btnPhy").textContent = d.phy;
-      document.getElementById("btnChem").textContent = d.chem;
-      document.getElementById("btnBio").textContent = d.bio;
-      document.getElementById("btnMath").textContent = d.math;
-      document.getElementById("searchInput").placeholder = d.search;
-      document.getElementById("langBtn").textContent = state.lang === "en" ? "TR" : "EN";
-    }
-
-    function renderGrid() {
-      const filtered = sims.filter(s => {
-        const c = s[state.lang];
-        return (state.lesson === "ALL" || s.lesson === state.lesson) &&
-               (c.title.toLowerCase().includes(state.search) || c.desc.toLowerCase().includes(state.search) || s.lesson.toLowerCase().includes(state.search));
-      });
-      grid.innerHTML = filtered.map(s => {
-        const c = s[state.lang];
-        return `
-          <div class="topic-card ${s.id === state.selectedId ? "selected" : ""}" onclick="selectSim('${s.id}')">
-            <span class="badge">${subjLabel[state.lang][s.lesson].toUpperCase()}</span>
-            <h3>${c.title}</h3>
-            <p>${c.desc}</p>
-          </div>
-        `;
-      }).join("") || `<p class="sub">${ui[state.lang].empty}</p>`;
-    }
-
-    function selectSim(id) {
-      state.selectedId = id;
-      const s = sims.find(x => x.id === id);
-      const c = s[state.lang];
-      document.getElementById("activeBadge").textContent = subjLabel[state.lang][s.lesson].toUpperCase();
-      document.getElementById("activeTitle").textContent = c.title;
-      document.getElementById("p1Label").textContent = c.p1;
-      document.getElementById("p2Label").textContent = c.p2;
-      p1.min = s.p1[0]; p1.max = s.p1[1]; p1.value = s.p1[2];
-      p2.min = s.p2[0]; p2.max = s.p2[1]; p2.value = s.p2[2];
-      renderGrid();
-      draw();
-    }
-
-    function drawArrow(x1, y1, x2, y2, color, label) {
-      ctx.strokeStyle = color; ctx.fillStyle = color; ctx.lineWidth = 2.5;
-      ctx.beginPath(); ctx.moveTo(x1, y1); ctx.lineTo(x2, y2); ctx.stroke();
-      const ang = Math.atan2(y2 - y1, x2 - x1);
-      ctx.beginPath();
-      ctx.moveTo(x2, y2);
-      ctx.lineTo(x2 - 9 * Math.cos(ang - 0.4), y2 - 9 * Math.sin(ang - 0.4));
-      ctx.lineTo(x2 - 9 * Math.cos(ang + 0.4), y2 - 9 * Math.sin(ang + 0.4));
-      ctx.closePath(); ctx.fill();
-      if (label) { ctx.font = "12px system-ui"; ctx.fillText(label, x2 + 6, y2 - 4); }
-    }
-
-    function draw() {
-      const s = sims.find(x => x.id === state.selectedId);
-      const c = s[state.lang];
-      const a = Number(p1.value);
-      const b = Number(p2.value);
-      document.getElementById("val1").textContent = a;
-      document.getElementById("val2").textContent = b;
-      const W = canvas.width, H = canvas.height;
-      ctx.clearRect(0, 0, W, H);
-      let readout = "";
-
-      if (s.id === "lens") {
-        const cx = W * 0.52, cy = H * 0.52, f = b * 1.4, doPx = a * 1.6, ho = 55;
-        ctx.strokeStyle = "#1e293b"; ctx.lineWidth = 1.5;
-        ctx.beginPath(); ctx.moveTo(20, cy); ctx.lineTo(W - 20, cy); ctx.stroke();
-        ctx.strokeStyle = "#22d3ee"; ctx.lineWidth = 3;
-        ctx.beginPath(); ctx.ellipse(cx, cy, 12, 110, 0, 0, Math.PI * 2); ctx.stroke();
-        ctx.fillStyle = "#94a3b8"; ctx.font = "12px system-ui";
-        ctx.fillText("F", cx + f - 4, cy + 16); ctx.fillText("F", cx - f - 4, cy + 16);
-
-        const ox = cx - doPx, oy = cy - ho;
-        drawArrow(ox, cy, ox, oy, "#f8fafc", state.lang === "en" ? "Obj" : "Cisim");
-
-        const denom = doPx - f;
-        if (Math.abs(denom) > 4) {
-          const diPx = (doPx * f) / denom;
-          const hi = -(diPx / doPx) * ho;
-          const ix = cx + diPx, iy = cy - hi;
-          ctx.setLineDash([5, 5]); ctx.strokeStyle = "#a78bfa"; ctx.lineWidth = 1.5;
-          ctx.beginPath(); ctx.moveTo(ox, oy); ctx.lineTo(cx, oy); ctx.lineTo(ix, iy); ctx.stroke();
-          ctx.setLineDash([]);
-          drawArrow(ix, cy, ix, iy, "#34d399", state.lang === "en" ? "Img" : "Görüntü");
-          readout = `f=${f.toFixed(0)} | do=${doPx.toFixed(0)} | di=${diPx.toFixed(0)}`;
-        } else {
-          readout = state.lang === "en" ? "At focal point (image at infinity)" : "Odakta (görüntü sonsuzda)";
-        }
-      } else if (s.id === "projectile") {
-        const g = 9.8, v = a * 0.85, rad = b * Math.PI / 180;
-        const groundY = H - 36, startX = 70;
-        ctx.strokeStyle = "#334155"; ctx.lineWidth = 2;
-        ctx.beginPath(); ctx.moveTo(20, groundY); ctx.lineTo(W - 20, groundY); ctx.stroke();
-        const tFlight = (2 * v * Math.sin(rad)) / g;
-        const range = v * Math.cos(rad) * tFlight;
-        const maxH = (v * v * Math.sin(rad) * Math.sin(rad)) / (2 * g);
-        const scale = Math.min((W - 140) / Math.max(range, 1), (H - 90) / Math.max(maxH * 2.2, 1));
-        ctx.strokeStyle = "#22d3ee"; ctx.lineWidth = 2.5; ctx.beginPath();
-        for (let i = 0; i <= 80; i++) {
-          const t = (tFlight * i) / 80;
-          const px = startX + v * Math.cos(rad) * t * scale;
-          const py = groundY - (v * Math.sin(rad) * t - 0.5 * g * t * t) * scale;
-          if (i === 0) ctx.moveTo(px, py); else ctx.lineTo(px, py);
-        }
-        ctx.stroke();
-        const curT = ((state.tick % 90) / 90) * tFlight;
-        const bx = startX + v * Math.cos(rad) * curT * scale;
-        const by = groundY - (v * Math.sin(rad) * curT - 0.5 * g * curT * curT) * scale;
-        ctx.fillStyle = "#fbbf24"; ctx.beginPath(); ctx.arc(bx, by, 7, 0, Math.PI * 2); ctx.fill();
-        readout = `R=${range.toFixed(1)}m | Hmax=${maxH.toFixed(1)}m`;
-      } else if (s.id === "pendulum") {
-        const pivotX = W * 0.5, pivotY = 34, len = 70 + a * 1.65;
-        const ampRad = b * Math.PI / 180;
-        const theta = ampRad * Math.cos(state.tick * 0.06);
-        const bobX = pivotX + len * Math.sin(theta), bobY = pivotY + len * Math.cos(theta);
-        ctx.strokeStyle = "#94a3b8"; ctx.lineWidth = 2;
-        ctx.beginPath(); ctx.moveTo(pivotX, pivotY); ctx.lineTo(bobX, bobY); ctx.stroke
+          title: "Çarpışma ve Tepkime Hı
