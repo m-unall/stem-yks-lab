@@ -1,0 +1,408 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Global STEM Simulation Lab</title>
+  <style>
+    :root {
+      --bg: #080d18;
+      --card: #10182b;
+      --card-2: #17233e;
+      --text: #f1f5f9;
+      --muted: #94a3b8;
+      --accent: #22d3ee;
+      --accent-2: #a78bfa;
+      --ok: #34d399;
+      --warn: #fbbf24;
+      --border: rgba(255,255,255,0.1);
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: system-ui, -apple-system, sans-serif; }
+    body { background: var(--bg); color: var(--text); min-height: 100vh; padding: 14px; }
+    header { max-width: 1180px; margin: 0 auto 16px; display: flex; flex-wrap: wrap; gap: 12px; justify-content: space-between; align-items: center; }
+    h1 { font-size: 1.35rem; background: linear-gradient(90deg, var(--accent), var(--accent-2)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+    .sub { font-size: 0.84rem; color: var(--muted); }
+    .filters { display: flex; flex-wrap: wrap; gap: 8px; max-width: 1180px; margin: 0 auto 14px; }
+    button, input {
+      background: var(--card); color: var(--text); border: 1px solid var(--border);
+      padding: 8px 13px; border-radius: 10px; font-size: 0.86rem; cursor: pointer; transition: 0.15s;
+    }
+    button:hover { border-color: rgba(34,211,238,0.45); }
+    button.active { background: var(--accent); color: #041018; font-weight: 700; border-color: transparent; }
+    input { flex: 1; min-width: 190px; cursor: text; }
+    .grid { max-width: 1180px; margin: 0 auto 18px; display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 10px; }
+    .topic-card { background: var(--card); border: 1px solid var(--border); border-radius: 13px; padding: 12px; transition: 0.18s; }
+    .topic-card:hover, .topic-card.selected { border-color: var(--accent); background: var(--card-2); transform: translateY(-1px); }
+    .badge { display: inline-block; font-size: 0.7rem; font-weight: 700; padding: 2px 8px; border-radius: 999px; background: rgba(34,211,238,0.14); color: var(--accent); margin-bottom: 5px; }
+    .topic-card h3 { font-size: 0.96rem; margin-bottom: 3px; }
+    .topic-card p { font-size: 0.79rem; color: var(--muted); line-height: 1.35; }
+    .stage { max-width: 1180px; margin: 0 auto; background: var(--card); border: 1px solid var(--border); border-radius: 16px; padding: 16px; }
+    .stage-top { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 10px; align-items: center; margin-bottom: 12px; }
+    canvas { width: 100%; height: 320px; background: #060a13; border-radius: 12px; border: 1px solid var(--border); display: block; }
+    .controls { display: flex; flex-wrap: wrap; gap: 16px; align-items: center; margin-top: 14px; }
+    label { font-size: 0.86rem; color: var(--muted); display: flex; align-items: center; gap: 8px; background: rgba(255,255,255,0.03); padding: 7px 11px; border-radius: 10px; border: 1px solid var(--border); }
+    .val-pill { color: var(--text); font-weight: 700; min-width: 34px; text-align: right; }
+    .info-box { margin-top: 12px; padding: 12px 14px; border-radius: 12px; background: rgba(255,255,255,0.04); font-size: 0.88rem; line-height: 1.55; }
+  </style>
+</head>
+<body>
+  <header>
+    <div>
+      <h1 id="siteTitle">Global STEM Simulation Lab</h1>
+      <p class="sub" id="siteSub">Interactive Physics, Chemistry, Biology & Math Simulations (EN / TR)</p>
+    </div>
+    <button id="langBtn">TR</button>
+  </header>
+
+  <div class="filters" id="lessonFilter">
+    <button class="active" data-lesson="ALL" id="btnAll">All (12)</button>
+    <button data-lesson="Physics" id="btnPhy">Physics (4)</button>
+    <button data-lesson="Chemistry" id="btnChem">Chemistry (3)</button>
+    <button data-lesson="Biology" id="btnBio">Biology (2)</button>
+    <button data-lesson="Math" id="btnMath">Math (3)</button>
+    <input id="searchInput" type="text" placeholder="Search topic..." />
+  </div>
+
+  <div class="grid" id="topicGrid"></div>
+
+  <section class="stage">
+    <div class="stage-top">
+      <div>
+        <span class="badge" id="activeBadge">PHYSICS</span>
+        <h2 id="activeTitle">Convex Lens Optics</h2>
+      </div>
+      <span id="readout" style="font-size:0.88rem;color:var(--accent);font-weight:700;"></span>
+    </div>
+
+    <canvas id="simCanvas" width="960" height="320"></canvas>
+
+    <div class="controls">
+      <label>
+        <span id="p1Label">Param 1</span>:
+        <input id="param1" type="range" min="10" max="100" value="65" />
+        <span class="val-pill" id="val1">65</span>
+      </label>
+      <label>
+        <span id="p2Label">Param 2</span>:
+        <input id="param2" type="range" min="10" max="100" value="40" />
+        <span class="val-pill" id="val2">40</span>
+      </label>
+    </div>
+
+    <div class="info-box" id="infoBox"></div>
+  </section>
+
+  <script>
+    const ui = {
+      en: {
+        title: "Global STEM Simulation Lab",
+        sub: "Interactive Physics, Chemistry, Biology & Math Simulations (EN / TR)",
+        all: "All (12)", phy: "Physics (4)", chem: "Chemistry (3)", bio: "Biology (2)", math: "Math (3)",
+        search: "Search simulation (lens, projectile, gas, pH, enzyme, parabola...)",
+        formula: "Core Relation",
+        empty: "No matching simulations found."
+      },
+      tr: {
+        title: "Global STEM Simülasyon Laboratuvarı",
+        sub: "İnteraktif Fizik, Kimya, Biyoloji ve Matematik Simülasyonları (EN / TR)",
+        all: "Tümü (12)", phy: "Fizik (4)", chem: "Kimya (3)", bio: "Biyoloji (2)", math: "Matematik (3)",
+        search: "Simülasyon ara (mercek, atış, gaz, pH, enzim, parabol...)",
+        formula: "Temel Bağıntı",
+        empty: "Eşleşen simülasyon bulunamadı."
+      }
+    };
+
+    const subjLabel = {
+      en: { Physics: "Physics", Chemistry: "Chemistry", Biology: "Biology", Math: "Mathematics" },
+      tr: { Physics: "Fizik", Chemistry: "Kimya", Biology: "Biyoloji", Math: "Matematik" }
+    };
+
+    const sims = [
+      {
+        id: "lens", lesson: "Physics", p1: [20, 160, 85], p2: [25, 90, 50],
+        en: {
+          title: "Convex Lens Optics", desc: "Object distance, focal length, image position & ray paths.",
+          p1: "Object Dist (do)", p2: "Focal Len (f)", formula: "1/f = 1/do + 1/di  |  m = -di/do",
+          note: "Move object inside or outside focal length f to see real vs. virtual image formation."
+        },
+        tr: {
+          title: "İnce Kenarlı Mercek", desc: "Cisim uzaklığı, odak, görüntü yeri ve ışın kırılımı.",
+          p1: "Cisim Uzaklığı (do)", p2: "Odak Uzaklığı (f)", formula: "1/f = 1/do + 1/di  |  b = -di/do",
+          note: "Cismi odak uzaklığının içine veya dışına kaydırarak gerçek ve sanal görüntüyü incele."
+        }
+      },
+      {
+        id: "projectile", lesson: "Physics", p1: [20, 100, 65], p2: [15, 85, 50],
+        en: {
+          title: "Projectile Motion", desc: "Launch speed and angle with parabolic trajectory & range.",
+          p1: "Speed (v0)", p2: "Angle (°)", formula: "R = (v0²·sin 2θ)/g  |  H = (v0²·sin²θ)/(2g)",
+          note: "45° maximizes horizontal range on level ground under uniform gravity."
+        },
+        tr: {
+          title: "Eğik Atış Hareketi", desc: "Atış hızı ve açısına göre parabolik yörünge, menzil ve yükseklik.",
+          p1: "İlk Hız (v0)", p2: "Açı (°)", formula: "Menzil = (v0²·sin 2θ)/g  |  Yükseklik = (v0²·sin²θ)/(2g)",
+          note: "Yatay düzlemde 45° açı menzili en büyük yapar."
+        }
+      },
+      {
+        id: "pendulum", lesson: "Physics", p1: [20, 100, 60], p2: [10, 45, 25],
+        en: {
+          title: "Simple Pendulum", desc: "String length and amplitude angle with period estimate.",
+          p1: "Length Scale", p2: "Max Angle (°)", formula: "T ≈ 2π·√(L/g)",
+          note: "Period depends primarily on pendulum length L rather than small amplitude."
+        },
+        tr: {
+          title: "Basit Sarkaç", desc: "İp boyu ve genlik açısına göre salınım ve periyot davranışı.",
+          p1: "İp Boyu Ölçeği", p2: "Maks. Açı (°)", formula: "T ≈ 2π·√(L/g)",
+          note: "Küçük açılarda periyot kütleden bağımsızdır ve ip boyunun kareköküyle artar."
+        }
+      },
+      {
+        id: "ohms", lesson: "Physics", p1: [10, 100, 60], p2: [10, 100, 40],
+        en: {
+          title: "Ohm's Law Circuit", desc: "Voltage and resistance driving current and power.",
+          p1: "Voltage (V)", p2: "Resistance (Ω)", formula: "I = V / R  |  P = V · I",
+          note: "Increasing voltage boosts current; increasing resistance restricts charge flow."
+        },
+        tr: {
+          title: "Ohm Yasası Devresi", desc: "Gerilim ve dirence göre akım ve güç değişimi.",
+          p1: "Gerilim (V)", p2: "Direnç (Ω)", formula: "İ = V / R  |  P = V · İ",
+          note: "Gerilim arttıkça akım artar, direnç arttıkça akım azalır."
+        }
+      },
+      {
+        id: "gas", lesson: "Chemistry", p1: [25, 100, 65], p2: [10, 100, 50],
+        en: {
+          title: "Ideal Gas Piston", desc: "Gas particles, volume chamber, temperature & relative pressure.",
+          p1: "Volume (V)", p2: "Temperature (T)", formula: "P · V = n · R · T",
+          note: "Compressing volume or raising temperature increases particle speed and pressure."
+        },
+        tr: {
+          title: "İdeal Gaz Pistonu", desc: "Gaz tanecikleri, hacim, sıcaklık ve basınç ilişkisi.",
+          p1: "Hacim (V)", p2: "Sıcaklık (T)", formula: "P · V = n · R · T",
+          note: "Hacim küçüldüğünde veya sıcaklık arttığında tanecik hızı ve basınç artar."
+        }
+      },
+      {
+        id: "ph", lesson: "Chemistry", p1: [0, 100, 35], p2: [0, 100, 65],
+        en: {
+          title: "Acid–Base & pH Balance", desc: "Acid vs. base contribution shifting pH across 0–14.",
+          p1: "Acidic Drive", p2: "Basic Drive", formula: "pH = -log10[H⁺]  |  pH + pOH = 14",
+          note: "pH < 7 is acidic, pH = 7 is neutral, and pH > 7 is basic."
+        },
+        tr: {
+          title: "Asit–Baz & pH Dengesi", desc: "Asit ve baz etkisine göre 0–14 aralığında pH değişimi.",
+          p1: "Asitlik Etkisi", p2: "Bazlık Etkisi", formula: "pH = -log10[H⁺]  |  pH + pOH = 14",
+          note: "pH < 7 asidik, pH = 7 nötr, pH > 7 bazik ortamı gösterir."
+        }
+      },
+      {
+        id: "decay", lesson: "Chemistry", p1: [10, 100, 40], p2: [10, 100, 50],
+        en: {
+          title: "Radioactive Decay", desc: "Elapsed time and half-life decay curve of remaining nuclei.",
+          p1: "Elapsed Time (t)", p2: "Half-Life (t1/2)", formula: "N(t) = N0 · (1/2)^(t / t1/2)",
+          note: "After each half-life interval, half of the remaining unstable nuclei decay."
+        },
+        tr: {
+          title: "Radyoaktif Bozunma", desc: "Geçen süre ve yarı ömre göre kalan çekirdek eğrisi.",
+          p1: "Geçen Süre (t)", p2: "Yarı Ömür (t1/2)", formula: "N(t) = N0 · (1/2)^(t / t1/2)",
+          note: "Her yarı ömür sonunda kararsız çekirdeklerin yarısı bozunur."
+        }
+      },
+      {
+        id: "nephron", lesson: "Biology", p1: [20, 100, 75], p2: [10, 80, 35],
+        en: {
+          title: "Glomerular Filtration", desc: "Capillary pressure vs. opposing pressures and net filtration.",
+          p1: "Capillary P", p2: "Opposing P", formula: "P_net = P_glom - (P_osm + P_caps)",
+          note: "Higher net filtration pressure drives faster fluid movement into Bowman's capsule."
+        },
+        tr: {
+          title: "Glomerulus Süzülmesi", desc: "Kılcal basıncı ile karşı basınçlara göre net süzülme.",
+          p1: "Kılcal Basınç", p2: "Karşı Basınç", formula: "P_net = P_glom - (P_ozm + P_kapsül)",
+          note: "Net süzülme basıncı arttıkça Bowman kapsülüne geçen süzüntü artar."
+        }
+      },
+      {
+        id: "enzyme", lesson: "Biology", p1: [5, 70, 37], p2: [10, 100, 75],
+        en: {
+          title: "Enzyme Activity & Temp", desc: "Temperature optimum and substrate saturation on reaction rate.",
+          p1: "Temp (°C)", p2: "Substrate %", formula: "Rate = f(T, [S])  •  Optimum ~37°C",
+          note: "Excessive temperature denatures enzyme active sites and drops activity sharply."
+        },
+        tr: {
+          title: "Enzim Hızı & Sıcaklık", desc: "Sıcaklık ve substrat miktarının tepkime hızına etkisi.",
+          p1: "Sıcaklık (°C)", p2: "Substrat %", formula: "Hız = f(T, [S])  •  Optimum ~37°C",
+          note: "Çok yüksek sıcaklık enzim yapısını bozarak (denatürasyon) hızı düşürür."
+        }
+      },
+      {
+        id: "circle", lesson: "Math", p1: [0, 360, 45], p2: [30, 110, 85],
+        en: {
+          title: "Unit Circle & Trig", desc: "Angle θ, cosine (x), sine (y), and tangent projection.",
+          p1: "Angle θ (°)", p2: "Circle Radius", formula: "cos²θ + sin²θ = 1  |  tanθ = sinθ/cosθ",
+          note: "Drag angle slider to trace x = r·cosθ and y = r·sinθ on the circle."
+        },
+        tr: {
+          title: "Birim Çember & Trigonometri", desc: "θ açısına göre kosinüs, sinüs ve tanjant gösterimi.",
+          p1: "Açı θ (°)", p2: "Yarıçap", formula: "cos²θ + sin²θ = 1  |  tanθ = sinθ/cosθ",
+          note: "Açıyı değiştirerek x = r·cosθ ve y = r·sinθ bileşenlerini izle."
+        }
+      },
+      {
+        id: "parabola", lesson: "Math", p1: [10, 100, 55], p2: [10, 100, 50],
+        en: {
+          title: "Quadratic Parabola", desc: "Curvature coefficient a and vertex shift b on y = a·x² - b.",
+          p1: "Curvature (a)", p2: "Shift (b)", formula: "y = a·x² - b  |  Vertex (0, -b)",
+          note: "Larger curvature narrows the opening; shift moves the parabola vertically."
+        },
+        tr: {
+          title: "İkinci Dereceden Parabol", desc: "y = a·x² - b denkleminde kol açıklığı ve eksen kayması.",
+          p1: "Eğrilik (a)", p2: "Kayma (b)", formula: "y = a·x² - b  |  Tepe (0, -b)",
+          note: "a büyüdükçe kollar daralır, b arttıkça tepe noktası aşağı kayar."
+        }
+      },
+      {
+        id: "line", lesson: "Math", p1: [0, 100, 65], p2: [0, 100, 50],
+        en: {
+          title: "Linear Slope & Intercept", desc: "Slope m and y-intercept c on y = m·x + c.",
+          p1: "Slope Scale", p2: "Intercept (c)", formula: "y = m·x + c  |  m = Δy / Δx",
+          note: "Slope controls steepness and direction; intercept shifts where the line crosses y-axis."
+        },
+        tr: {
+          title: "Doğru Denklemi & Eğim", desc: "y = m·x + c doğrusunda eğim (m) ve y-ekseni kesimi (c).",
+          p1: "Eğim Ölçeği", p2: "Kesim (c)", formula: "y = m·x + c  |  m = Δy / Δx",
+          note: "Eğim doğrunun dikliğini ve yönünü, kesim değeri ise y eksenindeki yerini belirler."
+        }
+      }
+    ];
+
+    let state = { lang: "en", lesson: "ALL", search: "", selectedId: "lens", tick: 0 };
+    const grid = document.getElementById("topicGrid");
+    const canvas = document.getElementById("simCanvas");
+    const ctx = canvas.getContext("2d");
+    const p1 = document.getElementById("param1");
+    const p2 = document.getElementById("param2");
+
+    function applyLang() {
+      const d = ui[state.lang];
+      document.documentElement.lang = state.lang;
+      document.getElementById("siteTitle").textContent = d.title;
+      document.getElementById("siteSub").textContent = d.sub;
+      document.getElementById("btnAll").textContent = d.all;
+      document.getElementById("btnPhy").textContent = d.phy;
+      document.getElementById("btnChem").textContent = d.chem;
+      document.getElementById("btnBio").textContent = d.bio;
+      document.getElementById("btnMath").textContent = d.math;
+      document.getElementById("searchInput").placeholder = d.search;
+      document.getElementById("langBtn").textContent = state.lang === "en" ? "TR" : "EN";
+    }
+
+    function renderGrid() {
+      const filtered = sims.filter(s => {
+        const c = s[state.lang];
+        return (state.lesson === "ALL" || s.lesson === state.lesson) &&
+               (c.title.toLowerCase().includes(state.search) || c.desc.toLowerCase().includes(state.search) || s.lesson.toLowerCase().includes(state.search));
+      });
+      grid.innerHTML = filtered.map(s => {
+        const c = s[state.lang];
+        return `
+          <div class="topic-card ${s.id === state.selectedId ? "selected" : ""}" onclick="selectSim('${s.id}')">
+            <span class="badge">${subjLabel[state.lang][s.lesson].toUpperCase()}</span>
+            <h3>${c.title}</h3>
+            <p>${c.desc}</p>
+          </div>
+        `;
+      }).join("") || `<p class="sub">${ui[state.lang].empty}</p>`;
+    }
+
+    function selectSim(id) {
+      state.selectedId = id;
+      const s = sims.find(x => x.id === id);
+      const c = s[state.lang];
+      document.getElementById("activeBadge").textContent = subjLabel[state.lang][s.lesson].toUpperCase();
+      document.getElementById("activeTitle").textContent = c.title;
+      document.getElementById("p1Label").textContent = c.p1;
+      document.getElementById("p2Label").textContent = c.p2;
+      p1.min = s.p1[0]; p1.max = s.p1[1]; p1.value = s.p1[2];
+      p2.min = s.p2[0]; p2.max = s.p2[1]; p2.value = s.p2[2];
+      renderGrid();
+      draw();
+    }
+
+    function drawArrow(x1, y1, x2, y2, color, label) {
+      ctx.strokeStyle = color; ctx.fillStyle = color; ctx.lineWidth = 2.5;
+      ctx.beginPath(); ctx.moveTo(x1, y1); ctx.lineTo(x2, y2); ctx.stroke();
+      const ang = Math.atan2(y2 - y1, x2 - x1);
+      ctx.beginPath();
+      ctx.moveTo(x2, y2);
+      ctx.lineTo(x2 - 9 * Math.cos(ang - 0.4), y2 - 9 * Math.sin(ang - 0.4));
+      ctx.lineTo(x2 - 9 * Math.cos(ang + 0.4), y2 - 9 * Math.sin(ang + 0.4));
+      ctx.closePath(); ctx.fill();
+      if (label) { ctx.font = "12px system-ui"; ctx.fillText(label, x2 + 6, y2 - 4); }
+    }
+
+    function draw() {
+      const s = sims.find(x => x.id === state.selectedId);
+      const c = s[state.lang];
+      const a = Number(p1.value);
+      const b = Number(p2.value);
+      document.getElementById("val1").textContent = a;
+      document.getElementById("val2").textContent = b;
+      const W = canvas.width, H = canvas.height;
+      ctx.clearRect(0, 0, W, H);
+      let readout = "";
+
+      if (s.id === "lens") {
+        const cx = W * 0.52, cy = H * 0.52, f = b * 1.4, doPx = a * 1.6, ho = 55;
+        ctx.strokeStyle = "#1e293b"; ctx.lineWidth = 1.5;
+        ctx.beginPath(); ctx.moveTo(20, cy); ctx.lineTo(W - 20, cy); ctx.stroke();
+        ctx.strokeStyle = "#22d3ee"; ctx.lineWidth = 3;
+        ctx.beginPath(); ctx.ellipse(cx, cy, 12, 110, 0, 0, Math.PI * 2); ctx.stroke();
+        ctx.fillStyle = "#94a3b8"; ctx.font = "12px system-ui";
+        ctx.fillText("F", cx + f - 4, cy + 16); ctx.fillText("F", cx - f - 4, cy + 16);
+
+        const ox = cx - doPx, oy = cy - ho;
+        drawArrow(ox, cy, ox, oy, "#f8fafc", state.lang === "en" ? "Obj" : "Cisim");
+
+        const denom = doPx - f;
+        if (Math.abs(denom) > 4) {
+          const diPx = (doPx * f) / denom;
+          const hi = -(diPx / doPx) * ho;
+          const ix = cx + diPx, iy = cy - hi;
+          ctx.setLineDash([5, 5]); ctx.strokeStyle = "#a78bfa"; ctx.lineWidth = 1.5;
+          ctx.beginPath(); ctx.moveTo(ox, oy); ctx.lineTo(cx, oy); ctx.lineTo(ix, iy); ctx.stroke();
+          ctx.setLineDash([]);
+          drawArrow(ix, cy, ix, iy, "#34d399", state.lang === "en" ? "Img" : "Görüntü");
+          readout = `f=${f.toFixed(0)} | do=${doPx.toFixed(0)} | di=${diPx.toFixed(0)}`;
+        } else {
+          readout = state.lang === "en" ? "At focal point (image at infinity)" : "Odakta (görüntü sonsuzda)";
+        }
+      } else if (s.id === "projectile") {
+        const g = 9.8, v = a * 0.85, rad = b * Math.PI / 180;
+        const groundY = H - 36, startX = 70;
+        ctx.strokeStyle = "#334155"; ctx.lineWidth = 2;
+        ctx.beginPath(); ctx.moveTo(20, groundY); ctx.lineTo(W - 20, groundY); ctx.stroke();
+        const tFlight = (2 * v * Math.sin(rad)) / g;
+        const range = v * Math.cos(rad) * tFlight;
+        const maxH = (v * v * Math.sin(rad) * Math.sin(rad)) / (2 * g);
+        const scale = Math.min((W - 140) / Math.max(range, 1), (H - 90) / Math.max(maxH * 2.2, 1));
+        ctx.strokeStyle = "#22d3ee"; ctx.lineWidth = 2.5; ctx.beginPath();
+        for (let i = 0; i <= 80; i++) {
+          const t = (tFlight * i) / 80;
+          const px = startX + v * Math.cos(rad) * t * scale;
+          const py = groundY - (v * Math.sin(rad) * t - 0.5 * g * t * t) * scale;
+          if (i === 0) ctx.moveTo(px, py); else ctx.lineTo(px, py);
+        }
+        ctx.stroke();
+        const curT = ((state.tick % 90) / 90) * tFlight;
+        const bx = startX + v * Math.cos(rad) * curT * scale;
+        const by = groundY - (v * Math.sin(rad) * curT - 0.5 * g * curT * curT) * scale;
+        ctx.fillStyle = "#fbbf24"; ctx.beginPath(); ctx.arc(bx, by, 7, 0, Math.PI * 2); ctx.fill();
+        readout = `R=${range.toFixed(1)}m | Hmax=${maxH.toFixed(1)}m`;
+      } else if (s.id === "pendulum") {
+        const pivotX = W * 0.5, pivotY = 34, len = 70 + a * 1.65;
+        const ampRad = b * Math.PI / 180;
+        const theta = ampRad * Math.cos(state.tick * 0.06);
+        const bobX = pivotX + len * Math.sin(theta), bobY = pivotY + len * Math.cos(theta);
+        ctx.strokeStyle = "#94a3b8"; ctx.lineWidth = 2;
+        ctx.beginPath(); ctx.moveTo(pivotX, pivotY); ctx.lineTo(bobX, bobY); ctx.stroke
