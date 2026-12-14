@@ -1,1 +1,449 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#080d1c">
+<title>ATLAS LAB | 3D Science Laboratory</title>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r160/three.min.js"></script>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap');
 
+:root{--bg:#080d1c;--panel:#101a2d;--panel2:#142139;--blue:#55aaff;--cyan:#36e0d0;--text:#edf4ff;--muted:#8495b2;--border:rgba(140,180,255,.13)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font-family:Inter,Arial,sans-serif}
+button{font:inherit;cursor:pointer}
+header{height:75px;padding:0 5%;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--border);background:#080d1cf5;position:sticky;top:0;z-index:20}
+.logo{font-size:23px;font-weight:900;letter-spacing:2px}
+.logo span{color:var(--cyan)}
+.logo small{display:block;font-size:9px;letter-spacing:4px;color:var(--muted);font-weight:500}
+.header-right{display:flex;align-items:center;gap:15px}
+.lang{background:var(--panel2);color:white;border:1px solid var(--border);padding:10px 15px;border-radius:9px}
+.status{color:var(--cyan);font-size:11px}
+.hero{padding:65px 7% 40px;background:radial-gradient(ellipse at 75% 30%,#14345a 0,transparent 48%),linear-gradient(120deg,#0b1429,#080d1c)}
+.eyebrow{color:var(--cyan);font-size:12px;letter-spacing:3px;font-weight:700}
+.hero h1{font-size:clamp(38px,6vw,70px);max-width:800px;line-height:1.08;margin:20px 0}
+.hero h1 span{color:var(--cyan)}
+.hero p{color:#a8b8d2;max-width:650px;line-height:1.8;font-size:15px}
+.stats{display:flex;gap:40px;margin-top:35px;flex-wrap:wrap}
+.stat strong{display:block;font-size:27px}
+.stat span{color:var(--muted);font-size:11px}
+main{max-width:1500px;margin:auto;padding:30px 5%}
+.section-title{font-size:21px;margin-bottom:20px}
+.subjects{display:grid;grid-template-columns:repeat(3,1fr);gap:15px;margin-bottom:35px}
+.subject{padding:22px;border:1px solid var(--border);border-radius:15px;background:var(--panel);color:white;text-align:left;transition:.2s}
+.subject:hover,.subject.active{border-color:var(--blue);background:#142b49;transform:translateY(-2px)}
+.subject .emoji{font-size:30px}
+.subject h3{margin:12px 0 5px}
+.subject p{font-size:12px;color:var(--muted);margin:0}
+.workspace{display:grid;grid-template-columns:270px 1fr;gap:18px}
+.sidebar,.lab{background:var(--panel);border:1px solid var(--border);border-radius:16px;overflow:hidden}
+.sidebar{padding:18px;height:fit-content}
+.sidebar h3{font-size:14px;margin:5px 0 15px}
+.topic-list{display:flex;flex-direction:column;gap:5px;max-height:540px;overflow:auto}
+.topic{background:transparent;border:0;color:#a9b8d0;text-align:left;padding:11px;border-radius:8px;font-size:12px}
+.topic:hover,.topic.active{background:#1a3454;color:white}
+.lab-head{padding:18px 22px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--border);gap:10px;flex-wrap:wrap}
+.lab-head h2{font-size:16px;margin:0}
+.lab-head span{font-size:11px;color:var(--cyan)}
+#scene{height:440px;position:relative;background:radial-gradient(ellipse at center,#142b49,#080e1d 75%)}
+#scene canvas{width:100%;height:100%;display:block}
+.scene-label{position:absolute;top:18px;left:20px;color:#9bb5d7;font-size:11px;pointer-events:none}
+.scene-bottom{position:absolute;bottom:15px;left:15px;right:15px;display:flex;justify-content:space-between;pointer-events:none;color:#9bb5d7;font-size:10px}
+.controls{padding:17px 20px;border-top:1px solid var(--border)}
+.control-row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.ctrl{background:#1b3150;border:1px solid var(--border);color:white;padding:10px 15px;border-radius:8px;font-size:12px}
+.ctrl.primary{background:#147bc3;border-color:#147bc3}
+.ctrl:hover{filter:brightness(1.2)}
+.speed{margin-left:auto;color:var(--muted);font-size:11px;display:flex;align-items:center;gap:8px}
+input[type=range]{accent-color:var(--cyan);width:110px}
+.description{padding:20px;border-top:1px solid var(--border);line-height:1.8}
+.description h3{font-size:15px}
+.description p{font-size:13px;color:#a7b7d0}
+.info-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:25px}
+.info-card{background:var(--panel2);border:1px solid var(--border);border-radius:12px;padding:17px}
+.info-card strong{font-size:13px}
+.info-card p{font-size:11px;color:var(--muted);line-height:1.6}
+footer{text-align:center;padding:35px;color:#647793;font-size:11px;border-top:1px solid var(--border);margin-top:50px}
+@media(max-width:800px){.workspace{grid-template-columns:1fr}.subjects{grid-template-columns:1fr}.sidebar{order:2}.lab{order:1}.topic-list{display:grid;grid-template-columns:repeat(2,1fr);max-height:300px}#scene{height:350px}.hero{padding-top:45px}.info-grid{grid-template-columns:1fr}.speed{margin-left:0}}
+</style>
+</head>
+<body>
+
+<header>
+ <div class="logo">ATLAS<span>LAB</span><small>INTERACTIVE SCIENCE</small></div>
+ <div class="header-right">
+  <span class="status">● ONLINE LABORATORY</span>
+  <button class="lang" onclick="toggleLang()">EN / TR</button>
+ </div>
+</header>
+
+<section class="hero">
+ <div class="eyebrow" id="eyebrow">THE FUTURE OF SCIENCE EDUCATION</div>
+ <h1 id="heroTitle">Explore Science.<br><span>Experience Reality.</span></h1>
+ <p id="heroText">Discover the universe through interactive 3D experiments. Explore physics, chemistry and biology in a completely new way.</p>
+ <div class="stats">
+  <div class="stat"><strong>45</strong><span id="s1">SCIENCE TOPICS</span></div>
+  <div class="stat"><strong>3D</strong><span id="s2">INTERACTIVE MODELS</span></div>
+  <div class="stat"><strong>02</strong><span id="s3">LANGUAGES</span></div>
+ </div>
+</section>
+
+<main>
+ <h2 class="section-title" id="subjectTitle">Explore Disciplines</h2>
+ <div class="subjects">
+  <button class="subject active" onclick="selectSubject('physics',this)">
+   <div class="emoji">⚡</div><h3 id="phTitle">Physics</h3><p id="phDesc">Motion, energy, forces and the universe.</p>
+  </button>
+  <button class="subject" onclick="selectSubject('chemistry',this)">
+   <div class="emoji">🧪</div><h3 id="chTitle">Chemistry</h3><p id="chDesc">Atoms, molecules and chemical reactions.</p>
+  </button>
+  <button class="subject" onclick="selectSubject('biology',this)">
+   <div class="emoji">🧬</div><h3 id="biTitle">Biology</h3><p id="biDesc">Cells, organisms and living systems.</p>
+  </button>
+ </div>
+
+ <div class="workspace">
+  <aside class="sidebar">
+   <h3 id="topicHeading">PHYSICS LABORATORY</h3>
+   <div class="topic-list" id="topicList"></div>
+  </aside>
+
+  <section class="lab">
+   <div class="lab-head">
+    <h2 id="experimentTitle">Solar System Simulation</h2>
+    <span>● LIVE 3D SIMULATION</span>
+   </div>
+   <div id="scene">
+    <div class="scene-label" id="sceneLabel">3D INTERACTIVE ENVIRONMENT</div>
+    <div class="scene-bottom"><span>DRAG TO ROTATE</span><span>SCROLL TO ZOOM</span></div>
+   </div>
+   <div class="controls">
+    <div class="control-row">
+     <button class="ctrl primary" id="playBtn" onclick="togglePlay()">Ⅱ PAUSE</button>
+     <button class="ctrl" onclick="resetScene()" id="resetBtn">↻ RESET</button>
+     <button class="ctrl" onclick="changeView()" id="viewBtn">◉ VIEW</button>
+     <div class="speed"><span id="speedText">SPEED</span><input type="range" min="0" max="3" step=".1" value="1" id="speed"></div>
+    </div>
+   </div>
+   <div class="description">
+    <h3 id="descTitle">About this experiment</h3>
+    <p id="experimentDesc">Explore the solar system in an interactive three-dimensional environment.</p>
+   </div>
+  </section>
+ </div>
+
+ <div class="info-grid">
+  <div class="info-card"><strong>🌐 Global Learning</strong><p id="info1">Learn science through an international, accessible learning environment.</p></div>
+  <div class="info-card"><strong>🔬 Interactive Science</strong><p id="info2">Explore scientific concepts through dynamic 3D models.</p></div>
+  <div class="info-card"><strong>🎓 Education for Everyone</strong><p id="info3">A modern learning experience for students and curious minds.</p></div>
+ </div>
+</main>
+
+<footer>ATLAS LAB © 2026 · INTERACTIVE 3D SCIENCE LABORATORY · BUILT FOR DISCOVERY</footer>
+
+<script>
+const topics={
+physics:[
+["Solar System","Güneş Sistemi","Explore planets and their orbital motion.","Gezegenleri ve yörünge hareketlerini keşfet."],
+["Gravity","Yerçekimi","Discover gravitational attraction.","Kütleler arasındaki çekim kuvvetini keşfet."],
+["Pendulum","Sarkaç Hareketi","Observe periodic oscillations.","Periyodik salınım hareketini incele."],
+["Electricity","Elektrik","Explore electric charges and fields.","Elektrik yüklerini ve alanlarını keşfet."],
+["Magnetism","Manyetizma","Discover magnetic fields.","Manyetik alanları keşfet."],
+["Waves","Dalgalar","Explore wave propagation.","Dalga yayılımını incele."],
+["Sound","Ses","Explore sound waves.","Ses dalgalarını keşfet."],
+["Optics","Optik","Explore light and reflection.","Işığı ve yansımayı keşfet."],
+["Refraction","Işığın Kırılması","Observe light refraction.","Işığın kırılmasını incele."],
+["Kinetic Energy","Kinetik Enerji","Explore energy of motion.","Hareket enerjisini keşfet."],
+["Potential Energy","Potansiyel Enerji","Explore stored energy.","Depolanmış enerjiyi keşfet."],
+["Newton's Laws","Newton Yasaları","Explore fundamental motion laws.","Hareket yasalarını incele."],
+["Pressure","Basınç","Explore pressure in fluids.","Sıvılarda basıncı incele."],
+["Density","Yoğunluk","Compare different material densities.","Farklı maddelerin yoğunluklarını karşılaştır."],
+["Simple Machines","Basit Makineler","Discover mechanical advantage.","Kuvvet kazancını keşfet."]
+],
+chemistry:[
+["Atomic Structure","Atomun Yapısı","Explore protons, neutrons and electrons.","Proton, nötron ve elektronları keşfet."],
+["Molecules","Moleküller","Explore molecular structures.","Molekül yapılarını keşfet."],
+["Chemical Bonds","Kimyasal Bağlar","Discover chemical bonding.","Kimyasal bağları keşfet."],
+["Water Molecule","Su Molekülü","Explore the structure of H2O.","H2O molekülünün yapısını incele."],
+["Periodic Table","Periyodik Tablo","Explore chemical elements.","Kimyasal elementleri keşfet."],
+["Acids and Bases","Asitler ve Bazlar","Explore pH and chemical properties.","pH ve kimyasal özellikleri incele."],
+["Chemical Reactions","Kimyasal Tepkimeler","Observe chemical transformations.","Kimyasal dönüşümleri incele."],
+["States of Matter","Maddenin Halleri","Explore solid, liquid and gas.","Katı, sıvı ve gaz hallerini keşfet."],
+["Gas Laws","Gaz Yasaları","Explore gas behavior.","Gazların davranışlarını incele."],
+["Solutions","Çözeltiler","Explore dissolving and mixtures.","Çözünme ve karışımları incele."],
+["Reaction Energy","Tepkime Enerjisi","Explore energy changes.","Enerji değişimlerini keşfet."],
+["Combustion","Yanma","Explore combustion as a chemical reaction.","Yanmayı kimyasal tepkime olarak incele."],
+["Electrochemistry","Elektrokimya","Explore electrochemical systems.","Elektrokimyasal sistemleri keşfet."],
+["Organic Chemistry","Organik Kimya","Explore carbon compounds.","Karbon bileşiklerini keşfet."],
+["Crystals","Kristaller","Explore crystal structures.","Kristal yapılarını incele."]
+],
+biology:[
+["Animal Cell","Hayvan Hücresi","Explore organelles in an animal cell.","Hayvan hücresindeki organelleri keşfet."],
+["Plant Cell","Bitki Hücresi","Explore plant cell structures.","Bitki hücresinin yapılarını keşfet."],
+["DNA Structure","DNA Yapısı","Explore the double helix.","Çift sarmal DNA yapısını incele."],
+["Human Heart","İnsan Kalbi","Explore the circulatory system.","Dolaşım sistemini keşfet."],
+["Human Brain","İnsan Beyni","Explore brain structures.","Beyin yapılarını keşfet."],
+["Respiratory System","Solunum Sistemi","Explore breathing and gas exchange.","Solunumu ve gaz alışverişini incele."],
+["Digestive System","Sindirim Sistemi","Explore digestion.","Sindirim sürecini keşfet."],
+["Photosynthesis","Fotosentez","Explore how plants use sunlight.","Bitkilerin güneş ışığını nasıl kullandığını incele."],
+["Mitosis","Mitoz","Explore cell division.","Hücre bölünmesini keşfet."],
+["Meiosis","Mayoz","Explore reproductive cell division.","Üreme hücrelerinin bölünmesini incele."],
+["Neurons","Nöronlar","Explore nerve cells.","Sinir hücrelerini keşfet."],
+["Bacteria","Bakteriler","Explore bacterial structures.","Bakteri yapılarını incele."],
+["Viruses","Virüsler","Explore viral structures.","Virüs yapılarını keşfet."],
+["Ecosystems","Ekosistemler","Explore ecological relationships.","Ekolojik ilişkileri keşfet."],
+["Evolution","Evrim","Explore biological diversity.","Biyolojik çeşitliliği keşfet."]
+]
+};
+
+let lang="en",subject="physics",current=0,playing=true,speed=1,scene, camera,renderer,root,objects=[],clock,drag=false,px=0,py=0,rx=-.2,ry=0,zoom=1,view=0;
+
+function toggleLang(){
+ lang=lang==="en"?"tr":"en";
+ document.documentElement.lang=lang;
+ const t=lang==="en";
+ document.getElementById("eyebrow").textContent=t?"THE FUTURE OF SCIENCE EDUCATION":"FEN EĞİTİMİNİN GELECEĞİ";
+ document.getElementById("heroTitle").innerHTML=t?"Explore Science.<br><span>Experience Reality.</span>":"Bilimi Keşfet.<br><span>Gerçekliği Deneyimle.</span>";
+ document.getElementById("heroText").textContent=t?"Discover the universe through interactive 3D experiments. Explore physics, chemistry and biology in a completely new way.":"Etkileşimli 3D deneylerle evreni keşfet. Fizik, kimya ve biyolojiyi tamamen yeni bir şekilde deneyimle.";
+ document.getElementById("s1").textContent=t?"SCIENCE TOPICS":"BİLİM KONUSU";
+ document.getElementById("s2").textContent=t?"INTERACTIVE MODELS":"ETKİLEŞİMLİ MODEL";
+ document.getElementById("s3").textContent=t?"LANGUAGES":"DİL";
+ document.getElementById("subjectTitle").textContent=t?"Explore Disciplines":"Bilim Dallarını Keşfet";
+ document.getElementById("phTitle").textContent=t?"Physics":"Fizik";
+ document.getElementById("chTitle").textContent=t?"Chemistry":"Kimya";
+ document.getElementById("biTitle").textContent=t?"Biology":"Biyoloji";
+ document.getElementById("phDesc").textContent=t?"Motion, energy, forces and the universe.":"Hareket, enerji, kuvvet ve evren.";
+ document.getElementById("chDesc").textContent=t?"Atoms, molecules and chemical reactions.":"Atomlar, moleküller ve kimyasal tepkimeler.";
+ document.getElementById("biDesc").textContent=t?"Cells, organisms and living systems.":"Hücreler, organizmalar ve canlı sistemler.";
+ document.getElementById("resetBtn").textContent=t?"↻ RESET":"↻ SIFIRLA";
+ document.getElementById("viewBtn").textContent=t?"◉ VIEW":"◉ GÖRÜNÜM";
+ document.getElementById("speedText").textContent=t?"SPEED":"HIZ";
+ document.getElementById("descTitle").textContent=t?"About this experiment":"Deney Hakkında";
+ document.getElementById("info1").textContent=t?"Learn science through an international, accessible learning environment.":"Bilimi uluslararası ve erişilebilir bir öğrenme ortamında öğren.";
+ document.getElementById("info2").textContent=t?"Explore scientific concepts through dynamic 3D models.":"Bilimsel kavramları dinamik 3D modellerle keşfet.";
+ document.getElementById("info3").textContent=t?"A modern learning experience for students and curious minds.":"Öğrenciler ve meraklı zihinler için modern bir öğrenme deneyimi.";
+ renderTopics();
+}
+
+function selectSubject(s,el){
+ subject=s;current=0;
+ document.querySelectorAll(".subject").forEach(x=>x.classList.remove("active"));
+ el.classList.add("active");
+ renderTopics();
+ loadExperiment();
+}
+function renderTopics(){
+ let list=document.getElementById("topicList");
+ let names=topics[subject];
+ document.getElementById("topicHeading").textContent=(lang==="en"?subject.toUpperCase():({physics:"FİZİK",chemistry:"KİMYA",biology:"BİYOLOJİ"}[subject]))+" LABORATORY";
+ list.innerHTML="";
+ names.forEach((n,i)=>{
+ let b=document.createElement("button");
+ b.className="topic"+(i===current?" active":"");
+ b.textContent=String(i+1).padStart(2,"0")+"  ·  "+n[lang==="en"?0:1];
+ b.onclick=()=>{current=i;renderTopics();loadExperiment()};
+ list.appendChild(b);
+ });
+}
+function clearRoot(){
+ while(root.children.length)root.remove(root.children[0]);
+ objects=[];
+}
+function mat(color,rough=.65,metal=0){
+ return new THREE.MeshStandardMaterial({color,roughness:rough,metalness:metal});
+}
+function sphere(r,color,x=0,y=0,z=0){
+ let m=new THREE.Mesh(new THREE.SphereGeometry(r,32,24),mat(color));
+ m.position.set(x,y,z);root.add(m);objects.push(m);return m;
+}
+function ring(r,color,t=.035){
+ let m=new THREE.Mesh(new THREE.TorusGeometry(r,t,12,100),mat(color));
+ root.add(m);objects.push(m);return m;
+}
+function line(points,color=0x55aaff){
+ let g=new THREE.BufferGeometry().setFromPoints(points.map(p=>new THREE.Vector3(...p)));
+ let m=new THREE.Line(g,new THREE.LineBasicMaterial({color}));
+ root.add(m);
+}
+function buildSolar(){
+ sphere(1,0xffbd38);
+ let colors=[0x999999,0xd9a15c,0x3199ff,0xb94c32,0xd9a55e,0xd5bd8a,0x8bd9dc,0x4477dd];
+ let distances=[1.8,2.6,3.6,4.7,6.2,7.7,9.2,10.5];
+ let sizes=[.12,.19,.21,.16,.55,.43,.34,.31];
+ for(let i=0;i<8;i++){
+ let r=distances[i],planet=sphere(sizes[i],colors[i],r,0,0);
+ let orbit=ring(r,0x315277,.009);orbit.rotation.x=Math.PI/2;
+ planet.userData={orbit:r,angle:i*.8};
+ if(i===4)sphere(.12,0xb9b5a7,r+.65,0,0);
+ }
+}
+function buildPendulum(){
+ let rod=new THREE.Mesh(new THREE.CylinderGeometry(.025,.025,3,12),mat(0xaac5df,.3,.7));
+ rod.position.y=-1.5;root.add(rod);
+ sphere(.35,0x36d9d0,0,-3,0);
+ let pivot=sphere(.08,0xffffff,0,0,0);
+ objects.push(rod);
+}
+function buildAtom(){
+ sphere(.35,0xffa53a);
+ for(let i=0;i<3;i++){
+ let r=ring(1.5,0x4cbbff,.025);
+ r.rotation.set(i*.9,i*1.1,0);
+ let e=sphere(.12,0x44eaff,1.5,0,0);
+ e.userData={orbit:1.5,angle:i*2.1,atom:true,axis:i};
+ }
+}
+function buildMolecule(){
+ const centers=[[0,0,0],[1.4,0,0],[-1.4,0,0],[0,1.3,0],[0,-1.3,0],[0,0,1.3]];
+ sphere(.5,0xff3333);
+ for(let i=1;i<6;i++){
+ let p=centers[i];
+ let b=new THREE.Mesh(new THREE.CylinderGeometry(.12,.12,Math.hypot(...p),16),mat(0x9eb7d9));
+ b.position.set(p[0]/2,p[1]/2,p[2]/2);
+ b.quaternion.setFromUnitVectors(new THREE.Vector3(0,1,0),new THREE.Vector3(...p).normalize());
+ root.add(b);
+ sphere(.3,0xffffff,...p);
+ }
+}
+function buildCell(plant){
+ sphere(1.6,plant?0x62bd79:0x53a9c8);
+ let membrane=new THREE.Mesh(new THREE.SphereGeometry(1.65,40,32),new THREE.MeshPhysicalMaterial({color:plant?0x6bd47b:0x4ac9e5,transparent:true,opacity:.15,side:THREE.DoubleSide}));
+ root.add(membrane);
+ sphere(.55,0x8953d1,.3,.3,0);
+ for(let i=0;i<12;i++){
+ let a=i*Math.PI*2/12;
+ let m=sphere(.12,i%2?0xffb74d:0xece3a1,Math.cos(a)*1.1,Math.sin(a)*.8,Math.sin(a*2)*.5);
+ }
+ if(plant){
+ let wall=new THREE.Mesh(new THREE.BoxGeometry(3.5,3.5,3.5),new THREE.MeshBasicMaterial({color:0x8dff8b,wireframe:true,transparent:true,opacity:.22}));
+ root.add(wall);
+ for(let i=0;i<5;i++)sphere(.15,0x29b65e,Math.cos(i*1.25),Math.sin(i*1.25),.5);
+ }
+}
+function buildDNA(){
+ for(let i=0;i<100;i++){
+ let a=i*.19,y=(i-50)*.055;
+ let x=Math.cos(a),z=Math.sin(a);
+ sphere(.055,0x46b8ff,x,y,z);
+ sphere(.055,0xff6e87,-x,y,-z);
+ if(i%5===0)line([[x,y,z],[-x,y,-z]],0x9cbbff);
+ }
+}
+function buildHeart(){
+ sphere(.9,0xc93657);
+ sphere(.55,0xd95169,.6,.35,0);
+ let tube=new THREE.Mesh(new THREE.CylinderGeometry(.13,.17,2,16),mat(0xd84e64));
+ tube.position.y=1.3;root.add(tube);
+}
+function buildGeneric(){
+ const colors=[0x51b5ff,0x35d9bd,0xffa34f,0x9a72ee];
+ for(let i=0;i<9;i++){
+ let a=i*Math.PI*2/9;
+ let m=sphere(.28+(i%3)*.08,colors[i%4],Math.cos(a)*1.8,Math.sin(a)*1.4,Math.sin(a*2));
+ m.userData={orbit:1.8,angle:a,atom:true,axis:i%3};
+ }
+ sphere(.55,0xffbd50);
+}
+function buildModel(){
+ clearRoot();
+ let topic=topics[subject][current][0].toLowerCase();
+ if(subject==="physics"&&current===0)buildSolar();
+ else if(subject==="physics"&&current===2)buildPendulum();
+ else if(subject==="chemistry"&&current===0)buildAtom();
+ else if(subject==="chemistry"&&current===3)buildMolecule();
+ else if(subject==="biology"&&current===0)buildCell(false);
+ else if(subject==="biology"&&current===1)buildCell(true);
+ else if(subject==="biology"&&current===2)buildDNA();
+ else if(subject==="biology"&&current===3)buildHeart();
+ else buildGeneric();
+}
+function loadExperiment(){
+ let t=topics[subject][current];
+ document.getElementById("experimentTitle").textContent=t[lang==="en"?0:1];
+ document.getElementById("experimentDesc").textContent=t[lang==="en"?2:3];
+ buildModel();
+}
+function init(){
+ const container=document.getElementById("scene");
+ scene=new THREE.Scene();
+ camera=new THREE.PerspectiveCamera(45,container.clientWidth/440,.1,100);
+ camera.position.set(0,2,12);
+ renderer=new THREE.WebGLRenderer({antialias:true,alpha:true});
+ renderer.setPixelRatio(Math.min(devicePixelRatio,2));
+ renderer.setSize(container.clientWidth,440);
+ renderer.outputColorSpace=THREE.SRGBColorSpace;
+ container.prepend(renderer.domElement);
+ root=new THREE.Group();scene.add(root);
+ scene.add(new THREE.AmbientLight(0xffffff,1.5));
+ let light=new THREE.DirectionalLight(0xffffff,2.5);
+ light.position.set(5,8,7);scene.add(light);
+ clock=new THREE.Clock();
+ buildModel();
+ animate();
+ container.addEventListener("pointerdown",e=>{drag=true;px=e.clientX;py=e.clientY;container.setPointerCapture(e.pointerId)});
+ container.addEventListener("pointerup",()=>drag=false);
+ container.addEventListener("pointermove",e=>{
+ if(!drag)return;
+ ry+=(e.clientX-px)*.008;rx+=(e.clientY-py)*.008;
+ px=e.clientX;py=e.clientY;
+ });
+ container.addEventListener("wheel",e=>{zoom=Math.max(.55,Math.min(2.5,zoom+e.deltaY*.001));},{passive:true});
+ window.addEventListener("resize",()=>{
+ let w=container.clientWidth;
+ camera.aspect=w/440;camera.updateProjectionMatrix();renderer.setSize(w,440);
+ });
+}
+function animate(){
+ requestAnimationFrame(animate);
+ let dt=clock.getDelta();
+ if(playing){
+ root.rotation.y=ry;
+ root.rotation.x=rx;
+ root.children.forEach(m=>{
+ if(m.userData.orbit){
+ m.userData.angle+=dt*speed*.5;
+ let a=m.userData.angle,r=m.userData.orbit;
+ if(m.userData.atom){
+ m.position.set(Math.cos(a)*r,Math.sin(a*1.2)*r*.5,Math.sin(a)*r);
+ }else if(subject==="physics"&&current===0){
+ m.position.x=Math.cos(a)*r;m.position.z=Math.sin(a)*r;
+ }
+ }
+ });
+ if(subject==="physics"&&current===2&&root.children.length){
+ let bob=root.children.find(m=>m.geometry&&m.geometry.type==="SphereGeometry"&&m.geometry.parameters.radius===.35);
+ if(bob){
+ let angle=Math.sin(clock.elapsedTime*speed*2)*.65;
+ bob.position.set(Math.sin(angle)*3,-Math.cos(angle)*3,0);
+ let rod=root.children.find(m=>m.geometry&&m.geometry.type==="CylinderGeometry");
+ if(rod){rod.position.set(Math.sin(angle)*1.5,-Math.cos(angle)*1.5,0);rod.rotation.z=angle;}
+ }
+ }
+ }
+ camera.position.z=12*zoom;
+ renderer.render(scene,camera);
+}
+function togglePlay(){
+ playing=!playing;
+ document.getElementById("playBtn").textContent=playing?(lang==="en"?"Ⅱ PAUSE":"Ⅱ DURAKLAT"):(lang==="en"?"▶ PLAY":"▶ BAŞLAT");
+}
+function resetScene(){
+ rx=-.2;ry=0;zoom=1;speed=1;
+ document.getElementById("speed").value=1;
+ if(!playing)togglePlay();
+ buildModel();
+}
+function changeView(){
+ view++;
+ camera.position.set(view%3===0?0:view%3===1?12:0,view%3===2?12:2,view%3===0?12:0);
+ camera.lookAt(0,0,0);
+}
+document.getElementById("speed").addEventListener("input",e=>speed=Number(e.target.value));
+renderTopics();
+init();
+loadExperiment();
+</script>
+</body>
+</html>
+```DIL0
