@@ -7,14 +7,14 @@
   <style>
     :root {
       --bg: #050a14;
-      --card: rgba(13, 22, 40, 0.86);
-      --card2: rgba(23, 37, 66, 0.94);
+      --card: rgba(13, 22, 40, 0.88);
+      --card2: rgba(23, 37, 66, 0.96);
       --text: #f8fafc;
       --muted: #94a3b8;
       --cyan: #22d3ee;
       --violet: #a78bfa;
       --emerald: #34d399;
-      --border: rgba(56, 189, 248, 0.18);
+      --border: rgba(56, 189, 248, 0.2);
     }
     * { box-sizing: border-box; margin: 0; padding: 0; font-family: system-ui, -apple-system, sans-serif; }
     body {
@@ -180,7 +180,6 @@
     };
 
     const DATA = [
-      // PHYSICS (10)
       {
         id: "proj", cat: "Physics", anim: true, r1: [20, 100, 75], r2: [15, 85, 45],
         pre: [{ en: "45 deg Max", tr: "45 deg Maks.", a: 80, b: 45 }, { en: "70 deg High", tr: "70 deg Yüksek", a: 75, b: 70 }],
@@ -252,7 +251,6 @@
         tr: { t: "Kaldırma Kuvveti ve Yoğunluk", d: "Cisim özkütlesi ve sıvı özkütlesi.", p1: "Cisim Yoğunluğu", p2: "Sıvı Yoğunluğu", s: "Sıvı yoğunluğu cisim yoğunluğundan büyükse kaldırma kuvveti dengeyi sağlar ve cisim yüzer.", f: "F_k = d_sıvı * V_batan * g", m: "Sıvı Yoğunluğunu Cisim Yoğunluğu + 30'dan büyük yap." }
       },
 
-      // CHEMISTRY (10)
       {
         id: "ph", cat: "Chemistry", anim: false, r1: [0, 100, 80], r2: [0, 100, 20],
         pre: [{ en: "Acidic", tr: "Asidik", a: 85, b: 20 }, { en: "Basic", tr: "Bazik", a: 20, b: 85 }],
@@ -283,4 +281,438 @@
       },
       {
         id: "dil", cat: "Chemistry", anim: false, r1: [10, 100, 50], r2: [10, 100, 60],
-        pre: 
+        pre: [{ en: "Concentrated", tr: "Derişik", a: 90, b: 20 }, { en: "Diluted", tr: "Seyreltik", a: 30, b: 85 }],
+        ok: (a, b) => b >= 80 && a <= 40,
+        en: { t: "Molarity & Dilution", d: "Solute amount, volume and dilution.", p1: "Solute", p2: "Total Volume", s: "Adding solvent increases volume and lowers concentration while keeping solute moles constant.", f: "M1 * V1 = M2 * V2", m: "Set Solute <= 40 and Total Volume >= 80." },
+        tr: { t: "Molarite ve Seyreltme", d: "Çözünen miktarı, hacim ve derişim.", p1: "Çözünen", p2: "Toplam Hacim", s: "Hacim arttıkça derişim azalır; saf su eklemede çözünen mol sayısı değişmez.", f: "M1 * V1 = M2 * V2", m: "Çözünen <= 40 ve Toplam Hacim >= 80 yap." }
+      },
+      {
+        id: "eq", cat: "Chemistry", anim: false, r1: [0, 100, 50], r2: [0, 100, 50],
+        pre: [{ en: "Forward Shift", tr: "Ürün Yönü", a: 85, b: 25 }, { en: "Reverse Shift", tr: "Giren Yönü", a: 25, b: 85 }],
+        ok: (a, b) => (a - b) >= 45,
+        en: { t: "Le Chatelier Equilibrium", d: "Dynamic shift toward products or reactants.", p1: "Forward Drive", p2: "Reverse Drive", s: "Disturbing a system at equilibrium shifts it to partially oppose the change.", f: "K_eq = [Products] / [Reactants]", m: "Set Forward Drive - Reverse Drive >= 45." },
+        tr: { t: "Le Chatelier Dengesi", d: "Dinamik dengede yönelim ve denge kayması.", p1: "İleri Yönelim", p2: "Geri Yönelim", s: "Dengedeki sisteme yapılan etkiyi azaltacak yönde denge yeniden kurulur.", f: "K_denge = [Ürünler] / [Girenler]", m: "İleri Yönelim - Geri Yönelim farkını >= 45 yap." }
+      },
+      {
+        id: "exo", cat: "Chemistry", anim: false, r1: [10, 100, 70], r2: [10, 100, 30],
+        pre: [{ en: "Exothermic", tr: "Ekzotermik", a: 85, b: 25 }, { en: "Endothermic", tr: "Endotermik", a: 25, b: 85 }],
+        ok: (a, b) => (a - b) >= 45,
+        en: { t: "Heat & Enthalpy (dH)", d: "Heat released vs. heat absorbed.", p1: "Heat Released", p2: "Heat Absorbed", s: "Exothermic reactions release heat to surroundings; endothermic reactions absorb heat.", f: "dH = H_products - H_reactants", m: "Set Heat Released - Heat Absorbed >= 45." },
+        tr: { t: "Tepkimelerde Isı (dH)", d: "Isı veren ve ısı alan tepkimeler.", p1: "Verilen Isı", p2: "Alınan Isı", s: "Ekzotermik tepkimelerde ortama ısı verilir; endotermik tepkimelerde ısı alınır.", f: "dH = H_ürün - H_giren", m: "Verilen Isı - Alınan Isı farkını >= 45 yap." }
+      },
+      {
+        id: "ely", cat: "Chemistry", anim: true, r1: [10, 100, 75], r2: [10, 100, 65],
+        pre: [{ en: "Strong Cell", tr: "Yüksek Akım", a: 90, b: 85 }, { en: "Weak Cell", tr: "Düşük Akım", a: 25, b: 30 }],
+        ok: (a, b) => a >= 80 && b >= 75,
+        en: { t: "Electrolysis & Ions", d: "Applied voltage and ion migration.", p1: "Voltage", p2: "Ion Conc %", s: "Higher potential and ion concentration increase charge transport toward electrodes.", f: "q = I * t", m: "Set Voltage >= 80 and Ion Conc >= 75%." },
+        tr: { t: "Elektroliz ve İyon Göçü", d: "Uygulanan gerilim ve iyon derişimi.", p1: "Gerilim", p2: "İyon Derişimi %", s: "Gerilim ve iyon derişimi arttıkça elektrotlara doğru yük taşınımı hızlanır.", f: "q = İ * t", m: "Gerilimi >= 80 ve İyon Derişimini >= %75 yap." }
+      },
+      {
+        id: "sol", cat: "Chemistry", anim: false, r1: [10, 100, 65], r2: [10, 100, 50],
+        pre: [{ en: "High Temp", tr: "Yüksek Sıcaklık", a: 90, b: 70 }, { en: "Low Temp", tr: "Düşük Sıcaklık", a: 20, b: 70 }],
+        ok: (a, b) => a >= 80 && b >= 60,
+        en: { t: "Solubility & Temp", d: "Dissolved solute vs. temperature.", p1: "Temp", p2: "Solute Added", s: "Many solid solutes dissolve more readily at higher temperatures.", f: "Saturated = Max Solute / 100g Solvent", m: "Set Temp >= 80 and Solute Added >= 60." },
+        tr: { t: "Çözünürlük ve Sıcaklık", d: "Sıcaklık artışı ve çözünen miktarı.", p1: "Sıcaklık", p2: "Eklenen Madde", s: "Çoğu katının sudaki çözünürlüğü sıcaklık arttıkça yükselir.", f: "Doygunluk = Maks. Çözünen / Çözücü", m: "Sıcaklığı >= 80 ve Eklenen Maddeyi >= 60 yap." }
+      },
+      {
+        id: "vap", cat: "Chemistry", anim: false, r1: [10, 100, 75], r2: [10, 100, 40],
+        pre: [{ en: "High Vapor P", tr: "Yüksek Buhar P", a: 90, b: 20 }, { en: "Low Vapor P", tr: "Düşük Buhar P", a: 25, b: 85 }],
+        ok: (a, b) => a >= 80 && b <= 30,
+        en: { t: "Vapor Pressure", d: "Temperature vs. intermolecular attraction.", p1: "Temp", p2: "Attraction", s: "Higher temperature or weaker intermolecular attraction increases vapor pressure.", f: "P_vapor rises with T", m: "Set Temp >= 80 and Attraction <= 30." },
+        tr: { t: "Buhar Basıncı", d: "Sıcaklık ve tanecikler arası çekim.", p1: "Sıcaklık", p2: "Çekim Kuvveti", s: "Sıcaklık arttıkça veya çekim kuvveti azaldıkça buhar basıncı artar.", f: "Buhar Basıncı Sıcaklıkla Artar", m: "Sıcaklığı >= 80 ve Çekim Kuvvetini <= 30 yap." }
+      },
+
+      {
+        id: "osm", cat: "Biology", anim: false, r1: [10, 100, 75], r2: [10, 100, 30],
+        pre: [{ en: "Swell", tr: "Şişme", a: 85, b: 25 }, { en: "Shrink", tr: "Büzülme", a: 25, b: 85 }],
+        ok: (a, b) => a >= 80 && b <= 30,
+        en: { t: "Osmosis & Cell Size", d: "Water diffusion across cell membrane.", p1: "Outer Water", p2: "Inner Solute", s: "Water diffuses across a semipermeable membrane toward higher solute concentration.", f: "Water -> High Solute", m: "Set Outer Water >= 80 and Inner Solute <= 30." },
+        tr: { t: "Ozmoz ve Hücre Hacmi", d: "Yarı geçirgen zardan su geçişi.", p1: "Dış Su", p2: "İç Yoğunluk", s: "Su, yarı geçirgen zardan yoğunluğu fazla olan ortama doğru geçer.", f: "Su -> Yoğun Ortam", m: "Dış Su >= 80 ve İç Yoğunluk <= 30 yap." }
+      },
+      {
+        id: "enz", cat: "Biology", anim: false, r1: [5, 70, 37], r2: [10, 100, 85],
+        pre: [{ en: "Optimum 37 C", tr: "Optimum 37 C", a: 37, b: 90 }, { en: "Denatured 62 C", tr: "Bozulmuş 62 C", a: 62, b: 90 }],
+        ok: (a, b) => Math.abs(a - 37) <= 3 && b >= 75,
+        en: { t: "Enzyme Activity", d: "Optimum temperature and denaturation.", p1: "Temp (C)", p2: "Substrate %", s: "Enzymes peak near 37 C in humans; high heat denatures protein structure.", f: "Optimum Temp ~ 37 C", m: "Set Temp near 37 C and Substrate >= 75%." },
+        tr: { t: "Enzim Aktivitesi ve Isı", d: "Optimum sıcaklık ve denatürasyon.", p1: "Sıcaklık (C)", p2: "Substrat %", s: "İnsan enzimleri ~37 C'de en yüksek hızda çalışır; aşırı sıcaklık yapıyı bozar.", f: "Optimum Sıcaklık ~ 37 C", m: "Sıcaklığı 37 C (+/-3) ve Substratı >= %75 yap." }
+      },
+      {
+        id: "pho", cat: "Biology", anim: false, r1: [10, 100, 70], r2: [10, 100, 65],
+        pre: [{ en: "High Light & CO2", tr: "Yüksek Işık & CO2", a: 90, b: 90 }, { en: "Low Light", tr: "Düşük Işık", a: 20, b: 50 }],
+        ok: (a, b) => a >= 80 && b >= 80,
+        en: { t: "Photosynthesis Rate", d: "Light intensity, CO2 and sugar output.", p1: "Light Intensity", p2: "CO2 Level", s: "Light and CO2 drive photosynthesis; low levels act as limiting factors.", f: "6CO2 + 6H2O -> C6H12O6 + 6O2", m: "Set Light Intensity >= 80 and CO2 Level >= 80." },
+        tr: { t: "Fotosentez Hızı", d: "Işık şiddeti, CO2 ve besin üretimi.", p1: "Işık Şiddeti", p2: "CO2 Düzeyi", s: "Işık ve CO2 fotosentezi destekler; az bulunan etmen hızı sınırlar.", f: "6CO2 + 6H2O -> C6H12O6 + 6O2", m: "Işık Şiddetini >= 80 ve CO2 Düzeyini >= 80 yap." }
+      },
+      {
+        id: "pul", cat: "Biology", anim: true, r1: [40, 160, 75], r2: [10, 100, 50],
+        pre: [{ en: "Exercise (130)", tr: "Egzersiz (130)", a: 130, b: 80 }, { en: "Rest (70)", tr: "Dinlenme (70)", a: 70, b: 40 }],
+        ok: (a) => a >= 120,
+        en: { t: "Heart Rate & Pulse", d: "Beats per minute and circulation.", p1: "Heart Rate (bpm)", p2: "Stroke Vol %", s: "Physical activity increases oxygen demand and elevates heart rate.", f: "Output = HR * Stroke Volume", m: "Set Heart Rate >= 120 bpm." },
+        tr: { t: "Kalp Atımı ve Dolaşım", d: "Dakikadaki atım sayısı ve dolaşım.", p1: "Kalp Hızı (bpm)", p2: "Atım Hacmi %", s: "Egzersiz sırasında artan oksijen ihtiyacı kalp atım hızını yükseltir.", f: "Debi = Nabız * Atım Hacmi", m: "Kalp Hızını >= 120 bpm yap." }
+      },
+      {
+        id: "gen", cat: "Biology", anim: false, r1: [0, 100, 50], r2: [0, 100, 50],
+        pre: [{ en: "Dominant", tr: "Baskın", a: 85, b: 20 }, { en: "Recessive", tr: "Çekinik", a: 15, b: 85 }],
+        ok: (a) => a >= 80,
+        en: { t: "Dominant vs. Recessive", d: "Allele dominance in phenotype.", p1: "Dominant %", p2: "Recessive %", s: "Dominant alleles express in homozygous and heterozygous states; recessive alleles show in homozygous state.", f: "Phenotype = Genotype + Env.", m: "Set Dominant % >= 80." },
+        tr: { t: "Baskın ve Çekinik Genler", d: "Alel etkisi ve fenotip dağılımı.", p1: "Baskın %", p2: "Çekinik %", s: "Baskın alel etkisini gösterir; çekinik alel genellikle homozigot durumda ortaya çıkar.", f: "Fenotip = Genotip + Çevre", m: "Baskın % değerini >= 80 yap." }
+      },
+      {
+        id: "nep", cat: "Biology", anim: true, r1: [20, 100, 75], r2: [10, 80, 30],
+        pre: [{ en: "Strong Filter", tr: "Yüksek Süzülme", a: 90, b: 25 }, { en: "Low Filter", tr: "Düşük Süzülme", a: 35, b: 55 }],
+        ok: (a, b) => (a - b) >= 55,
+        en: { t: "Glomerular Filtration", d: "Net filtration pressure in kidney.", p1: "Glomerular P", p2: "Opposing P", s: "Higher glomerular pressure than opposing forces drives plasma filtration.", f: "P_net = P_glom - P_opp", m: "Reach P_net >= 55." },
+        tr: { t: "Glomerulus Süzülmesi", d: "Böbrekte net süzülme basıncı.", p1: "Glomerulus P", p2: "Karşı Basınç", s: "Glomerulus basıncının karşı basınçlardan fazla olması süzülmeyi sağlar.", f: "Net_P = Glomerulus_P - Karşı_P", m: "Net basıncı >= 55 yap." }
+      },
+      {
+        id: "res", cat: "Biology", anim: false, r1: [10, 100, 75], r2: [10, 100, 70],
+        pre: [{ en: "Aerobic Peak", tr: "Oksijenli Yüksek", a: 90, b: 90 }, { en: "Low O2", tr: "Düşük O2", a: 25, b: 60 }],
+        ok: (a, b) => a >= 80 && b >= 75,
+        en: { t: "Cellular Respiration", d: "Oxygen, glucose and ATP output.", p1: "Oxygen (O2)", p2: "Glucose", s: "Aerobic respiration breaks down glucose with oxygen to yield high ATP.", f: "C6H12O6 + 6O2 -> 6CO2 + 6H2O + ATP", m: "Set Oxygen >= 80 and Glucose >= 75." },
+        tr: { t: "Hücresel Solunum", d: "Oksijen, glikoz ve ATP üretimi.", p1: "Oksijen (O2)", p2: "Glikoz", s: "Oksijenli solunumda glikoz parçalanarak yüksek miktarda ATP elde edilir.", f: "C6H12O6 + 6O2 -> 6CO2 + 6H2O + ATP", m: "Oksijeni >= 80 ve Glikozu >= 75 yap." }
+      },
+      {
+        id: "neu", cat: "Biology", anim: true, r1: [10, 100, 75], r2: [10, 100, 50],
+        pre: [{ en: "Strong Stimulus", tr: "Güçlü Uyarı", a: 90, b: 80 }, { en: "Weak Stimulus", tr: "Zayıf Uyarı", a: 20, b: 40 }],
+        ok: (a) => a >= 75,
+        en: { t: "Impulse & Reflex", d: "Stimulus strength and nerve impulse.", p1: "Stimulus", p2: "Myelin Speed", s: "Impulses travel along neurons; myelinated axons conduct faster.", f: "Threshold -> Action Potential", m: "Set Stimulus >= 75." },
+        tr: { t: "İmpuls ve Refleks İletimi", d: "Uyarı şiddeti ve sinir iletimi.", p1: "Uyarı Şiddeti", p2: "Miyelin Hızı", s: "Eşik değer üzerindeki uyartılar impuls oluşturur; miyelinli aksonlar daha hızlı iletir.", f: "Eşik Değer -> İmpuls", m: "Uyarı Şiddetini >= 75 yap." }
+      },
+      {
+        id: "imm", cat: "Biology", anim: false, r1: [0, 100, 75], r2: [0, 100, 30],
+        pre: [{ en: "High Response", tr: "Güçlü Yanıt", a: 90, b: 20 }, { en: "Pathogen Spike", tr: "Patojen Artışı", a: 25, b: 85 }],
+        ok: (a, b) => (a - b) >= 50,
+        en: { t: "Antibody Defense", d: "Antibody level vs. pathogen load.", p1: "Antibodies", p2: "Pathogens", s: "Specific antibodies help neutralize pathogens and build immune protection.", f: "Antibody binds specific Antigen", m: "Set Antibodies - Pathogens >= 50." },
+        tr: { t: "Antikor ve Bağışıklık", d: "Antikor düzeyi ve patojen yükü.", p1: "Antikor", p2: "Patojen", s: "Antikorlar antijenlere özgü bağlanarak savunma yanıtını güçlendirir.", f: "Antikor - Antijen Özgüllüğü", m: "Antikor - Patojen farkını >= 50 yap." }
+      },
+      {
+        id: "dna", cat: "Biology", anim: false, r1: [10, 100, 75], r2: [10, 100, 70],
+        pre: [{ en: "Active Replication", tr: "Aktif Eşlenme", a: 90, b: 85 }, { en: "Paused", tr: "Düşük Hız", a: 20, b: 30 }],
+        ok: (a, b) => a >= 80 && b >= 75,
+        en: { t: "DNA Replication", d: "Enzyme activity and base pairing.", p1: "Helicase/Pol", p2: "Nucleotides", s: "DNA strands separate and complementary bases pair (A-T, G-C) during replication.", f: "A = T  |  G = C", m: "Set Helicase/Pol >= 80 and Nucleotides >= 75." },
+        tr: { t: "DNA Eşlenmesi", d: "Enzim hızı ve nükleotit eşleşmesi.", p1: "Enzim Hızı", p2: "Nükleotit %", s: "DNA zincirleri ayrılır ve tamamlayıcı bazlar (A-T, G-S) eşlenerek yeni zincirler oluşur.", f: "A = T  |  G = S", m: "Enzim Hızını >= 80 ve Nükleotiti >= 75 yap." }
+      }
+    ];
+
+    const st = { lang: "en", cat: "ALL", id: null, play: true, tick: 0 };
+    const cv = document.getElementById("cv"), ctx = cv.getContext("2d");
+    const p1 = document.getElementById("p1"), p2 = document.getElementById("p2");
+
+    function paintUI() {
+      const t = TXT[st.lang];
+      document.getElementById("title").textContent = t.title;
+      document.getElementById("subtitle").textContent = t.sub;
+      document.getElementById("homeBtn").textContent = t.cat;
+      document.getElementById("backBtn").innerHTML = "&larr; " + t.cat;
+      document.getElementById("fAll").textContent = t.all;
+      document.getElementById("fPhy").textContent = t.phy;
+      document.getElementById("fChem").textContent = t.chem;
+      document.getElementById("fBio").textContent = t.bio;
+      document.getElementById("langBtn").textContent = st.lang === "en" ? "TR" : "EN";
+      document.getElementById("pauseBtn").textContent = st.play ? t.pause : t.play;
+      document.getElementById("resetBtn").textContent = t.reset;
+      document.getElementById("hSum").textContent = t.sum;
+      document.getElementById("hForm").textContent = t.form;
+
+      const list = DATA.filter(x => st.cat === "ALL" || x.cat === st.cat);
+      document.getElementById("catalog").innerHTML = list.map(x =>
+        `<div class="sim-card" onclick="openSim('${x.id}')"><span class="tag ${x.cat}">${x.cat.toUpperCase()}</span><h3>${x[st.lang].t}</h3><p class="sub">${x[st.lang].d}</p></div>`
+      ).join("");
+      if (st.id) openSim(st.id, true);
+    }
+
+    function goHome() {
+      st.id = null;
+      document.getElementById("catalogWrap").classList.remove("hidden");
+      document.getElementById("detail").classList.add("hidden");
+      document.getElementById("homeBtn").classList.add("hidden");
+    }
+
+    function openSim(id, keepVals) {
+      st.id = id;
+      const item = DATA.find(x => x.id === id) || DATA[0], d = item[st.lang];
+      document.getElementById("catalogWrap").classList.add("hidden");
+      document.getElementById("detail").classList.remove("hidden");
+      document.getElementById("homeBtn").classList.remove("hidden");
+      const tag = document.getElementById("dTag");
+      tag.textContent = item.cat.toUpperCase();
+      tag.className = "tag " + item.cat;
+      document.getElementById("dTitle").textContent = d.t;
+      document.getElementById("p1Lbl").textContent = d.p1;
+      document.getElementById("p2Lbl").textContent = d.p2;
+      p1.min = item.r1[0]; p1.max = item.r1[1]; if (!keepVals) p1.value = item.r1[2];
+      p2.min = item.r2[0]; p2.max = item.r2[1]; if (!keepVals) p2.value = item.r2[2];
+      document.getElementById("dSum").textContent = d.s;
+      document.getElementById("dForm").textContent = d.f;
+      document.getElementById("presets").innerHTML = item.pre.map((pr, i) => `<button onclick="setPre(${i})">${pr[st.lang]}</button>`).join("");
+      draw();
+    }
+
+    function setPre(i) {
+      const item = DATA.find(x => x.id === st.id);
+      if (item && item.pre[i]) { p1.value = item.pre[i].a; p2.value = item.pre[i].b; draw(); }
+    }
+
+    function draw() {
+      const item = DATA.find(x => x.id === st.id); if (!item) return;
+      const a = Number(p1.value), b = Number(p2.value), W = cv.width, H = cv.height;
+      document.getElementById("p1Val").textContent = a;
+      document.getElementById("p2Val").textContent = b;
+      ctx.fillStyle = "#040811"; ctx.fillRect(0, 0, W, H);
+      let out = "";
+
+      if (item.id === "proj") {
+        const g = 9.8, v = a * 0.85, rad = b * Math.PI / 180, gy = H - 35, sx = 70;
+        const tf = 2 * v * Math.sin(rad) / g, rng = Math.max(1, v * Math.cos(rad) * tf), mh = Math.max(1, v * v * Math.sin(rad) * Math.sin(rad) / (2 * g));
+        const sc = Math.min((W - 140) / rng, (H - 90) / (mh * 2));
+        ctx.strokeStyle = "#475569"; ctx.beginPath(); ctx.moveTo(20, gy); ctx.lineTo(W - 20, gy); ctx.stroke();
+        ctx.strokeStyle = "#22d3ee"; ctx.lineWidth = 2.5; ctx.beginPath();
+        for (let i = 0; i <= 70; i++) { const t = tf * i / 70, x = sx + v * Math.cos(rad) * t * sc, y = gy - (v * Math.sin(rad) * t - 0.5 * g * t * t) * sc; i ? ctx.lineTo(x, y) : ctx.moveTo(x, y); }
+        ctx.stroke();
+        const ct = ((st.tick % 80) / 80) * tf;
+        ctx.fillStyle = "#fbbf24"; ctx.beginPath(); ctx.arc(sx + v * Math.cos(rad) * ct * sc, gy - (v * Math.sin(rad) * ct - 0.5 * g * ct * ct) * sc, 7, 0, Math.PI * 2); ctx.fill();
+        out = "R=" + rng.toFixed(1) + "m | H=" + mh.toFixed(1) + "m";
+      } else if (item.id === "lens") {
+        const cx = W * 0.52, cy = H * 0.52, f = b * 1.45, doPx = a * 1.4, ho = 50;
+        ctx.strokeStyle = "#334155"; ctx.beginPath(); ctx.moveTo(30, cy); ctx.lineTo(W - 30, cy); ctx.stroke();
+        ctx.strokeStyle = "#22d3ee"; ctx.lineWidth = 3; ctx.beginPath(); ctx.ellipse(cx, cy, 12, 105, 0, 0, Math.PI * 2); ctx.stroke();
+        ctx.strokeStyle = "#f8fafc"; ctx.beginPath(); ctx.moveTo(cx - doPx, cy); ctx.lineTo(cx - doPx, cy - ho); ctx.stroke();
+        const den = doPx - f;
+        if (Math.abs(den) > 3) {
+          const di = (doPx * f) / den, hi = -(di / doPx) * ho;
+          ctx.strokeStyle = di > 0 ? "#34d399" : "#fbbf24";
+          ctx.beginPath(); ctx.moveTo(cx + di, cy); ctx.lineTo(cx + di, cy - hi); ctx.stroke();
+          out = (di > 0 ? "Real" : "Virtual") + " | f=" + f.toFixed(0);
+        } else out = "Infinity";
+      } else if (item.id === "ohm") {
+        const I = a / Math.max(b, 1), P = a * I;
+        ctx.strokeStyle = "#fbbf24"; ctx.lineWidth = 3; ctx.strokeRect(140, 68, W - 280, 175);
+        ctx.fillStyle = "#22d3ee";
+        for (let i = 0; i < 16; i++) {
+          const f = ((i / 16) + st.tick * 0.015 * Math.min(I, 5)) % 1;
+          ctx.beginPath(); ctx.arc(140 + f * (W - 280), 68, 5, 0, Math.PI * 2); ctx.fill();
+        }
+        out = "I=" + I.toFixed(2) + " A | P=" + P.toFixed(1) + " W";
+      } else if (item.id === "pend") {
+        const px = W * 0.5, py = 36, len = 70 + a * 1.55, th = ((b * Math.PI) / 180) * Math.cos(st.tick * 0.06);
+        const bx = px + len * Math.sin(th), by = py + len * Math.cos(th);
+        ctx.strokeStyle = "#94a3b8"; ctx.lineWidth = 2; ctx.beginPath(); ctx.moveTo(px, py); ctx.lineTo(bx, by); ctx.stroke();
+        ctx.fillStyle = "#22d3ee"; ctx.beginPath(); ctx.arc(bx, by, 14, 0, Math.PI * 2); ctx.fill();
+        out = "Angle=" + ((th * 180) / Math.PI).toFixed(1) + " deg";
+      } else if (item.id === "wave") {
+        const cy = H * 0.52, amp = a * 1.1, freq = (b || 35) / 180;
+        ctx.strokeStyle = "#22d3ee"; ctx.lineWidth = 3; ctx.beginPath();
+        for (let x = 50; x <= W - 50; x += 4) {
+          const y = cy - amp * Math.sin(x * freq - st.tick * 0.12);
+          x === 50 ? ctx.moveTo(x, y) : ctx.lineTo(x, y);
+        }
+        ctx.stroke();
+        out = "A=" + a + " | f=" + b;
+      } else if (item.id === "acc") {
+        const acc = a / Math.max(b, 1), pos = 90 + ((st.tick * acc * 1.4) % (W - 180));
+        ctx.strokeStyle = "#475569"; ctx.beginPath(); ctx.moveTo(40, 210); ctx.lineTo(W - 40, 210); ctx.stroke();
+        ctx.fillStyle = "#22d3ee"; ctx.fillRect(pos - 22, 162, 44, 44);
+        out = "a = " + acc.toFixed(2);
+      } else if (item.id === "fall") {
+        const dragFactor = Math.max(0.25, 1 - (b / 130));
+        const prog = ((st.tick * dragFactor) % 70) / 70;
+        const y = 45 + prog * (H - 95);
+        ctx.strokeStyle = "#334155"; ctx.beginPath(); ctx.moveTo(40, H - 35); ctx.lineTo(W - 40, H - 35); ctx.stroke();
+        ctx.fillStyle = "#22d3ee"; ctx.beginPath(); ctx.arc(W * 0.5, y, 12, 0, Math.PI * 2); ctx.fill();
+        out = "h=" + a + " | drag=" + b + "%";
+      } else if (item.id === "spr") {
+        const ext = (b / 100) * 140 * Math.sin(st.tick * 0.08), anchor = 180, blockX = anchor + 150 + ext;
+        ctx.strokeStyle = "#22d3ee"; ctx.lineWidth = 2.5; ctx.beginPath(); ctx.moveTo(anchor, 155);
+        for (let i = 1; i <= 10; i++) ctx.lineTo(anchor + ((blockX - anchor) * i) / 10, 155 + (i % 2 ? -16 : 16));
+        ctx.lineTo(blockX, 155); ctx.stroke();
+        ctx.fillStyle = "#fbbf24"; ctx.fillRect(blockX, 133, 44, 44);
+        out = "k=" + a + " | x=" + b;
+      } else if (item.id === "cap") {
+        const q = a * b, fill = Math.min(1, q / 9000);
+        ctx.strokeStyle = "#94a3b8"; ctx.lineWidth = 4;
+        ctx.beginPath(); ctx.moveTo(350, 72); ctx.lineTo(350, 248); ctx.moveTo(610, 72); ctx.lineTo(610, 248); ctx.stroke();
+        ctx.fillStyle = "#22d3ee"; ctx.fillRect(354, 72 + (1 - fill) * 176, 252 * fill, fill * 176);
+        out = "Q = " + q.toFixed(0);
+      } else if (item.id === "buo") {
+        const floatOk = b >= a;
+        ctx.fillStyle = "rgba(34,211,238,0.22)"; ctx.fillRect(140, 155, W - 280, 115);
+        const by = floatOk ? 132 : 210;
+        ctx.fillStyle = floatOk ? "#34d399" : "#fb7185";
+        ctx.fillRect(W * 0.5 - 30, by, 60, 44);
+        out = (floatOk ? "Float" : "Sink") + " | obj=" + a + " | fl=" + b;
+      } else if (item.id === "ph") {
+        const ph = Math.min(14, Math.max(0, 7 + ((b - a) / 100) * 7));
+        ctx.fillStyle = ph < 6.5 ? "#fb7185" : ph > 7.5 ? "#38bdf8" : "#34d399";
+        ctx.fillRect(100, 80, W - 200, 145);
+        ctx.fillStyle = "#fff"; ctx.fillRect(100 + (ph / 14) * (W - 200) - 3, 65, 6, 175);
+        out = "pH = " + ph.toFixed(1);
+      } else if (item.id === "gas") {
+        const cw = 220 + a * 4.8, ch = 175, left = 120, top = 68;
+        ctx.strokeStyle = "#cbd5e1"; ctx.lineWidth = 3; ctx.strokeRect(left, top, cw, ch);
+        const spd = 1 + b / 22; ctx.fillStyle = "#a78bfa";
+        for (let i = 0; i < 22; i++) {
+          const px = left + 12 + ((i * 41 + st.tick * spd * (i % 2 ? 1.5 : -1.3)) % Math.max(40, cw - 24));
+          const py = top + 12 + ((i * 59 + st.tick * spd * (i % 3 ? 1.2 : -1.4)) % (ch - 24));
+          ctx.beginPath(); ctx.arc(px, py, 5, 0, Math.PI * 2); ctx.fill();
+        }
+        out = "T/V = " + (b / Math.max(a, 1)).toFixed(2);
+      } else if (item.id === "dec") {
+        const ratio = Math.pow(0.5, a / Math.max(b, 5));
+        const ox = 115, oy = H - 48, gw = W - 195, gh = H - 105;
+        ctx.strokeStyle = "#475569"; ctx.beginPath(); ctx.moveTo(ox, oy - gh); ctx.lineTo(ox, oy); ctx.lineTo(ox + gw, oy); ctx.stroke();
+        ctx.strokeStyle = "#a78bfa"; ctx.lineWidth = 2.6; ctx.beginPath();
+        for (let i = 0; i <= 80; i++) {
+          const f = i / 80, r = Math.pow(0.5, (f * 100) / Math.max(b, 5));
+          const x = ox + f * gw, y = oy - r * gh;
+          i === 0 ? ctx.moveTo(x, y) : ctx.lineTo(x, y);
+        }
+        ctx.stroke();
+        ctx.fillStyle = "#34d399"; ctx.beginPath(); ctx.arc(ox + (a / 100) * gw, oy - ratio * gh, 7, 0, Math.PI * 2); ctx.fill();
+        out = "Rem = " + (ratio * 100).toFixed(1) + "%";
+      } else if (item.id === "col") {
+        const bx = 120, by = 62, bw = W - 240, bh = 185;
+        ctx.strokeStyle = "#475569"; ctx.lineWidth = 2.5; ctx.strokeRect(bx, by, bw, bh);
+        const n = Math.max(6, Math.round((b / 100) * 24)), spd = 1 + a / 20;
+        for (let i = 0; i < n; i++) {
+          const px = bx + 14 + ((i * 67 + st.tick * spd * (i % 2 ? 1.6 : -1.5)) % (bw - 28));
+          const py = by + 14 + ((i * 43 + st.tick * spd * (i % 3 ? 1.4 : -1.2)) % (bh - 28));
+          ctx.fillStyle = i % 2 === 0 ? "#a78bfa" : "#22d3ee";
+          ctx.beginPath(); ctx.arc(px, py, 6, 0, Math.PI * 2); ctx.fill();
+        }
+        out = "T=" + a + " | Conc=" + b + "%";
+      } else if (item.id === "dil") {
+        const conc = (a / Math.max(b, 10)) * 100;
+        ctx.strokeStyle = "#94a3b8"; ctx.lineWidth = 3; ctx.strokeRect(320, 72, 320, 175);
+        const hBar = Math.min(165, (b / 100) * 165);
+        ctx.fillStyle = "rgba(167,139,250," + Math.min(0.85, Math.max(0.18, conc / 120)) + ")";
+        ctx.fillRect(323, 244 - hBar, 314, hBar);
+        out = "M_rel=" + conc.toFixed(1) + " | V=" + b;
+      } else if (item.id === "eq") {
+        const shift = a - b;
+        ctx.strokeStyle = "#334155"; ctx.lineWidth = 2; ctx.beginPath(); ctx.moveTo(150, 155); ctx.lineTo(W - 150, 155); ctx.stroke();
+        ctx.fillStyle = shift >= 0 ? "#a78bfa" : "#fbbf24";
+        ctx.beginPath(); ctx.arc(W * 0.5 + shift * 2.2, 155, 14, 0, Math.PI * 2); ctx.fill();
+        out = "Shift = " + shift;
+      } else if (item.id === "exo") {
+        const netH = a - b;
+        ctx.fillStyle = "#1e293b"; ctx.fillRect(200, 128, W - 400, 52);
+        const wBar = Math.min(W - 400, Math.max(20, ((netH + 100) / 200) * (W - 400)));
+        ctx.fillStyle = netH >= 0 ? "#fb7185" : "#38bdf8";
+        ctx.fillRect(200, 128, wBar, 52);
+        out = (netH >= 0 ? "Exo " : "Endo ") + netH;
+      } else if (item.id === "ely") {
+        const n = Math.max(5, Math.round((b / 100) * 20)), spd = 1 + a / 25;
+        ctx.strokeStyle = "#a78bfa"; ctx.lineWidth = 3; ctx.strokeRect(180, 72, W - 360, 175);
+        ctx.fillStyle = "#22d3ee";
+        for (let i = 0; i < n; i++) {
+          const x = 192 + ((i * 53 + st.tick * spd * (i % 2 ? 1.5 : -1.5)) % (W - 384));
+          const y = 92 + ((i * 37) % 135);
+          ctx.beginPath(); ctx.arc(x, y, 5, 0, Math.PI * 2); ctx.fill();
+        }
+        out = "V=" + a + " | Ions=" + b + "%";
+      } else if (item.id === "sol") {
+        const maxSol = Math.min(100, Math.round(a * 0.9 + 10)), diss = Math.min(b, maxSol);
+        ctx.fillStyle = "#1e293b"; ctx.fillRect(200, 128, W - 400, 52);
+        ctx.fillStyle = "#a78bfa"; ctx.fillRect(200, 128, ((W - 400) * diss) / 100, 52);
+        out = "Dissolved=" + diss + " / " + maxSol;
+      } else if (item.id === "vap") {
+        const vp = Math.min(100, Math.max(5, Math.round(a * 0.85 - b * 0.35 + 20)));
+        ctx.fillStyle = "#1e293b"; ctx.fillRect(200, 128, W - 400, 52);
+        ctx.fillStyle = "#22d3ee"; ctx.fillRect(200, 128, ((W - 400) * vp) / 100, 52);
+        out = "Vapor P = " + vp + "%";
+      } else if (item.id === "osm") {
+        const r = Math.max(35, Math.min(110, 72 + ((a - b) / 100) * 40));
+        ctx.strokeStyle = "#34d399"; ctx.lineWidth = 4; ctx.beginPath(); ctx.arc(W / 2, H / 2, r, 0, Math.PI * 2); ctx.stroke();
+        ctx.fillStyle = "rgba(52,211,153,0.16)"; ctx.fill();
+        out = "Radius = " + r.toFixed(0) + "px";
+      } else if (item.id === "enz") {
+        const ox = 110, oy = H - 48, gw = W - 190, gh = H - 105;
+        ctx.strokeStyle = "#475569"; ctx.beginPath(); ctx.moveTo(ox, oy - gh); ctx.lineTo(ox, oy); ctx.lineTo(ox + gw, oy); ctx.stroke();
+        ctx.strokeStyle = "#34d399"; ctx.lineWidth = 2.6; ctx.beginPath();
+        for (let t = 5; t <= 70; t++) {
+          const act = Math.exp(-Math.pow((t - 37) / 13, 2)) * (b / 100);
+          const x = ox + ((t - 5) / 65) * gw, y = oy - act * gh;
+          t === 5 ? ctx.moveTo(x, y) : ctx.lineTo(x, y);
+        }
+        ctx.stroke();
+        const cur = Math.exp(-Math.pow((a - 37) / 13, 2)) * (b / 100);
+        ctx.fillStyle = "#22d3ee"; ctx.beginPath(); ctx.arc(ox + ((a - 5) / 65) * gw, oy - cur * gh, 7, 0, Math.PI * 2); ctx.fill();
+        out = "T=" + a + " C | Rate=" + (cur * 100).toFixed(0) + "%";
+      } else if (item.id === "pho") {
+        const rate = Math.min(100, Math.round(a * 0.55 + b * 0.45));
+        ctx.fillStyle = "#1e293b"; ctx.fillRect(200, 128, W - 400, 52);
+        ctx.fillStyle = "#34d399"; ctx.fillRect(200, 128, ((W - 400) * rate) / 100, 52);
+        out = "Rate = " + rate + "% | Light=" + a + " | CO2=" + b;
+      } else if (item.id === "pul") {
+        const beat = Math.abs(Math.sin(st.tick * (a / 320)));
+        ctx.fillStyle = "#34d399"; ctx.beginPath(); ctx.arc(W / 2, H / 2, 34 + beat * (b * 0.34), 0, Math.PI * 2); ctx.fill();
+        out = "HR=" + a + " bpm | Vol=" + b + "%";
+      } else if (item.id === "gen") {
+        const dom = Math.min(100, Math.max(0, a));
+        ctx.fillStyle = "#34d399"; ctx.fillRect(200, 120, (W - 400) * (dom / 100), 65);
+        ctx.fillStyle = "#22d3ee"; ctx.fillRect(200 + (W - 400) * (dom / 100), 120, (W - 400) * (1 - dom / 100), 65);
+        out = "Dominant=" + dom + "% | Recessive=" + (100 - dom) + "%";
+      } else if (item.id === "nep") {
+        const netP = a - b;
+        ctx.strokeStyle = "#fb7185"; ctx.lineWidth = 9; ctx.beginPath(); ctx.arc(360, 155, 70, 0.3, Math.PI * 1.7); ctx.stroke();
+        ctx.strokeStyle = "#34d399"; ctx.lineWidth = 2.5; ctx.beginPath(); ctx.arc(360, 155, 98, 0.1, Math.PI * 1.9); ctx.stroke();
+        out = "P_net = " + netP;
+      } else if (item.id === "res") {
+        const atp = Math.min(100, Math.round(a * 0.5 + b * 0.5));
+        ctx.fillStyle = "#1e293b"; ctx.fillRect(200, 128, W - 400, 52);
+        ctx.fillStyle = "#34d399"; ctx.fillRect(200, 128, ((W - 400) * atp) / 100, 52);
+        out = "ATP Yield = " + atp + "%";
+      } else if (item.id === "neu") {
+        const spd = 1 + b / 25, px = 140 + ((st.tick * spd * 3) % (W - 280));
+        ctx.strokeStyle = "#34d399"; ctx.lineWidth = 4; ctx.beginPath(); ctx.moveTo(140, 155); ctx.lineTo(W - 140, 155); ctx.stroke();
+        ctx.fillStyle = "#22d3ee"; ctx.beginPath(); ctx.arc(px, 155, 9, 0, Math.PI * 2); ctx.fill();
+        out = "Stim=" + a + " | Speed=" + b;
+      } else if (item.id === "imm") {
+        const netDef = a - b;
+        ctx.fillStyle = "#1e293b"; ctx.fillRect(200, 128, W - 400, 52);
+        ctx.fillStyle = netDef >= 0 ? "#34d399" : "#fb7185";
+        ctx.fillRect(200, 128, ((W - 400) * Math.min(100, Math.max(10, netDef + 50))) / 100, 52);
+        out = "Defense Delta = " + netDef;
+      } else if (item.id === "dna") {
+        const rate = Math.min(100, Math.round(a * 0.5 + b * 0.5));
+        ctx.strokeStyle = "#34d399"; ctx.lineWidth = 3; ctx.beginPath();
+        for (let x = 120; x <= W - 120; x += 12) {
+          const y1 = 155 - 35 * Math.sin(x * 0.03), y2 = 155 + 35 * Math.sin(x * 0.03);
+          ctx.moveTo(x, y1); ctx.lineTo(x, y2);
+        }
+        ctx.stroke();
+        out = "Replication = " + rate + "%";
+      }
+
+      document.getElementById("dOut").textContent = out;
+      const ok = Boolean(item.ok(a, b)), t = TXT[st.lang];
+      document.getElementById("mBox").className = "box" + (ok ? " done" : "");
+      document.getElementById("hMiss").textContent = ok ? t.done : t.miss;
+      document.getElementById("dMiss").textContent = item[st.lang].m;
+    }
+
+    setInterval(() => {
+      if (!st.play || !st.id) return;
+      st.tick++;
+      const item = DATA.find(x => x.id === st.id);
+      if (item && item.anim) draw();
+    }, 50);
+
+    document.querySelectorAll("#filters button").forEach(btn => {
+      btn.onclick = () => {
+        document.querySelectorAll("#filters button").forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        st.cat = btn.dataset.c;
+        paintUI();
+      };
+    });
+    document.getElementById("langBtn").onclick = () => { st.lang = st.lang === "en" ? "tr" : "en"; paintUI(); };
+    document.getElementById("homeBtn").onclick = goHome;
+    document.getElementById("backBtn").onclick = goHome;
+    document.getElementById("pauseBtn").onclick = () => { st.play = !st.play; paintUI(); };
+    document.getElementById("resetBtn").onclick = () => { if (st.id) openSim(st.id); };
+    p1.oninput = draw; p2.oninput = draw;
+    paintUI();
+  </script>
+</body>
+</html>
