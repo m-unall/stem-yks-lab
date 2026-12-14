@@ -1,14 +1,14 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="tr">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>STEM Science Lab — 30 Interactive Simulations</title>
+  <title>Fen Bilimleri Laboratuvarı — 30 Etkileşimli Simülasyon</title>
   <style>
     :root {
       --bg: #050a14;
-      --card: rgba(13, 22, 40, 0.90);
-      --card2: rgba(23, 37, 66, 0.96);
+      --card: rgba(13, 22, 40, 0.92);
+      --card2: rgba(23, 37, 66, 0.98);
       --text: #f8fafc;
       --muted: #94a3b8;
       --cyan: #22d3ee;
@@ -115,24 +115,24 @@
   <div class="wrap">
     <header>
       <div>
-        <h1 id="title">STEM Science Lab</h1>
-        <p class="sub" id="subtitle">30 Distinct Interactive Simulations: 10 Physics, 10 Chemistry, 10 Biology</p>
+        <h1 id="title">Fen Bilimleri Laboratuvarı</h1>
+        <p class="sub" id="subtitle">30 Farklı Etkileşimli Simülasyon: 10 Fizik, 10 Kimya, 10 Biyoloji</p>
       </div>
       <div style="display:flex;gap:6px;align-items:center;">
-        <button id="homeBtn" class="hidden">Catalog</button>
-        <button id="langBtn">TR</button>
+        <button id="homeBtn" class="hidden">Katalog</button>
+        <button id="langBtn">EN</button>
       </div>
     </header>
 
     <div id="catalogWrap">
       <div class="controls-bar">
         <div class="filters" id="filters">
-          <button class="active" data-c="ALL" id="fAll">All (30)</button>
-          <button data-c="Physics" id="fPhy">Physics (10)</button>
-          <button data-c="Chemistry" id="fChem">Chemistry (10)</button>
-          <button data-c="Biology" id="fBio">Biology (10)</button>
+          <button class="active" data-c="ALL" id="fAll">Tümü (30)</button>
+          <button data-c="Physics" id="fPhy">Fizik (10)</button>
+          <button data-c="Chemistry" id="fChem">Kimya (10)</button>
+          <button data-c="Biology" id="fBio">Biyoloji (10)</button>
         </div>
-        <input id="searchInput" class="search-box" type="text" placeholder="Search simulation..." />
+        <input id="searchInput" class="search-box" type="text" placeholder="Simülasyon ara..." />
       </div>
       <div id="catalog" class="grid"></div>
     </div>
@@ -141,9 +141,9 @@
       <div class="box">
         <div class="top-bar">
           <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
-            <button id="backBtn">&larr; Catalog</button>
+            <button id="backBtn">&larr; Katalog</button>
             <span class="tag" id="dTag">PHYSICS</span>
-            <h2 id="dTitle">Title</h2>
+            <h2 id="dTitle">Başlık</h2>
           </div>
           <div class="readout" id="dOut">-</div>
         </div>
@@ -153,8 +153,8 @@
         <div class="row">
           <div id="presets" style="display:flex;gap:6px;flex-wrap:wrap;"></div>
           <div style="display:flex;gap:6px;">
-            <button id="pauseBtn">Pause</button>
-            <button id="resetBtn">Reset</button>
+            <button id="pauseBtn">Duraklat</button>
+            <button id="resetBtn">Sıfırla</button>
           </div>
         </div>
 
@@ -170,9 +170,9 @@
         </div>
 
         <div class="notes">
-          <div class="box"><h4 id="hSum">Summary</h4><p id="dSum"></p></div>
-          <div class="box"><h4 id="hForm">Formula</h4><p id="dForm"></p></div>
-          <div class="box" id="mBox"><h4 id="hMiss">Mission</h4><p id="dMiss"></p></div>
+          <div class="box"><h4 id="hSum">Konu Anlatımı</h4><p id="dSum"></p></div>
+          <div class="box"><h4 id="hForm">Temel Formül</h4><p id="dForm"></p></div>
+          <div class="box" id="mBox"><h4 id="hMiss">Deney Görevi</h4><p id="dMiss"></p></div>
         </div>
       </div>
     </div>
@@ -180,14 +180,6 @@
 
   <script>
     const TXT = {
-      en: {
-        title: "STEM Science Lab",
-        sub: "30 Distinct Interactive Simulations: 10 Physics, 10 Chemistry, 10 Biology",
-        cat: "Catalog", all: "All (30)", phy: "Physics (10)", chem: "Chemistry (10)", bio: "Biology (10)",
-        pause: "Pause", play: "Play", reset: "Reset",
-        sum: "Lesson Summary", form: "Core Formula", miss: "Lab Mission", done: "Mission Done!",
-        searchPh: "Search simulation...", openLab: "Open Simulation →", noMatch: "No matching simulation found."
-      },
       tr: {
         title: "Fen Bilimleri Laboratuvarı",
         sub: "30 Farklı Etkileşimli Simülasyon: 10 Fizik, 10 Kimya, 10 Biyoloji",
@@ -195,93 +187,699 @@
         pause: "Duraklat", play: "Oynat", reset: "Sıfırla",
         sum: "Konu Anlatımı", form: "Temel Formül", miss: "Deney Görevi", done: "Görev Tamam!",
         searchPh: "Simülasyon ara...", openLab: "Simülasyonu Aç →", noMatch: "Aramayla eşleşen simülasyon bulunamadı."
+      },
+      en: {
+        title: "STEM Science Lab",
+        sub: "30 Distinct Interactive Simulations: 10 Physics, 10 Chemistry, 10 Biology",
+        cat: "Catalog", all: "All (30)", phy: "Physics (10)", chem: "Chemistry (10)", bio: "Biology (10)",
+        pause: "Pause", play: "Play", reset: "Reset",
+        sum: "Lesson Summary", form: "Core Formula", miss: "Lab Mission", done: "Mission Done!",
+        searchPh: "Search simulation...", openLab: "Open Simulation →", noMatch: "No matching simulation found."
       }
     };
 
     const DATA = [
-      // ================= PHYSICS (10) =================
+      // ================= FİZİK (10) =================
       {
         id: "proj", cat: "Physics", anim: true, r1: [20, 100, 75], r2: [15, 85, 45],
-        pre: [{ en: "45 deg Max", tr: "45 deg Maks.", a: 80, b: 45 }, { en: "70 deg High", tr: "70 deg Yüksek", a: 75, b: 70 }],
+        pre: [{ tr: "45° Maks.", en: "45° Max", a: 80, b: 45 }, { tr: "70° Yüksek", en: "70° High", a: 75, b: 70 }],
         ok: (a, b) => Math.abs(b - 45) <= 2 && a >= 60,
-        en: { t: "Projectile Motion", d: "Range, apex height and parabolic trajectory under gravity.", p1: "Speed", p2: "Angle (deg)", s: "Horizontal velocity remains constant while vertical velocity changes linearly due to gravity.", f: "R = (v0^2 * sin 2t) / g", m: "Set Speed >= 60 and Angle ~ 45 deg." },
-        tr: { t: "Eğik Atış Hareketi", d: "Yerçekimi altında menzil, maksimum yükseklik ve parabolik yörünge.", p1: "İlk Hız", p2: "Açı (deg)", s: "Yatay hız sabit kalırken düşey hız yerçekimi ivmesiyle düzgün değişir.", f: "Menzil = (v0^2 * sin 2t) / g", m: "İlk Hız >= 60 ve Açı ~ 45 deg yap." }
+        tr: { t: "Eğik Atış Hareketi", d: "Yerçekimi altında menzil, maksimum yükseklik ve parabolik yörünge.", p1: "İlk Hız", p2: "Açı (°)", s: "Yatay hız sabit kalırken düşey hız yerçekimi ivmesiyle düzgün değişir.", f: "Menzil = (v₀² · sin 2θ) / g", m: "İlk Hız >= 60 ve Açı ~ 45° yap." },
+        en: { t: "Projectile Motion", d: "Range, apex height and parabolic trajectory under gravity.", p1: "Speed", p2: "Angle (°)", s: "Horizontal velocity remains constant while vertical velocity changes linearly due to gravity.", f: "R = (v₀² · sin 2θ) / g", m: "Set Speed >= 60 and Angle ~ 45°." }
       },
       {
         id: "lens", cat: "Physics", anim: false, r1: [25, 170, 115], r2: [30, 95, 55],
-        pre: [{ en: "Beyond 2F", tr: "2F Dışı", a: 155, b: 50 }, { en: "Inside F", tr: "F İçi", a: 35, b: 65 }],
+        pre: [{ tr: "2F Dışı", en: "Beyond 2F", a: 155, b: 50 }, { tr: "F İçi", en: "Inside F", a: 35, b: 65 }],
         ok: (a, b) => a < b * 1.4,
-        en: { t: "Convex Lens Optics", d: "Principal rays, focal points and real/virtual image formation.", p1: "Object Dist", p2: "Focal Len (f)", s: "Parallel rays refract through focal point F; objects inside F form upright virtual images.", f: "1/f = 1/do + 1/di", m: "Move Object Dist inside focal length f." },
-        tr: { t: "İnce Kenarlı Mercek", d: "Odak noktaları, kırılan ışınlar ve gerçek/sanal görüntü oluşumu.", p1: "Cisim Uzaklığı", p2: "Odak (f)", s: "Asal eksene paralel ışınlar odaktan geçer; odak içindeki cismin düz sanal görüntüsü oluşur.", f: "1/f = 1/do + 1/di", m: "Cisim Uzaklığını Odak'tan küçük yap." }
+        tr: { t: "İnce Kenarlı Mercek", d: "Odak noktaları, kırılan ışınlar ve gerçek/sanal görüntü oluşumu.", p1: "Cisim Uzaklığı", p2: "Odak (f)", s: "Asal eksene paralel ışınlar odaktan geçer; odak içindeki cismin düz sanal görüntüsü oluşur.", f: "1/f = 1/d₀ + 1/dᵢ", m: "Cisim Uzaklığını Odak'tan küçük yap." },
+        en: { t: "Convex Lens Optics", d: "Principal rays, focal points and real/virtual image formation.", p1: "Object Dist", p2: "Focal Len (f)", s: "Parallel rays refract through focal point F; objects inside F form upright virtual images.", f: "1/f = 1/d₀ + 1/dᵢ", m: "Move Object Dist inside focal length f." }
       },
       {
         id: "ohm", cat: "Physics", anim: true, r1: [10, 100, 75], r2: [10, 100, 25],
-        pre: [{ en: "High Current", tr: "Yüksek Akım", a: 95, b: 15 }, { en: "High R", tr: "Yüksek Direnç", a: 30, b: 90 }],
+        pre: [{ tr: "Yüksek Akım", en: "High Current", a: 95, b: 15 }, { tr: "Yüksek Direnç", en: "High R", a: 30, b: 90 }],
         ok: (a, b) => (a / Math.max(b, 1)) >= 4.0,
-        en: { t: "Ohm's Law & Circuit", d: "Source cell, zig-zag resistor and animated charge flow.", p1: "Voltage (V)", p2: "Resistance (R)", s: "Current increases proportionally with voltage and decreases as resistance rises.", f: "I = V / R  |  P = V * I", m: "Reach Current I >= 4.00 A." },
-        tr: { t: "Ohm Yasası ve Devre", d: "Üreteç, direnç ve devrede hareket eden yükler.", p1: "Gerilim (V)", p2: "Direnç (R)", s: "Direnç sabitken gerilim arttıkça akım şiddeti artar; direnç büyüdükçe akım azalır.", f: "İ = V / R  |  P = V * İ", m: "Akımı (I) >= 4.00 A yap." }
+        tr: { t: "Ohm Yasası ve Devre", d: "Üreteç, direnç ve devrede hareket eden yükler.", p1: "Gerilim (V)", p2: "Direnç (R)", s: "Direnç sabitken gerilim arttıkça akım şiddeti artar; direnç büyüdükçe akım azalır.", f: "İ = V / R  |  P = V · İ", m: "Akımı (İ) >= 4.00 A yap." },
+        en: { t: "Ohm's Law & Circuit", d: "Source cell, zig-zag resistor and animated charge flow.", p1: "Voltage (V)", p2: "Resistance (R)", s: "Current increases proportionally with voltage and decreases as resistance rises.", f: "I = V / R  |  P = V · I", m: "Reach Current I >= 4.00 A." }
       },
       {
         id: "pend", cat: "Physics", anim: true, r1: [20, 100, 65], r2: [8, 45, 24],
-        pre: [{ en: "Long String", tr: "Uzun İp", a: 95, b: 20 }, { en: "Short String", tr: "Kısa İp", a: 25, b: 25 }],
+        pre: [{ tr: "Uzun İp", en: "Long String", a: 95, b: 20 }, { tr: "Kısa İp", en: "Short String", a: 25, b: 25 }],
         ok: (a, b) => a >= 85 && b <= 25,
-        en: { t: "Simple Pendulum", d: "Pivot swing arc, string length and harmonic bob motion.", p1: "Length", p2: "Amplitude", s: "Longer pendulum length increases oscillation period while amplitude sets max swing angle.", f: "T = 2 * pi * sqrt(L / g)", m: "Set Length >= 85 and Amplitude <= 25." },
-        tr: { t: "Basit Sarkaç", d: "Askı noktası, salınım yayı ve sarkaç hareketi.", p1: "İp Boyu", p2: "Genlik", s: "İp boyu uzadıkça periyot artar; genlik maksimum sapma açısını belirler.", f: "T = 2 * pi * sqrt(L / g)", m: "İp Boyu >= 85 ve Genlik <= 25 yap." }
+        tr: { t: "Basit Sarkaç", d: "Askı noktası, salınım yayı ve sarkaç hareketi.", p1: "İp Boyu", p2: "Genlik", s: "İp boyu uzadıkça periyot artar; genlik maksimum sapma açısını belirler.", f: "T = 2π · √(L / g)", m: "İp Boyu >= 85 ve Genlik <= 25 yap." },
+        en: { t: "Simple Pendulum", d: "Pivot swing arc, string length and harmonic bob motion.", p1: "Length", p2: "Amplitude", s: "Longer pendulum length increases oscillation period while amplitude sets max swing angle.", f: "T = 2π · √(L / g)", m: "Set Length >= 85 and Amplitude <= 25." }
       },
       {
         id: "wave", cat: "Physics", anim: true, r1: [15, 90, 50], r2: [10, 100, 55],
-        pre: [{ en: "High Freq", tr: "Yüksek Frekans", a: 60, b: 85 }, { en: "Tall Wave", tr: "Yüksek Genlik", a: 85, b: 35 }],
+        pre: [{ tr: "Yüksek Frekans", en: "High Freq", a: 60, b: 85 }, { tr: "Yüksek Genlik", en: "Tall Wave", a: 85, b: 35 }],
         ok: (a, b) => a >= 75 && b >= 70,
-        en: { t: "Transverse Wave", d: "Equilibrium axis, crests, troughs and wave propagation.", p1: "Amplitude", p2: "Frequency", s: "Amplitude sets peak displacement from equilibrium; higher frequency increases wave density.", f: "v = lambda * f", m: "Set Amplitude >= 75 and Frequency >= 70." },
-        tr: { t: "Enine Dalga", d: "Denge ekseni, tepe-çukur noktaları ve dalga ilerlemesi.", p1: "Genlik", p2: "Frekans", s: "Genlik denge konumundan maksimum uzaklıktır; frekans birim zamandaki dalga sayısını artırır.", f: "v = dalga_boyu * f", m: "Genlik >= 75 ve Frekans >= 70 yap." }
+        tr: { t: "Enine Dalga", d: "Denge ekseni, tepe-çukur noktaları ve dalga ilerlemesi.", p1: "Genlik", p2: "Frekans", s: "Genlik denge konumundan maksimum uzaklıktır; frekans birim zamandaki dalga sayısını artırır.", f: "v = λ · f", m: "Genlik >= 75 ve Frekans >= 70 yap." },
+        en: { t: "Transverse Wave", d: "Equilibrium axis, crests, troughs and wave propagation.", p1: "Amplitude", p2: "Frequency", s: "Amplitude sets peak displacement from equilibrium; higher frequency increases wave density.", f: "v = λ · f", m: "Set Amplitude >= 75 and Frequency >= 70." }
       },
       {
         id: "acc", cat: "Physics", anim: true, r1: [10, 100, 60], r2: [10, 100, 35],
-        pre: [{ en: "Fast Accel", tr: "Hızlı İvme", a: 90, b: 20 }, { en: "Heavy Mass", tr: "Ağır Kütle", a: 40, b: 90 }],
+        pre: [{ tr: "Hızlı İvme", en: "Fast Accel", a: 90, b: 20 }, { tr: "Ağır Kütle", en: "Heavy Mass", a: 40, b: 90 }],
         ok: (a, b) => (a / Math.max(b, 1)) >= 3.0,
-        en: { t: "Newton's 2nd Law", d: "Force vector arrow, block mass and track acceleration.", p1: "Force (F)", p2: "Mass (m)", s: "Net force accelerates a mass directly with F and inversely with m.", f: "F_net = m * a", m: "Reach acceleration a >= 3.00." },
-        tr: { t: "Newton'un 2. Yasası", d: "Kuvvet vektörü, kütle ve ray üzerinde ivmelenen cisim.", p1: "Kuvvet (F)", p2: "Kütle (m)", s: "Kuvvet büyüdükçe ivme artar, kütle büyüdükçe aynı kuvvette ivme azalır.", f: "F_net = m * a", m: "İvmeyi (a) >= 3.00 yap." }
+        tr: { t: "Newton'un 2. Yasası", d: "Kuvvet vektörü, kütle ve ray üzerinde ivmelenen cisim.", p1: "Kuvvet (F)", p2: "Kütle (m)", s: "Kuvvet büyüdükçe ivme artar, kütle büyüdükçe aynı kuvvette ivme azalır.", f: "F_net = m · a", m: "İvmeyi (a) >= 3.00 yap." },
+        en: { t: "Newton's 2nd Law", d: "Force vector arrow, block mass and track acceleration.", p1: "Force (F)", p2: "Mass (m)", s: "Net force accelerates a mass directly with F and inversely with m.", f: "F_net = m · a", m: "Reach acceleration a >= 3.00." }
       },
       {
         id: "fall", cat: "Physics", anim: true, r1: [10, 100, 70], r2: [0, 100, 20],
-        pre: [{ en: "Vacuum Drop", tr: "Boşlukta Düşüş", a: 80, b: 10 }, { en: "Air Drag", tr: "Hava Direnci", a: 80, b: 85 }],
+        pre: [{ tr: "Boşlukta Düşüş", en: "Vacuum Drop", a: 80, b: 10 }, { tr: "Hava Direnci", en: "Air Drag", a: 80, b: 85 }],
         ok: (a, b) => a >= 70 && b <= 25,
-        en: { t: "Free Fall & Drag", d: "Height scale, falling sphere and upward drag force vector.", p1: "Drop Height", p2: "Air Drag %", s: "Upward air resistance opposes downward motion and reduces descent speed.", f: "h = 0.5 * g * t^2", m: "Set Drop Height >= 70 and Air Drag <= 25%." },
-        tr: { t: "Serbest Düşme ve Direnç", d: "Yükseklik ölçeği, düşen küre ve yukarı yönlü direnç vektörü.", p1: "Yükseklik", p2: "Hava Direnci %", s: "Hava direnci harekete ters yönde etki ederek düşüş hızını sınırlar.", f: "h = 0.5 * g * t^2", m: "Yüksekliği >= 70 ve Hava Direncini <= %25 yap." }
+        tr: { t: "Serbest Düşme ve Direnç", d: "Yükseklik ölçeği, düşen küre ve yukarı yönlü direnç vektörü.", p1: "Yükseklik", p2: "Hava Direnci %", s: "Hava direnci harekete ters yönde etki ederek düşüş hızını sınırlar.", f: "h = ½ · g · t²", m: "Yüksekliği >= 70 ve Hava Direncini <= %25 yap." },
+        en: { t: "Free Fall & Drag", d: "Height scale, falling sphere and upward drag force vector.", p1: "Drop Height", p2: "Air Drag %", s: "Upward air resistance opposes downward motion and reduces descent speed.", f: "h = ½ · g · t²", m: "Set Drop Height >= 70 and Air Drag <= 25%." }
       },
       {
         id: "spr", cat: "Physics", anim: true, r1: [10, 100, 65], r2: [10, 100, 50],
-        pre: [{ en: "Stiff Spring", tr: "Sert Yay", a: 90, b: 70 }, { en: "Soft Spring", tr: "Yumuşak Yay", a: 25, b: 50 }],
+        pre: [{ tr: "Sert Yay", en: "Stiff Spring", a: 90, b: 70 }, { tr: "Yumuşak Yay", en: "Soft Spring", a: 25, b: 50 }],
         ok: (a, b) => a >= 80 && b >= 60,
-        en: { t: "Hooke's Law & Spring", d: "Fixed wall anchor, spring coils and oscillating block.", p1: "Spring k", p2: "Stretch (x)", s: "Restoring force increases with spring stiffness k and displacement x.", f: "F = -k * x  |  E = 0.5 * k * x^2", m: "Set Spring k >= 80 and Stretch >= 60." },
-        tr: { t: "Hooke Yasası ve Yay", d: "Sabit duvar, yay sarmalı ve salınan kütle.", p1: "Yay Sabiti (k)", p2: "Uzama (x)", s: "Geri çağırıcı yay kuvveti yay sabiti (k) ve uzama miktarıyla (x) orantılıdır.", f: "F = -k * x  |  E = 0.5 * k * x^2", m: "Yay Sabitini >= 80 ve Uzamayı >= 60 yap." }
+        tr: { t: "Hooke Yasası ve Yay", d: "Sabit duvar, yay sarmalı ve salınan kütle.", p1: "Yay Sabiti (k)", p2: "Uzama (x)", s: "Geri çağırıcı yay kuvveti yay sabiti (k) ve uzama miktarıyla (x) orantılıdır.", f: "F = -k · x  |  E = ½ · k · x²", m: "Yay Sabitini >= 80 ve Uzamayı >= 60 yap." },
+        en: { t: "Hooke's Law & Spring", d: "Fixed wall anchor, spring coils and oscillating block.", p1: "Spring k", p2: "Stretch (x)", s: "Restoring force increases with spring stiffness k and displacement x.", f: "F = -k · x  |  E = ½ · k · x²", m: "Set Spring k >= 80 and Stretch >= 60." }
       },
       {
         id: "cap", cat: "Physics", anim: false, r1: [10, 100, 60], r2: [10, 100, 55],
-        pre: [{ en: "High Charge", tr: "Yüksek Yük", a: 90, b: 90 }, { en: "Low Charge", tr: "Düşük Yük", a: 25, b: 25 }],
+        pre: [{ tr: "Yüksek Yük", en: "High Charge", a: 90, b: 90 }, { tr: "Düşük Yük", en: "Low Charge", a: 25, b: 25 }],
         ok: (a, b) => (a * b) >= 6400,
-        en: { t: "Parallel-Plate Capacitor", d: "Charged plates (+/-) and dielectric field intensity.", p1: "Capacitance", p2: "Voltage (V)", s: "Higher capacitance or voltage increases stored charge Q between plates.", f: "Q = C * V", m: "Reach C * V >= 6400." },
-        tr: { t: "Paralel Levha Kondansatör", d: "+/- yüklü levhalar ve levhalar arası alan yoğunluğu.", p1: "Sığa (C)", p2: "Gerilim (V)", s: "Sığa veya potansiyel fark arttıkça levhalarda depolanan yük (Q) artar.", f: "Q = C * V", m: "C * V çarpımını >= 6400 yap." }
+        tr: { t: "Paralel Levha Kondansatör", d: "+/- yüklü levhalar ve levhalar arası alan yoğunluğu.", p1: "Sığa (C)", p2: "Gerilim (V)", s: "Sığa veya potansiyel fark arttıkça levhalarda depolanan yük (Q) artar.", f: "Q = C · V", m: "C · V çarpımını >= 6400 yap." },
+        en: { t: "Parallel-Plate Capacitor", d: "Charged plates (+/-) and dielectric field intensity.", p1: "Capacitance", p2: "Voltage (V)", s: "Higher capacitance or voltage increases stored charge Q between plates.", f: "Q = C · V", m: "Reach C · V >= 6400." }
       },
       {
         id: "buo", cat: "Physics", anim: false, r1: [10, 100, 40], r2: [20, 100, 75],
-        pre: [{ en: "Floating", tr: "Yüzme", a: 30, b: 85 }, { en: "Sinking", tr: "Batma", a: 90, b: 35 }],
+        pre: [{ tr: "Yüzme", en: "Floating", a: 30, b: 85 }, { tr: "Batma", en: "Sinking", a: 90, b: 35 }],
         ok: (a, b) => b > a + 30,
-        en: { t: "Buoyancy & Fluid Density", d: "Fluid surface line, floating/sinking block and buoyancy arrow.", p1: "Object Density", p2: "Fluid Density", s: "Higher fluid density increases upward buoyant force and helps less dense objects float.", f: "F_b = rho_fluid * V_sub * g", m: "Set Fluid Density > Object Density + 30." },
-        tr: { t: "Kaldırma Kuvveti ve Sıvı", d: "Sıvı yüzeyi, batan/yüzen cisim ve kaldırma kuvveti oku.", p1: "Cisim Yoğunluğu", p2: "Sıvı Yoğunluğu", s: "Sıvı yoğunluğu arttıkça kaldırma kuvveti artar ve cisim yukarı doğru dengelenir.", f: "F_k = d_sıvı * V_batan * g", m: "Sıvı Yoğunluğunu Cisim Yoğunluğu + 30'dan büyük yap." }
+        tr: { t: "Kaldırma Kuvveti ve Sıvı", d: "Sıvı yüzeyi, batan/yüzen cisim ve kaldırma kuvveti oku.", p1: "Cisim Yoğunluğu", p2: "Sıvı Yoğunluğu", s: "Sıvı yoğunluğu arttıkça kaldırma kuvveti artar ve cisim yukarı doğru dengelenir.", f: "F_k = d_sıvı · V_batan · g", m: "Sıvı Yoğunluğunu Cisim Yoğunluğu + 30'dan büyük yap." },
+        en: { t: "Buoyancy & Fluid Density", d: "Fluid surface line, floating/sinking block and buoyancy arrow.", p1: "Object Density", p2: "Fluid Density", s: "Higher fluid density increases upward buoyant force and helps less dense objects float.", f: "F_b = ρ_fluid · V_sub · g", m: "Set Fluid Density > Object Density + 30." }
       },
 
-      // ================= CHEMISTRY (10) =================
+      // ================= KİMYA (10) =================
       {
         id: "ph", cat: "Chemistry", anim: false, r1: [0, 100, 80], r2: [0, 100, 20],
-        pre: [{ en: "Acidic", tr: "Asidik", a: 85, b: 20 }, { en: "Basic", tr: "Bazik", a: 20, b: 85 }],
+        pre: [{ tr: "Asidik", en: "Acidic", a: 85, b: 20 }, { tr: "Bazik", en: "Basic", a: 20, b: 85 }],
         ok: (a, b) => (a - b) >= 55,
-        en: { t: "Acid-Base pH Scale", d: "0–14 color gradient scale and live pH indicator.", p1: "Acid", p2: "Base", s: "pH < 7 is acidic, pH = 7 is neutral, and pH > 7 is basic.", f: "pH + pOH = 14", m: "Reach pH <= 3.5." },
-        tr: { t: "Asit-Baz ve pH Skalası", d: "0-14 renk skalası üzerinde anlık pH göstergesi.", p1: "Asit", p2: "Baz", s: "pH < 7 asidik, pH = 7 nötr, pH > 7 bazik ortamı gösterir.", f: "pH + pOH = 14", m: "pH <= 3.5 elde et." }
+        tr: { t: "Asit-Baz ve pH Skalası", d: "0-14 renk skalası üzerinde anlık pH göstergesi.", p1: "Asit", p2: "Baz", s: "pH < 7 asidik, pH = 7 nötr, pH > 7 bazik ortamı gösterir.", f: "pH + pOH = 14", m: "pH <= 3.5 elde et." },
+        en: { t: "Acid-Base pH Scale", d: "0–14 color gradient scale and live pH indicator.", p1: "Acid", p2: "Base", s: "pH < 7 is acidic, pH = 7 is neutral, and pH > 7 is basic.", f: "pH + pOH = 14", m: "Reach pH <= 3.5." }
       },
       {
         id: "gas", cat: "Chemistry", anim: true, r1: [25, 100, 60], r2: [10, 100, 65],
-        pre: [{ en: "Hot & Small", tr: "Sıcak & Dar", a: 30, b: 90 }, { en: "Cool & Wide", tr: "Soğuk & Geniş", a: 95, b: 20 }],
+        pre: [{ tr: "Sıcak & Dar", en: "Hot & Small", a: 30, b: 90 }, { tr: "Soğuk & Geniş", en: "Cool & Wide", a: 95, b: 20 }],
         ok: (a, b) => (b / Math.max(a, 1)) >= 2.2,
-        en: { t: "Ideal Gas Piston", d: "Adjustable piston chamber and thermal gas particles.", p1: "Volume (V)", p2: "Temp (T)", s: "Smaller volume or higher temperature increases molecular motion and pressure.", f: "P * V = n * R * T", m: "Reach T/V ratio >= 2.20." },
-        tr: { t: "İdeal Gaz Pistonu", d: "Hareketli piston odası ve sıcaklığa bağlı gaz tanecikleri.", p1: "Hacim (V)", p2: "Sıcaklık (T)", s: "
+        tr: { t: "İdeal Gaz Pistonu", d: "Hareketli piston odası ve sıcaklığa bağlı gaz tanecikleri.", p1: "Hacim (V)", p2: "Sıcaklık (T)", s: "Hacim azaldıkça veya sıcaklık arttıkça tanecik hareketi ve basınç artar.", f: "P · V = n · R · T", m: "T/V oranını >= 2.20 yap." },
+        en: { t: "Ideal Gas Piston", d: "Adjustable piston chamber and thermal gas particles.", p1: "Volume (V)", p2: "Temp (T)", s: "Smaller volume or higher temperature increases molecular motion and pressure.", f: "P · V = n · R · T", m: "Reach T/V ratio >= 2.20." }
+      },
+      {
+        id: "dec", cat: "Chemistry", anim: false, r1: [0, 100, 50], r2: [10, 100, 50],
+        pre: [{ tr: "1 Yarı Ömür", en: "1 Half-Life", a: 50, b: 50 }, { tr: "2 Yarı Ömür", en: "2 Half-Lives", a: 80, b: 40 }],
+        ok: (a, b) => Math.abs((a / Math.max(b, 1)) - 2) <= 0.15,
+        tr: { t: "Radyoaktif Bozunma", d: "Üstel bozunma grafiği ve kalan madde noktası.", p1: "Geçen Süre", p2: "Yarı Ömür", s: "Her yarı ömür (T) sonunda kalan kararsız çekirdek oranı yarıya iner.", f: "N = N₀ · (½)^(t / T)", m: "Geçen Süre / Yarı Ömür oranını ~ 2.0 yap." },
+        en: { t: "Radioactive Decay", d: "Exponential decay curve and remaining nucleus marker.", p1: "Elapsed Time", p2: "Half-Life", s: "Each half-life T halves the remaining undecayed nuclei.", f: "N = N₀ · (½)^(t / T)", m: "Set Elapsed Time / Half-Life ~ 2.0." }
+      },
+      {
+        id: "col", cat: "Chemistry", anim: true, r1: [15, 100, 65], r2: [20, 100, 70],
+        pre: [{ tr: "Hızlı & Yoğun", en: "Fast & Dense", a: 90, b: 90 }, { tr: "Yavaş & Seyrek", en: "Slow & Sparse", a: 25, b: 30 }],
+        ok: (a, b) => a >= 80 && b >= 80,
+        tr: { t: "Çarpışma Teorisi", d: "Kap içinde çarpışan iki farklı tepkime taneciği.", p1: "Sıcaklık", p2: "Derişim", s: "Sıcaklık ve derişim arttıkça çarpışma sıklığı ve tepkime hızı yükselir.", f: "Hız ~ Etkin Çarpışma", m: "Sıcaklık >= 80 ve Derişim >= 80 yap." },
+        en: { t: "Collision Theory", d: "Two reactant particle species colliding inside a flask.", p1: "Temp", p2: "Concentration", s: "Higher temperature and concentration boost collision frequency and reaction rate.", f: "Rate ~ Effective Collisions", m: "Set Temp >= 80 and Concentration >= 80." }
+      },
+      {
+        id: "dil", cat: "Chemistry", anim: false, r1: [10, 100, 50], r2: [10, 100, 60],
+        pre: [{ tr: "Derişik", en: "Concentrated", a: 90, b: 20 }, { tr: "Seyreltik", en: "Diluted", a: 30, b: 85 }],
+        ok: (a, b) => b >= 80 && a <= 40,
+        tr: { t: "Molarite ve Seyreltme", d: "Dereceli behere göre sıvı seviyesi ve renk yoğunluğu.", p1: "Çözünen", p2: "Toplam Hacim", s: "Hacim arttıkça birim hacimdeki çözünen yoğunluğu (derişim) azalır.", f: "M₁ · V₁ = M₂ · V₂", m: "Çözünen <= 40 ve Toplam Hacim >= 80 yap." },
+        en: { t: "Molarity & Dilution", d: "Graduated beaker fill level and concentration color tint.", p1: "Solute", p2: "Total Volume", s: "Adding solvent increases total volume and lowers relative concentration.", f: "M₁ · V₁ = M₂ · V₂", m: "Set Solute <= 40 and Total Volume >= 80." }
+      },
+      {
+        id: "eq", cat: "Chemistry", anim: false, r1: [0, 100, 50], r2: [0, 100, 50],
+        pre: [{ tr: "Ürün Yönü", en: "Forward Shift", a: 85, b: 25 }, { tr: "Giren Yönü", en: "Reverse Shift", a: 25, b: 85 }],
+        ok: (a, b) => (a - b) >= 45,
+        tr: { t: "Le Chatelier Dengesi", d: "Girenler ve Ürünler arasında denge terazisi.", p1: "İleri Yönelim", p2: "Geri Yönelim", s: "Dengedeki sistem, yapılan etkiyi azaltacak şekilde ürün veya giren yönüne kayar.", f: "K_denge = [Ürünler] / [Girenler]", m: "İleri Yönelim - Geri Yönelim farkını >= 45 yap." },
+        en: { t: "Le Chatelier Seesaw", d: "Reactants vs. Products dynamic equilibrium balance beam.", p1: "Forward Drive", p2: "Reverse Drive", s: "Equilibrium shifts toward products or reactants depending on net driving push.", f: "K_eq = [Products] / [Reactants]", m: "Set Forward Drive - Reverse Drive >= 45." }
+      },
+      {
+        id: "exo", cat: "Chemistry", anim: false, r1: [10, 100, 70], r2: [10, 100, 30],
+        pre: [{ tr: "Ekzotermik", en: "Exothermic", a: 85, b: 25 }, { tr: "Endotermik", en: "Endothermic", a: 25, b: 85 }],
+        ok: (a, b) => (a - b) >= 45,
+        tr: { t: "Tepkime Enerji Basamağı", d: "Giren ve ürün enerji seviyeleri arasındaki entalpi farkı.", p1: "Verilen Isı", p2: "Alınan Isı", s: "Ekzotermik tepkimelerde ortama ısı verilir; endotermik tepkimelerde ısı alınır.", f: "ΔH = H_ürün - H_giren", m: "Verilen Isı - Alınan Isı farkını >= 45 yap." },
+        en: { t: "Reaction Energy Profile", d: "Reactant-to-product enthalpy step diagram.", p1: "Heat Released", p2: "Heat Absorbed", s: "Exothermic reactions release net heat; endothermic reactions absorb net heat.", f: "ΔH = H_products - H_reactants", m: "Set Heat Released - Heat Absorbed >= 45." }
+      },
+      {
+        id: "ely", cat: "Chemistry", anim: true, r1: [10, 100, 75], r2: [10, 100, 65],
+        pre: [{ tr: "Yüksek Akım", en: "Strong Cell", a: 90, b: 85 }, { tr: "Düşük Akım", en: "Weak Cell", a: 25, b: 30 }],
+        ok: (a, b) => a >= 80 && b >= 75,
+        tr: { t: "Elektroliz Hücresi", d: "Anot ve katot elektrotları arasında göç eden iyonlar.", p1: "Gerilim", p2: "İyon Derişimi %", s: "Gerilim ve iyon derişimi arttıkça elektrotlara doğru iyon hareketi hızlanır.", f: "q = İ · t", m: "Gerilimi >= 80 ve İyon Derişimini >= %75 yap." },
+        en: { t: "Electrolysis Cell", d: "Anode and cathode electrodes with migrating ions.", p1: "Voltage", p2: "Ion Conc %", s: "Higher voltage and ion concentration speed up ion migration toward electrodes.", f: "q = I · t", m: "Set Voltage >= 80 and Ion Conc >= 75%." }
+      },
+      {
+        id: "sol", cat: "Chemistry", anim: false, r1: [10, 100, 65], r2: [10, 100, 50],
+        pre: [{ tr: "Yüksek Sıcaklık", en: "High Temp", a: 90, b: 70 }, { tr: "Düşük Sıcaklık", en: "Low Temp", a: 20, b: 70 }],
+        ok: (a, b) => a >= 80 && b >= 60,
+        tr: { t: "Çözünürlük ve Çökelme", d: "Sıcaklığa bağlı çözünürlük sınırı ve dipteki çökelti.", p1: "Sıcaklık", p2: "Eklenen Madde", s: "Çözünürlük sınırını geçen fazla madde kap tabanında çöker.", f: "Doygunluk = Maks. Çözünen / Çözücü", m: "Sıcaklığı >= 80 ve Eklenen Maddeyi >= 60 yap." },
+        en: { t: "Solubility & Precipitate", d: "Temperature-dependent saturation and bottom precipitate.", p1: "Temp", p2: "Solute Added", s: "Solute above saturation limit precipitates at the bottom of the container.", f: "Saturated = Max Solute / 100g Solvent", m: "Set Temp >= 80 and Solute Added >= 60." }
+      },
+      {
+        id: "vap", cat: "Chemistry", anim: false, r1: [10, 100, 75], r2: [10, 100, 40],
+        pre: [{ tr: "Yüksek Buhar P", en: "High Vapor P", a: 90, b: 20 }, { tr: "Düşük Buhar P", en: "Low Vapor P", a: 25, b: 85 }],
+        ok: (a, b) => a >= 80 && b <= 30,
+        tr: { t: "Sıvı Buhar Basıncı", d: "Sıvı yüzeyinden ayrılan buhar tanecikleri.", p1: "Sıcaklık", p2: "Çekim Kuvveti", s: "Sıcaklık arttıkça veya tanecikler arası çekim azaldıkça buharlaşma ve buhar basıncı artar.", f: "Buhar Basıncı Sıcaklıkla Artar", m: "Sıcaklığı >= 80 ve Çekim Kuvvetini <= 30 yap." },
+        en: { t: "Liquid Vapor Pressure", d: "Escaping vapor molecules above the liquid meniscus.", p1: "Temp", p2: "Attraction", s: "Higher temperature or weaker intermolecular attraction increases vapor pressure.", f: "P_vapor rises with T", m: "Set Temp >= 80 and Attraction <= 30." }
+      },
+
+      // ================= BİYOLOJİ (10) =================
+      {
+        id: "osm", cat: "Biology", anim: false, r1: [10, 100, 75], r2: [10, 100, 30],
+        pre: [{ tr: "Şişme", en: "Swell", a: 85, b: 25 }, { tr: "Büzülme", en: "Shrink", a: 25, b: 85 }],
+        ok: (a, b) => a >= 80 && b <= 30,
+        tr: { t: "Ozmoz ve Hücre Hacmi", d: "Hücre zarı, çekirdek ve şişme/büzülme değişimi.", p1: "Dış Su", p2: "İç Yoğunluk", s: "Hücre içine su girişi fazlaysa hücre şişer, dışarı su çıkışı fazlaysa büzülür.", f: "Su → Yoğun Ortam", m: "Dış Su >= 80 ve İç Yoğunluk <= 30 yap." },
+        en: { t: "Osmosis & Cell Size", d: "Cell membrane, nucleus and osmotic swelling/shrinking.", p1: "Outer Water", p2: "Inner Solute", s: "Net water movement into the cell swells it; water loss shrinks it.", f: "Water → High Solute", m: "Set Outer Water >= 80 and Inner Solute <= 30." }
+      },
+      {
+        id: "enz", cat: "Biology", anim: false, r1: [5, 70, 37], r2: [10, 100, 85],
+        pre: [{ tr: "Optimum 37°C", en: "Optimum 37°C", a: 37, b: 90 }, { tr: "Bozulmuş 62°C", en: "Denatured 62°C", a: 62, b: 90 }],
+        ok: (a, b) => Math.abs(a - 37) <= 3 && b >= 75,
+        tr: { t: "Enzim Sıcaklık Eğrisi", d: "37°C optimum çizgili enzim hız eğrisi.", p1: "Sıcaklık (°C)", p2: "Substrat %", s: "Enzimler optimum sıcaklıkta en yüksek hızda çalışır; aşırı sıcaklık yapıyı bozar.", f: "Optimum Sıcaklık ≈ 37°C", m: "Sıcaklığı 37°C (±3) ve Substratı >= %75 yap." },
+        en: { t: "Enzyme Bell Curve", d: "Enzyme activity curve with 37°C optimum reference line.", p1: "Temp (°C)", p2: "Substrate %", s: "Enzymes reach peak activity near optimum temperature and lose function at excessive heat.", f: "Optimum Temp ≈ 37°C", m: "Set Temp near 37°C and Substrate >= 75%." }
+      },
+      {
+        id: "pho", cat: "Biology", anim: false, r1: [10, 100, 70], r2: [10, 100, 65],
+        pre: [{ tr: "Yüksek Işık & CO₂", en: "High Light & CO₂", a: 90, b: 90 }, { tr: "Düşük Işık", en: "Low Light", a: 20, b: 50 }],
+        ok: (a, b) => a >= 80 && b >= 80,
+        tr: { t: "Kloroplastta Fotosentez", d: "Işık ışınları, kloroplast yapısı ve fotosentez hızı.", p1: "Işık Şiddeti", p2: "CO₂ Düzeyi", s: "Kloroplastlar ışık ve CO₂ kullanarak besin ve oksijen üretir.", f: "6CO₂ + 6H₂O → C₆H₁₂O₆ + 6O₂", m: "Işık Şiddetini >= 80 ve CO₂ Düzeyini >= 80 yap." },
+        en: { t: "Chloroplast Photosynthesis", d: "Light rays, chloroplast organelle and photosynthetic rate.", p1: "Light Intensity", p2: "CO₂ Level", s: "Light energy and CO₂ drive sugar and oxygen production in chloroplasts.", f: "6CO₂ + 6H₂O → C₆H₁₂O₆ + 6O₂", m: "Set Light Intensity >= 80 and CO₂ Level >= 80." }
+      },
+      {
+        id: "pul", cat: "Biology", anim: true, r1: [40, 160, 75], r2: [10, 100, 50],
+        pre: [{ tr: "Egzersiz (130)", en: "Exercise (130)", a: 130, b: 80 }, { tr: "Dinlenme (70)", en: "Rest (70)", a: 70, b: 40 }],
+        ok: (a) => a >= 120,
+        tr: { t: "EKG Nabız Trasesi", d: "Gerçek zamanlı kalp atım dalgası ve bpm göstergesi.", p1: "Kalp Hızı (bpm)", p2: "Atım Hacmi %", s: "Dakikadaki atım sayısı (bpm) arttıkça EKG dalgaları sıklaşır.", f: "Debi = Nabız · Atım Hacmi", m: "Kalp Hızını >= 120 bpm yap." },
+        en: { t: "ECG Pulse Trace", d: "Live cardiac waveform and heart rate (bpm) monitor.", p1: "Heart Rate (bpm)", p2: "Stroke Vol %", s: "Higher heart rate increases heartbeat spike frequency along the ECG trace.", f: "Output = HR · Stroke Volume", m: "Set Heart Rate >= 120 bpm." }
+      },
+      {
+        id: "gen", cat: "Biology", anim: false, r1: [0, 100, 50], r2: [0, 100, 50],
+        pre: [{ tr: "Baskın", en: "Dominant", a: 85, b: 20 }, { tr: "Çekinik", en: "Recessive", a: 15, b: 85 }],
+        ok: (a) => a >= 80,
+        tr: { t: "Alel ve Fenotip Kareleri", d: "Baskın (A) ve çekinik (a) alel dağılım kareleri.", p1: "Baskın %", p2: "Çekinik %", s: "Baskın alel etkisini gösterirken çekinik alel genellikle homozigot durumda ortaya çıkar.", f: "Fenotip = Genotip + Çevre", m: "Baskın % değerini >= 80 yap." },
+        en: { t: "Allele & Phenotype Grid", d: "2x2 allele squares showing dominant (A) vs. recessive (a) share.", p1: "Dominant %", p2: "Recessive %", s: "Dominant alleles express in homozygous and heterozygous genotypes.", f: "Phenotype = Genotype + Env.", m: "Set Dominant % >= 80." }
+      },
+      {
+        id: "nep", cat: "Biology", anim: true, r1: [20, 100, 75], r2: [10, 80, 30],
+        pre: [{ tr: "Yüksek Süzülme", en: "Strong Filter", a: 90, b: 25 }, { tr: "Düşük Süzülme", en: "Low Filter", a: 35, b: 55 }],
+        ok: (a, b) => (a - b) >= 55,
+        tr: { t: "Glomerulus ve Bowman", d: "Bowman kapsülü içindeki kılcal yumak ve süzülme akışı.", p1: "Glomerulus P", p2: "Karşı Basınç", s: "Glomerulus basıncı karşı basınçlardan büyük olduğunda Bowman kapsülüne süzülme olur.", f: "Net_P = Glomerulus_P - Karşı_P", m: "Net basıncı >= 55 yap." },
+        en: { t: "Glomerulus & Bowman", d: "Glomerular capillary loop inside Bowman capsule and filtrate flow.", p1: "Glomerular P", p2: "Opposing P", s: "Positive net pressure drives filtration from glomerular capillaries into Bowman's capsule.", f: "P_net = P_glom - P_opp", m: "Reach P_net >= 55." }
+      },
+      {
+        id: "res", cat: "Biology", anim: false, r1: [10, 100, 75], r2: [10, 100, 70],
+        pre: [{ tr: "Oksijenli Yüksek", en: "Aerobic Peak", a: 90, b: 90 }, { tr: "Düşük O₂", en: "Low O₂", a: 25, b: 60 }],
+        ok: (a, b) => a >= 80 && b >= 75,
+        tr: { t: "Mitokondri ve ATP", d: "Mitokondri krista kıvrımları ve ATP enerji göstergesi.", p1: "Oksijen (O₂)", p2: "Glikoz", s: "Oksijenli solunumda glikoz parçalanarak yüksek miktarda ATP üretilir.", f: "C₆H₁₂O₆ + 6O₂ → 6CO₂ + 6H₂O + ATP", m: "Oksijeni >= 80 ve Glikozu >= 75 yap." },
+        en: { t: "Mitochondrion & ATP", d: "Mitochondrial cristae folds and ATP energy level bar.", p1: "Oxygen (O₂)", p2: "Glucose", s: "Cellular respiration breaks down glucose with oxygen to generate ATP.", f: "C₆H₁₂O₆ + 6O₂ → 6CO₂ + 6H₂O + ATP", m: "Set Oxygen >= 80 and Glucose >= 75." }
+      },
+      {
+        id: "neu", cat: "Biology", anim: true, r1: [10, 100, 75], r2: [10, 100, 50],
+        pre: [{ tr: "Güçlü Uyarı", en: "Strong Stimulus", a: 90, b: 80 }, { tr: "Zayıf Uyarı", en: "Weak Stimulus", a: 20, b: 40 }],
+        ok: (a) => a >= 75,
+        tr: { t: "Miyelinli Akson İmpulsu", d: "Akson lifi, miyelin kılıflar ve ilerleyen impuls noktası.", p1: "Uyarı Şiddeti", p2: "Miyelin Hızı", s: "Eşik değer üzerindeki uyartılar impuls başlatır ve sinir boyunca iletilir.", f: "Eşik Değer → İmpuls", m: "Uyarı Şiddetini >= 75 yap." },
+        en: { t: "Myelinated Axon Impulse", d: "Axon fiber, myelin sheaths and traveling action potential pulse.", p1: "Stimulus", p2: "Myelin Speed", s: "Action potentials propagate along the axon and conduct faster with myelination.", f: "Threshold → Action Potential", m: "Set Stimulus >= 75." }
+      },
+      {
+        id: "imm", cat: "Biology", anim: false, r1: [0, 100, 75], r2: [0, 100, 30],
+        pre: [{ tr: "Güçlü Yanıt", en: "High Response", a: 90, b: 20 }, { tr: "Patojen Artışı", en: "Pathogen Spike", a: 25, b: 85 }],
+        ok: (a, b) => (a - b) >= 50,
+        tr: { t: "Antikor Savunması", d: "Y şekilli antikorlar ve ortamdaki patojen tanecikleri.", p1: "Antikor", p2: "Patojen", s: "Antikorlar antijenlere özgü bağlanarak patojenlere karşı savunma sağlar.", f: "Antikor - Antijen Özgüllüğü", m: "Antikor - Patojen farkını >= 50 yap." },
+        en: { t: "Antibodies vs. Pathogens", d: "Y-shaped antibodies and invading pathogen particles.", p1: "Antibodies", p2: "Pathogens", s: "Antibodies bind specific antigens to neutralize pathogens and protect the host.", f: "Antibody binds specific Antigen", m: "Set Antibodies - Pathogens >= 50." }
+      },
+      {
+        id: "dna", cat: "Biology", anim: false, r1: [10, 100, 75], r2: [10, 100, 70],
+        pre: [{ tr: "Aktif Eşlenme", en: "Active Replication", a: 90, b: 85 }, { tr: "Düşük Hız", en: "Paused", a: 20, b: 30 }],
+        ok: (a, b) => a >= 80 && b >= 75,
+        tr: { t: "DNA Çift Sarmalı", d: "Çift sarmal iplikler ve tamamlayıcı baz basamakları.", p1: "Enzim Hızı", p2: "Nükleotit %", s: "DNA eşlenmesinde adenin-timin ve guanin-sitozin bazları karşılıklı eşleşir.", f: "A = T  |  G = S", m: "Enzim Hızını >= 80 ve Nükleotiti >= 75 yap." },
+        en: { t: "DNA Double Helix", d: "Antiparallel strands and complementary base rungs.", p1: "Helicase/Pol", p2: "Nucleotides", s: "Complementary bases pair specifically (A with T, G with C) along DNA strands.", f: "A = T  |  G = C", m: "Set Helicase/Pol >= 80 and Nucleotides >= 75." }
+      }
+    ];
+
+    const st = { lang: "tr", cat: "ALL", query: "", id: null, play: true, tick: 0 };
+    const cv = document.getElementById("cv"), ctx = cv.getContext("2d");
+    const p1 = document.getElementById("p1"), p2 = document.getElementById("p2");
+    const searchInput = document.getElementById("searchInput");
+
+    function paintUI() {
+      const t = TXT[st.lang];
+      document.documentElement.lang = st.lang;
+      document.getElementById("title").textContent = t.title;
+      document.getElementById("subtitle").textContent = t.sub;
+      document.getElementById("homeBtn").textContent = t.cat;
+      document.getElementById("backBtn").innerHTML = "&larr; " + t.cat;
+      document.getElementById("fAll").textContent = t.all;
+      document.getElementById("fPhy").textContent = t.phy;
+      document.getElementById("fChem").textContent = t.chem;
+      document.getElementById("fBio").textContent = t.bio;
+      document.getElementById("langBtn").textContent = st.lang === "tr" ? "EN" : "TR";
+      document.getElementById("pauseBtn").textContent = st.play ? t.pause : t.play;
+      document.getElementById("resetBtn").textContent = t.reset;
+      document.getElementById("hSum").textContent = t.sum;
+      document.getElementById("hForm").textContent = t.form;
+      searchInput.placeholder = t.searchPh;
+
+      const q = st.query.trim().toLowerCase();
+      const list = DATA.filter(x => {
+        const catOk = st.cat === "ALL" || x.cat === st.cat;
+        if (!catOk) return false;
+        if (!q) return true;
+        return x.tr.t.toLowerCase().includes(q) || x.en.t.toLowerCase().includes(q) ||
+               x.tr.d.toLowerCase().includes(q) || x.en.d.toLowerCase().includes(q);
+      });
+
+      if (!list.length) {
+        document.getElementById("catalog").innerHTML = `<div class="box empty-msg">${t.noMatch}</div>`;
+      } else {
+        document.getElementById("catalog").innerHTML = list.map(x =>
+          `<div class="sim-card" onclick="openSim('${x.id}')">
+            <div>
+              <span class="tag ${x.cat}">${x.cat.toUpperCase()}</span>
+              <h3>${x[st.lang].t}</h3>
+              <p class="sub">${x[st.lang].d}</p>
+            </div>
+            <div class="card-foot">${t.openLab}</div>
+          </div>`
+        ).join("");
+      }
+      if (st.id) openSim(st.id, true);
+    }
+
+    function goHome() {
+      st.id = null;
+      document.getElementById("catalogWrap").classList.remove("hidden");
+      document.getElementById("detail").classList.add("hidden");
+      document.getElementById("homeBtn").classList.add("hidden");
+    }
+
+    function openSim(id, keepVals) {
+      st.id = id;
+      const item = DATA.find(x => x.id === id) || DATA[0], d = item[st.lang];
+      document.getElementById("catalogWrap").classList.add("hidden");
+      document.getElementById("detail").classList.remove("hidden");
+      document.getElementById("homeBtn").classList.remove("hidden");
+      const tag = document.getElementById("dTag");
+      tag.textContent = item.cat.toUpperCase();
+      tag.className = "tag " + item.cat;
+      document.getElementById("dTitle").textContent = d.t;
+      document.getElementById("p1Lbl").textContent = d.p1;
+      document.getElementById("p2Lbl").textContent = d.p2;
+      p1.min = item.r1[0]; p1.max = item.r1[1]; if (!keepVals) p1.value = item.r1[2];
+      p2.min = item.r2[0]; p2.max = item.r2[1]; if (!keepVals) p2.value = item.r2[2];
+      document.getElementById("dSum").textContent = d.s;
+      document.getElementById("dForm").textContent = d.f;
+      document.getElementById("presets").innerHTML = item.pre.map((pr, i) => `<button onclick="setPre(${i})">${pr[st.lang]}</button>`).join("");
+      draw();
+    }
+
+    function setPre(i) {
+      const item = DATA.find(x => x.id === st.id);
+      if (item && item.pre[i]) { p1.value = item.pre[i].a; p2.value = item.pre[i].b; draw(); }
+    }
+
+    function drawArrow(x1, y1, x2, y2, col) {
+      ctx.strokeStyle = col; ctx.fillStyle = col; ctx.lineWidth = 2.5;
+      ctx.beginPath(); ctx.moveTo(x1, y1); ctx.lineTo(x2, y2); ctx.stroke();
+      const ang = Math.atan2(y2 - y1, x2 - x1);
+      ctx.beginPath();
+      ctx.moveTo(x2, y2);
+      ctx.lineTo(x2 - 9 * Math.cos(ang - 0.45), y2 - 9 * Math.sin(ang - 0.45));
+      ctx.lineTo(x2 - 9 * Math.cos(ang + 0.45), y2 - 9 * Math.sin(ang + 0.45));
+      ctx.closePath(); ctx.fill();
+    }
+
+    function draw() {
+      const item = DATA.find(x => x.id === st.id); if (!item) return;
+      const a = Number(p1.value), b = Number(p2.value), W = cv.width, H = cv.height;
+      document.getElementById("p1Val").textContent = a;
+      document.getElementById("p2Val").textContent = b;
+      ctx.fillStyle = "#040811"; ctx.fillRect(0, 0, W, H);
+      let out = "";
+
+      if (item.id === "proj") {
+        const g = 9.8, v = a * 0.85, rad = b * Math.PI / 180, gy = H - 38, sx = 78;
+        const tf = 2 * v * Math.sin(rad) / g, rng = Math.max(1, v * Math.cos(rad) * tf), mh = Math.max(1, v * v * Math.sin(rad) * Math.sin(rad) / (2 * g));
+        const sc = Math.min((W - 155) / rng, (H - 100) / (mh * 2));
+        ctx.strokeStyle = "#475569"; ctx.beginPath(); ctx.moveTo(20, gy); ctx.lineTo(W - 20, gy); ctx.stroke();
+        ctx.fillStyle = "#94a3b8"; ctx.fillRect(sx - 12, gy - 8, 24, 8);
+        ctx.strokeStyle = "#22d3ee"; ctx.lineWidth = 2.5; ctx.beginPath();
+        for (let i = 0; i <= 70; i++) { const t = tf * i / 70, x = sx + v * Math.cos(rad) * t * sc, y = gy - (v * Math.sin(rad) * t - 0.5 * g * t * t) * sc; i ? ctx.lineTo(x, y) : ctx.moveTo(x, y); }
+        ctx.stroke();
+        const ct = ((st.tick % 80) / 80) * tf;
+        const bx = sx + v * Math.cos(rad) * ct * sc, by = gy - (v * Math.sin(rad) * ct - 0.5 * g * ct * ct) * sc;
+        ctx.fillStyle = "#fbbf24"; ctx.beginPath(); ctx.arc(bx, by, 7, 0, Math.PI * 2); ctx.fill();
+        out = "Menzil=" + rng.toFixed(1) + "m | H_max=" + mh.toFixed(1) + "m";
+      } else if (item.id === "lens") {
+        const cx = W * 0.52, cy = H * 0.52, f = b * 1.4, doPx = a * 1.35, ho = 52;
+        ctx.strokeStyle = "#334155"; ctx.beginPath(); ctx.moveTo(30, cy); ctx.lineTo(W - 30, cy); ctx.stroke();
+        ctx.strokeStyle = "#22d3ee"; ctx.lineWidth = 3; ctx.beginPath(); ctx.ellipse(cx, cy, 13, 108, 0, 0, Math.PI * 2); ctx.stroke();
+        ctx.fillStyle = "#fbbf24";
+        for (const s of [-1, 1]) { ctx.beginPath(); ctx.arc(cx + s * f, cy, 5, 0, Math.PI * 2); ctx.fill(); }
+        drawArrow(cx - doPx, cy, cx - doPx, cy - ho, "#f8fafc");
+        ctx.strokeStyle = "rgba(34,211,238,0.65)"; ctx.lineWidth = 1.6;
+        ctx.beginPath(); ctx.moveTo(cx - doPx, cy - ho); ctx.lineTo(cx, cy - ho); ctx.lineTo(cx + f, cy); ctx.stroke();
+        const den = doPx - f;
+        if (Math.abs(den) > 3) {
+          const di = (doPx * f) / den, hi = -(di / doPx) * ho;
+          drawArrow(cx + di, cy, cx + di, cy - hi, di > 0 ? "#34d399" : "#fb7185");
+          out = (di > 0 ? (st.lang === "tr" ? "Gerçek Görüntü" : "Real Image") : (st.lang === "tr" ? "Sanal Görüntü" : "Virtual Image")) + " | f=" + f.toFixed(0);
+        } else out = st.lang === "tr" ? "Sonsuzda" : "At Infinity";
+      } else if (item.id === "ohm") {
+        const I = a / Math.max(b, 1), P = a * I, l = 155, r = W - 155, tY = 74, bY = 246;
+        ctx.strokeStyle = "#64748b"; ctx.lineWidth = 3; ctx.strokeRect(l, tY, r - l, bY - tY);
+        ctx.fillStyle = "#34d399"; ctx.fillRect(l - 10, 130, 20, 60);
+        ctx.strokeStyle = "#fbbf24"; ctx.lineWidth = 3; ctx.beginPath();
+        const zx = W * 0.5 - 45; ctx.moveTo(zx, tY);
+        for (let i = 1; i <= 6; i++) ctx.lineTo(zx + i * 15, tY + (i % 2 ? -12 : 12));
+        ctx.lineTo(zx + 90, tY); ctx.stroke();
+        ctx.fillStyle = "#22d3ee";
+        for (let i = 0; i < 14; i++) {
+          const p = ((i / 14) + st.tick * 0.015 * Math.min(I, 5)) % 1, per = 2 * ((r - l) + (bY - tY)), dist = p * per;
+          let ex = l, ey = tY;
+          if (dist < r - l) { ex = l + dist; ey = tY; }
+          else if (dist < r - l + bY - tY) { ex = r; ey = tY + (dist - (r - l)); }
+          else if (dist < 2 * (r - l) + bY - tY) { ex = r - (dist - (r - l + bY - tY)); ey = bY; }
+          else { ex = l; ey = bY - (dist - (2 * (r - l) + bY - tY)); }
+          ctx.beginPath(); ctx.arc(ex, ey, 4.5, 0, Math.PI * 2); ctx.fill();
+        }
+        out = "İ=" + I.toFixed(2) + " A | P=" + P.toFixed(1) + " W";
+      } else if (item.id === "pend") {
+        const px = W * 0.5, py = 32, len = 78 + a * 1.55, maxRad = (b * Math.PI) / 180;
+        const th = maxRad * Math.cos(st.tick * 0.06), bx = px + len * Math.sin(th), by = py + len * Math.cos(th);
+        ctx.strokeStyle = "rgba(148,163,184,0.35)"; ctx.setLineDash([5, 5]); ctx.beginPath();
+        ctx.arc(px, py, len, Math.PI * 0.5 - maxRad, Math.PI * 0.5 + maxRad); ctx.stroke(); ctx.setLineDash([]);
+        ctx.fillStyle = "#94a3b8"; ctx.fillRect(px - 26, py - 6, 52, 6);
+        ctx.strokeStyle = "#f8fafc"; ctx.lineWidth = 2; ctx.beginPath(); ctx.moveTo(px, py); ctx.lineTo(bx, by); ctx.stroke();
+        ctx.fillStyle = "#22d3ee"; ctx.beginPath(); ctx.arc(bx, by, 15, 0, Math.PI * 2); ctx.fill();
+        out = "Açı=" + ((th * 180) / Math.PI).toFixed(1) + "°";
+      } else if (item.id === "wave") {
+        const cy = H * 0.52, amp = a * 1.12, freq = (b || 35) / 180;
+        ctx.strokeStyle = "rgba(148,163,184,0.3)"; ctx.setLineDash([4, 4]);
+        ctx.beginPath(); ctx.moveTo(50, cy); ctx.lineTo(W - 50, cy); ctx.stroke(); ctx.setLineDash([]);
+        ctx.strokeStyle = "#22d3ee"; ctx.lineWidth = 3; ctx.beginPath();
+        for (let x = 50; x <= W - 50; x += 4) {
+          const y = cy - amp * Math.sin(x * freq - st.tick * 0.12);
+          x === 50 ? ctx.moveTo(x, y) : ctx.lineTo(x, y);
+        }
+        ctx.stroke();
+        ctx.fillStyle = "#fbbf24"; ctx.beginPath(); ctx.arc(240, cy - amp * Math.sin(240 * freq - st.tick * 0.12), 6, 0, Math.PI * 2); ctx.fill();
+        out = "Genlik=" + a + " | Frekans=" + b;
+      } else if (item.id === "acc") {
+        const acc = a / Math.max(b, 1), pos = 110 + ((st.tick * acc * 1.4) % (W - 220)), yB = 192;
+        ctx.strokeStyle = "#475569"; ctx.lineWidth = 2; ctx.beginPath(); ctx.moveTo(40, yB + 44); ctx.lineTo(W - 40, yB + 44); ctx.stroke();
+        ctx.fillStyle = "#22d3ee"; ctx.fillRect(pos - 22, yB, 44, 44);
+        drawArrow(pos + 24, yB + 22, pos + 24 + Math.min(90, a * 0.8), yB + 22, "#fbbf24");
+        out = "a = " + acc.toFixed(2) + " m/s²";
+      } else if (item.id === "fall") {
+        const dragFactor = Math.max(0.25, 1 - (b / 130)), prog = ((st.tick * dragFactor) % 70) / 70;
+        const y = 48 + prog * (H - 102), cx = W * 0.5;
+        ctx.fillStyle = "rgba(148,163,184,0.22)"; ctx.fillRect(110, 42, 24, H - 78);
+        ctx.strokeStyle = "#475569"; ctx.beginPath(); ctx.moveTo(40, H - 36); ctx.lineTo(W - 40, H - 36); ctx.stroke();
+        ctx.fillStyle = "#22d3ee"; ctx.beginPath(); ctx.arc(cx, y, 13, 0, Math.PI * 2); ctx.fill();
+        if (b > 15) drawArrow(cx, y - 16, cx, y - 16 - (b * 0.45), "#fb7185");
+        out = "h=" + a + "m | Direnç=" + b + "%";
+      } else if (item.id === "spr") {
+        const ext = (b / 100) * 135 * Math.sin(st.tick * 0.08), anchor = 155, blockX = anchor + 175 + ext;
+        ctx.fillStyle = "#94a3b8"; ctx.fillRect(anchor - 14, 110, 14, 100);
+        ctx.strokeStyle = "#22d3ee"; ctx.lineWidth = 2.5; ctx.beginPath(); ctx.moveTo(anchor, 160);
+        for (let i = 1; i <= 12; i++) ctx.lineTo(anchor + ((blockX - anchor) * i) / 12, 160 + (i % 2 ? -18 : 18));
+        ctx.lineTo(blockX, 160); ctx.stroke();
+        ctx.fillStyle = "#fbbf24"; ctx.fillRect(blockX, 136, 48, 48);
+        out = "k=" + a + " | x=" + b;
+      } else if (item.id === "cap") {
+        const q = a * b, fill = Math.min(1, q / 9000), lX = 355, rX = 625, topY = 74, botY = 254;
+        ctx.fillStyle = "rgba(34,211,238," + (0.08 + fill * 0.35) + ")"; ctx.fillRect(lX + 5, topY, rX - lX - 10, botY - topY);
+        ctx.strokeStyle = "#fb7185"; ctx.lineWidth = 5; ctx.beginPath(); ctx.moveTo(lX, topY); ctx.lineTo(lX, botY); ctx.stroke();
+        ctx.strokeStyle = "#22d3ee"; ctx.lineWidth = 5; ctx.beginPath(); ctx.moveTo(rX, topY); ctx.lineTo(rX, botY); ctx.stroke();
+        ctx.fillStyle = "#f8fafc"; ctx.font = "bold 13px sans-serif";
+        for (let y = topY + 24; y < botY; y += 34) { ctx.fillText("+", lX - 20, y); ctx.fillText("-", rX + 12, y); }
+        out = "Q = " + q.toFixed(0);
+      } else if (item.id === "buo") {
+        const floatOk = b >= a, wTop = 160, bTop = floatOk ? 135 : 215;
+        ctx.fillStyle = "rgba(34,211,238,0.24)"; ctx.fillRect(140, wTop, W - 280, H - wTop - 36);
+        ctx.strokeStyle = "#22d3ee"; ctx.lineWidth = 2; ctx.beginPath(); ctx.moveTo(140, wTop); ctx.lineTo(W - 140, wTop); ctx.stroke();
+        ctx.fillStyle = floatOk ? "#34d399" : "#fb7185"; ctx.fillRect(W * 0.5 - 32, bTop, 64, 46);
+        drawArrow(W * 0.5, bTop + 48, W * 0.5, bTop + 48 + Math.min(55, b * 0.55), "#38bdf8");
+        out = (floatOk ? (st.lang === "tr" ? "Yüzüyor" : "Floating") : (st.lang === "tr" ? "Batıyor" : "Sinking")) + " | d_c=" + a + " | d_s=" + b;
+      } else if (item.id === "ph") {
+        const ph = Math.min(14, Math.max(0, 7 + ((b - a) / 100) * 7)), gx = 110, gy = 98, gw = W - 220, gh = 115;
+        const grad = ctx.createLinearGradient(gx, 0, gx + gw, 0);
+        grad.addColorStop(0, "#fb7185"); grad.addColorStop(0.5, "#34d399"); grad.addColorStop(1, "#38bdf8");
+        ctx.fillStyle = grad; ctx.fillRect(gx, gy, gw, gh);
+        const mx = gx + (ph / 14) * gw;
+        ctx.fillStyle = "#ffffff"; ctx.fillRect(mx - 3, gy - 14, 6, gh + 28);
+        ctx.fillStyle = "#e2e8f0"; ctx.font = "12px sans-serif";
+        ctx.fillText(st.lang === "tr" ? "0 (Asit)" : "0 (Acid)", gx, gy + gh + 22);
+        ctx.fillText(st.lang === "tr" ? "7 (Nötr)" : "7 (Neutral)", gx + gw * 0.45, gy + gh + 22);
+        ctx.fillText(st.lang === "tr" ? "14 (Baz)" : "14 (Base)", gx + gw - 54, gy + gh + 22);
+        out = "pH = " + ph.toFixed(1);
+      } else if (item.id === "gas") {
+        const cw = 220 + a * 4.9, ch = 180, left = 120, top = 70;
+        ctx.strokeStyle = "#94a3b8"; ctx.lineWidth = 3; ctx.strokeRect(left, top, cw, ch);
+        ctx.fillStyle = "#fbbf24"; ctx.fillRect(left + cw - 10, top - 8, 12, ch + 16);
+        const spd = 1 + b / 22; ctx.fillStyle = "#a78bfa";
+        for (let i = 0; i < 22; i++) {
+          const px = left + 12 + ((i * 41 + st.tick * spd * (i % 2 ? 1.5 : -1.3)) % Math.max(40, cw - 26));
+          const py = top + 12 + ((i * 59 + st.tick * spd * (i % 3 ? 1.2 : -1.4)) % (ch - 24));
+          ctx.beginPath(); ctx.arc(px, py, 5, 0, Math.PI * 2); ctx.fill();
+        }
+        out = "T/V = " + (b / Math.max(a, 1)).toFixed(2);
+      } else if (item.id === "dec") {
+        const ratio = Math.pow(0.5, a / Math.max(b, 5)), ox = 115, oy = H - 50, gw = W - 195, gh = H - 108;
+        ctx.strokeStyle = "#475569"; ctx.beginPath(); ctx.moveTo(ox, oy - gh); ctx.lineTo(ox, oy); ctx.lineTo(ox + gw, oy); ctx.stroke();
+        ctx.strokeStyle = "#a78bfa"; ctx.lineWidth = 2.6; ctx.beginPath();
+        for (let i = 0; i <= 80; i++) {
+          const f = i / 80, r = Math.pow(0.5, (f * 100) / Math.max(b, 5)), x = ox + f * gw, y = oy - r * gh;
+          i === 0 ? ctx.moveTo(x, y) : ctx.lineTo(x, y);
+        }
+        ctx.stroke();
+        ctx.fillStyle = "#34d399"; ctx.beginPath(); ctx.arc(ox + (a / 100) * gw, oy - ratio * gh, 7, 0, Math.PI * 2); ctx.fill();
+        out = (st.lang === "tr" ? "Kalan = " : "Remaining = ") + (ratio * 100).toFixed(1) + "%";
+      } else if (item.id === "col") {
+        const bx = 120, by = 64, bw = W - 240, bh = 190;
+        ctx.strokeStyle = "#475569"; ctx.lineWidth = 2.5; ctx.strokeRect(bx, by, bw, bh);
+        const n = Math.max(6, Math.round((b / 100) * 24)), spd = 1 + a / 20;
+        for (let i = 0; i < n; i++) {
+          const px = bx + 14 + ((i * 67 + st.tick * spd * (i % 2 ? 1.6 : -1.5)) % (bw - 28));
+          const py = by + 14 + ((i * 43 + st.tick * spd * (i % 3 ? 1.4 : -1.2)) % (bh - 28));
+          ctx.fillStyle = i % 2 === 0 ? "#a78bfa" : "#22d3ee";
+          ctx.beginPath(); ctx.arc(px, py, 6, 0, Math.PI * 2); ctx.fill();
+        }
+        out = "T=" + a + " | Derişim=" + b + "%";
+      } else if (item.id === "dil") {
+        const conc = (a / Math.max(b, 10)) * 100, bx = 335, by = 74, bw = 310, bh = 180;
+        ctx.strokeStyle = "#94a3b8"; ctx.lineWidth = 3; ctx.strokeRect(bx, by, bw, bh);
+        const hBar = Math.min(170, (b / 100) * 170);
+        ctx.fillStyle = "rgba(167,139,250," + Math.min(0.85, Math.max(0.18, conc / 120)) + ")";
+        ctx.fillRect(bx + 3, by + bh - 3 - hBar, bw - 6, hBar);
+        ctx.strokeStyle = "rgba(255,255,255,0.35)"; ctx.lineWidth = 1.5;
+        for (let y = by + 35; y < by + bh; y += 35) { ctx.beginPath(); ctx.moveTo(bx, y); ctx.lineTo(bx + 18, y); ctx.stroke(); }
+        out = "Derişim=" + conc.toFixed(1) + " | V=" + b;
+      } else if (item.id === "eq") {
+        const shift = a - b, cx = W * 0.5, cy = 170, tilt = Math.max(-0.28, Math.min(0.28, -shift / 240));
+        ctx.fillStyle = "#94a3b8"; ctx.beginPath(); ctx.moveTo(cx - 24, cy + 55); ctx.lineTo(cx + 24, cy + 55); ctx.lineTo(cx, cy); ctx.closePath(); ctx.fill();
+        ctx.save(); ctx.translate(cx, cy); ctx.rotate(tilt);
+        ctx.strokeStyle = "#a78bfa"; ctx.lineWidth = 5; ctx.beginPath(); ctx.moveTo(-190, 0); ctx.lineTo(190, 0); ctx.stroke();
+        ctx.fillStyle = "#22d3ee"; ctx.beginPath(); ctx.arc(-150, -14, 14, 0, Math.PI * 2); ctx.fill();
+        ctx.fillStyle = "#fbbf24"; ctx.beginPath(); ctx.arc(150, -14, 14, 0, Math.PI * 2); ctx.fill();
+        ctx.restore();
+        out = (st.lang === "tr" ? "Kayma = " : "Net Shift = ") + shift;
+      } else if (item.id === "exo") {
+        const netH = a - b, rY = 200, pY = Math.max(72, Math.min(235, 200 - netH * 0.9));
+        ctx.strokeStyle = "#a78bfa"; ctx.lineWidth = 3; ctx.beginPath();
+        ctx.moveTo(160, rY); ctx.lineTo(360, rY); ctx.lineTo(490, 60); ctx.lineTo(610, pY); ctx.lineTo(820, pY); ctx.stroke();
+        ctx.fillStyle = "#e2e8f0"; ctx.font = "12px sans-serif";
+        ctx.fillText(st.lang === "tr" ? "Girenler" : "Reactants", 180, rY - 10);
+        ctx.fillText(st.lang === "tr" ? "Ürünler" : "Products", 725, pY - 10);
+        out = (netH >= 0 ? (st.lang === "tr" ? "Ekzotermik" : "Exothermic") : (st.lang === "tr" ? "Endotermik" : "Endothermic")) + " | ΔH=" + (-netH);
+      } else if (item.id === "ely") {
+        const n = Math.max(5, Math.round((b / 100) * 18)), spd = 1 + a / 25, bx = 195, by = 80, bw = W - 390, bh = 175;
+        ctx.strokeStyle = "#94a3b8"; ctx.lineWidth = 3; ctx.strokeRect(bx, by, bw, bh);
+        ctx.fillStyle = "#fb7185"; ctx.fillRect(bx + 45, by - 18, 18, 128);
+        ctx.fillStyle = "#38bdf8"; ctx.fillRect(bx + bw - 63, by - 18, 18, 128);
+        for (let i = 0; i < n; i++) {
+          const isCat = i % 2 === 0, prog = ((i * 0.17 + st.tick * 0.008 * spd) % 1);
+          const x = isCat ? bx + bw - 75 - prog * (bw - 150) : bx + 75 + prog * (bw - 150);
+          const y = by + 24 + ((i * 29) % (bh - 42));
+          ctx.fillStyle = isCat ? "#38bdf8" : "#fb7185";
+          ctx.beginPath(); ctx.arc(x, y, 5.5, 0, Math.PI * 2); ctx.fill();
+        }
+        out = "V=" + a + "V | İyon=" + b + "%";
+      } else if (item.id === "sol") {
+        const maxSol = Math.min(100, Math.round(a * 0.9 + 10)), diss = Math.min(b, maxSol), ppt = Math.max(0, b - maxSol);
+        const bx = 325, by = 74, bw = 330, bh = 180;
+        ctx.strokeStyle = "#94a3b8"; ctx.lineWidth = 3; ctx.strokeRect(bx, by, bw, bh);
+        ctx.fillStyle = "rgba(34,211,238,0.18)"; ctx.fillRect(bx + 3, by + 35, bw - 6, bh - 38);
+        if (ppt > 0) {
+          ctx.fillStyle = "#a78bfa";
+          const pw = Math.min(bw - 20, ppt * 4.5);
+          ctx.fillRect(bx + (bw - pw) * 0.5, by + bh - 14, pw, 11);
+        }
+        out = (st.lang === "tr" ? "Çözünen=" : "Dissolved=") + diss + "/" + maxSol + " | Çökelti=" + ppt;
+      } else if (item.id === "vap") {
+        const vp = Math.min(100, Math.max(5, Math.round(a * 0.85 - b * 0.35 + 20)));
+        const bx = 225, by = 70, bw = W - 450, bh = 185, liqY = by + 118;
+        ctx.strokeStyle = "#94a3b8"; ctx.lineWidth = 3; ctx.strokeRect(bx, by, bw, bh);
+        ctx.fillStyle = "rgba(34,211,238,0.25)"; ctx.fillRect(bx + 2, liqY, bw - 4, by + bh - liqY - 2);
+        const mCount = Math.max(3, Math.round((vp / 100) * 18));
+        ctx.fillStyle = "#fbbf24";
+        for (let i = 0; i < mCount; i++) {
+          const mx = bx + 18 + ((i * 47 + st.tick * (1 + a / 35)) % (bw - 36));
+          const my = by + 16 + ((i * 23 + st.tick * 0.7) % 88);
+          ctx.beginPath(); ctx.arc(mx, my, 4.5, 0, Math.PI * 2); ctx.fill();
+        }
+        out = (st.lang === "tr" ? "Buhar Basıncı = " : "Vapor Pressure = ") + vp + "%";
+      } else if (item.id === "osm") {
+        const r = Math.max(35, Math.min(112, 74 + ((a - b) / 100) * 40)), cx = W * 0.5, cy = H * 0.5;
+        ctx.fillStyle = "rgba(34,211,238," + (0.06 + (a / 100) * 0.16) + ")"; ctx.fillRect(60, 25, W - 120, H - 50);
+        ctx.strokeStyle = "#34d399"; ctx.lineWidth = 4; ctx.beginPath(); ctx.arc(cx, cy, r, 0, Math.PI * 2); ctx.stroke();
+        ctx.fillStyle = "rgba(52,211,153,0.16)"; ctx.fill();
+        ctx.fillStyle = "#a78bfa"; ctx.beginPath(); ctx.arc(cx, cy, Math.max(10, r * 0.28), 0, Math.PI * 2); ctx.fill();
+        out = (st.lang === "tr" ? "Hücre Yarıçapı = " : "Cell Radius = ") + r.toFixed(0) + "px";
+      } else if (item.id === "enz") {
+        const ox = 110, oy = H - 50, gw = W - 190, gh = H - 108;
+        ctx.strokeStyle = "#475569"; ctx.beginPath(); ctx.moveTo(ox, oy - gh); ctx.lineTo(ox, oy); ctx.lineTo(ox + gw, oy); ctx.stroke();
+        ctx.strokeStyle = "#34d399"; ctx.lineWidth = 2.6; ctx.beginPath();
+        for (let t = 5; t <= 70; t++) {
+          const act = Math.exp(-Math.pow((t - 37) / 13, 2)) * (b / 100);
+          const x = ox + ((t - 5) / 65) * gw, y = oy - act * gh;
+          t === 5 ? ctx.moveTo(x, y) : ctx.lineTo(x, y);
+        }
+        ctx.stroke();
+        const optX = ox + ((37 - 5) / 65) * gw;
+        ctx.strokeStyle = "rgba(251,191,36,0.45)"; ctx.setLineDash([4, 4]); ctx.beginPath(); ctx.moveTo(optX, oy); ctx.lineTo(optX, oy - gh); ctx.stroke(); ctx.setLineDash([]);
+        const cur = Math.exp(-Math.pow((a - 37) / 13, 2)) * (b / 100);
+        ctx.fillStyle = "#22d3ee"; ctx.beginPath(); ctx.arc(ox + ((a - 5) / 65) * gw, oy - cur * gh, 7, 0, Math.PI * 2); ctx.fill();
+        out = "T=" + a + "°C | Hız=" + (cur * 100).toFixed(0) + "%";
+      } else if (item.id === "pho") {
+        const rate = Math.min(100, Math.round(a * 0.55 + b * 0.45)), cx = W * 0.5, cy = H * 0.52;
+        ctx.strokeStyle = "rgba(251,191,36," + (0.2 + (a / 100) * 0.7) + ")"; ctx.lineWidth = 2;
+        for (let i = -2; i <= 2; i++) { ctx.beginPath(); ctx.moveTo(130 + i * 22, 45); ctx.lineTo(cx - 70 + i * 16, cy - 20); ctx.stroke(); }
+        ctx.fillStyle = "rgba(52,211,153,0.18)"; ctx.strokeStyle = "#34d399"; ctx.lineWidth = 3;
+        ctx.beginPath(); ctx.ellipse(cx, cy, 128, 64, 0, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+        ctx.fillStyle = "#10b981";
+        for (let i = 0; i < 6; i++) { ctx.beginPath(); ctx.ellipse(cx - 55 + i * 22, cy, 8, 18, 0.3, 0, Math.PI * 2); ctx.fill(); }
+        out = (st.lang === "tr" ? "Fotosentez = " : "Photosynthesis = ") + rate + "%";
+      } else if (item.id === "pul") {
+        const ox = 80, oy = H * 0.52, gw = W - 160, phase = st.tick * (a / 240);
+        ctx.strokeStyle = "rgba(148,163,184,0.25)"; ctx.beginPath(); ctx.moveTo(ox, oy); ctx.lineTo(ox + gw, oy); ctx.stroke();
+        ctx.strokeStyle = "#34d399"; ctx.lineWidth = 2.6; ctx.beginPath();
+        for (let i = 0; i <= 140; i++) {
+          const u = i / 140, x = ox + u * gw, p = (u * 5 - phase) % 1, w = p < 0 ? p + 1 : p;
+          let spike = 0;
+          if (w > 0.2 && w < 0.28) spike = -14;
+          else if (w >= 0.28 && w < 0.34) spike = 54 * (b / 75);
+          else if (w >= 0.34 && w < 0.4) spike = -20;
+          const y = oy - spike;
+          i === 0 ? ctx.moveTo(x, y) : ctx.lineTo(x, y);
+        }
+        ctx.stroke();
+        out = "Nabız=" + a + " bpm | Hacim=" + b + "%";
+      } else if (item.id === "gen") {
+        const dom = Math.min(100, Math.max(0, a)), gSize = 68, startX = W * 0.5 - gSize, startY = 85;
+        const domCells = Math.round((dom / 100) * 4);
+        for (let r = 0; r < 2; r++) {
+          for (let c = 0; c < 2; c++) {
+            const idx = r * 2 + c, isDom = idx < domCells;
+            ctx.fillStyle = isDom ? "rgba(52,211,153,0.28)" : "rgba(34,211,238,0.22)";
+            ctx.strokeStyle = isDom ? "#34d399" : "#22d3ee"; ctx.lineWidth = 2.5;
+            ctx.fillRect(startX + c * gSize, startY + r * gSize, gSize - 4, gSize - 4);
+            ctx.strokeRect(startX + c * gSize, startY + r * gSize, gSize - 4, gSize - 4);
+            ctx.fillStyle = "#f8fafc"; ctx.font = "bold 16px sans-serif";
+            ctx.fillText(isDom ? "A" : "a", startX + c * gSize + 25, startY + r * gSize + 39);
+          }
+        }
+        out = (st.lang === "tr" ? "Baskın=" : "Dominant=") + dom + "% | " + (st.lang === "tr" ? "Çekinik=" : "Recessive=") + (100 - dom) + "%";
+      } else if (item.id === "nep") {
+        const netP = a - b, cx = W * 0.46, cy = H * 0.52;
+        ctx.strokeStyle = "#34d399"; ctx.lineWidth = 4; ctx.beginPath(); ctx.arc(cx, cy, 88, 0.25, Math.PI * 1.75); ctx.stroke();
+        ctx.strokeStyle = "#fb7185"; ctx.lineWidth = 8; ctx.beginPath();
+        for (let i = 0; i <= 18; i++) { const ang = i * 0.35, rad = 34 + 14 * Math.sin(i * 1.4); const x = cx + rad * Math.cos(ang), y = cy + rad * Math.sin(ang); i === 0 ? ctx.moveTo(x, y) : ctx.lineTo(x, y); }
+        ctx.stroke();
+        if (netP > 0) drawArrow(cx + 90, cy, cx + 175, cy, "#22d3ee");
+        out = "Net_P = " + netP + " | " + (netP > 0 ? (st.lang === "tr" ? "Süzülme Var" : "Filtering") : (st.lang === "tr" ? "Düşük Basınç" : "Low P"));
+      } else if (item.id === "res") {
+        const atp = Math.min(100, Math.round(a * 0.5 + b * 0.5)), cx = W * 0.45, cy = H * 0.52;
+        ctx.fillStyle = "rgba(52,211,153,0.14)"; ctx.strokeStyle = "#34d399"; ctx.lineWidth = 3;
+        ctx.beginPath(); ctx.ellipse(cx, cy, 132, 68, 0, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+        ctx.strokeStyle = "#a78bfa"; ctx.lineWidth = 2.2; ctx.beginPath();
+        for (let x = cx - 95; x <= cx + 95; x += 24) { ctx.moveTo(x, cy - 32); ctx.lineTo(x + 12, cy); ctx.lineTo(x + 24, cy - 32); }
+        ctx.stroke();
+        ctx.fillStyle = "#1e293b"; ctx.fillRect(W * 0.72, 86, 36, 150);
+        ctx.fillStyle = "#fbbf24"; ctx.fillRect(W * 0.72, 86 + (1 - atp / 100) * 150, 36, (atp / 100) * 150);
+        out = "ATP = " + atp + "%";
+      } else if (item.id === "neu") {
+        const spd = 1 + b / 25, px = 175 + ((st.tick * spd * 3.2) % (W - 350)), cy = H * 0.52;
+        ctx.strokeStyle = "#94a3b8"; ctx.lineWidth = 4; ctx.beginPath(); ctx.moveTo(155, cy); ctx.lineTo(W - 155, cy); ctx.stroke();
+        ctx.fillStyle = "rgba(167,139,250,0.35)"; ctx.strokeStyle = "#a78bfa"; ctx.lineWidth = 2;
+        for (let x = 190; x < W - 200; x += 88) { ctx.fillRect(x, cy - 12, 58, 24); ctx.strokeRect(x, cy - 12, 58, 24); }
+        ctx.fillStyle = "#22d3ee"; ctx.beginPath(); ctx.arc(px, cy, 9, 0, Math.PI * 2); ctx.fill();
+        out = (st.lang === "tr" ? "Uyarı=" : "Stimulus=") + a + " | " + (st.lang === "tr" ? "İletim=" : "Conduction=") + b;
+      } else if (item.id === "imm") {
+        const netDef = a - b, abCount = Math.max(2, Math.round((a / 100) * 9)), patCount = Math.max(2, Math.round((b / 100) * 9));
+        ctx.fillStyle = "#fb7185";
+        for (let i = 0; i < patCount; i++) {
+          const x = 140 + ((i * 73) % (W * 0.42)), y = 78 + ((i * 59) % 170);
+          ctx.beginPath(); ctx.arc(x, y, 8, 0, Math.PI * 2); ctx.fill();
+        }
+        ctx.strokeStyle = "#34d399"; ctx.lineWidth = 3;
+        for (let i = 0; i < abCount; i++) {
+          const x = W * 0.56 + ((i * 67) % (W * 0.32)), y = 82 + ((i * 53) % 165);
+          ctx.beginPath(); ctx.moveTo(x, y + 12); ctx.lineTo(x, y); ctx.lineTo(x - 9, y - 9); ctx.moveTo(x, y); ctx.lineTo(x + 9, y - 9); ctx.stroke();
+        }
+        out = (st.lang === "tr" ? "Antikor=" : "Antibodies=") + a + " | " + (st.lang === "tr" ? "Patojen=" : "Pathogens=") + b + " | Net=" + netDef;
+      } else if (item.id === "dna") {
+        const rate = Math.min(100, Math.round(a * 0.5 + b * 0.5)), cy = H * 0.52;
+        ctx.strokeStyle = "#22d3ee"; ctx.lineWidth = 3; ctx.beginPath();
+        for (let x = 120; x <= W - 120; x += 6) {
+          const y1 = cy - 48 * Math.sin(x * 0.022);
+          x === 120 ? ctx.moveTo(x, y1) : ctx.lineTo(x, y1);
+        }
+        ctx.stroke();
+        ctx.strokeStyle = "#34d399"; ctx.beginPath();
+        for (let x = 120; x <= W - 120; x += 6) {
+          const y2 = cy - 48 * Math.sin(x * 0.022 + Math.PI);
+          x === 120 ? ctx.moveTo(x, y2) : ctx.lineTo(x, y2);
+        }
+        ctx.stroke();
+        ctx.strokeStyle = "rgba(167,139,250,0.55)"; ctx.lineWidth = 2;
+        for (let x = 132; x <= W - 132; x += 24) {
+          const y1 = cy - 48 * Math.sin(x * 0.022), y2 = cy - 48 * Math.sin(x * 0.022 + Math.PI);
+          ctx.beginPath(); ctx.moveTo(x, y1); ctx.lineTo(x, y2); ctx.stroke();
+        }
+        out = (st.lang === "tr" ? "Eşlenme Hızı = " : "Replication Rate = ") + rate + "%";
+      }
+
+      document.getElementById("dOut").textContent = out;
+      const ok = Boolean(item.ok(a, b)), t = TXT[st.lang];
+      document.getElementById("mBox").className = "box" + (ok ? " done" : "");
+      document.getElementById("hMiss").textContent = ok ? t.done : t.miss;
+      document.getElementById("dMiss").textContent = item[st.lang].m;
+    }
+
+    setInterval(() => {
+      if (!st.play || !st.id) return;
+      st.tick++;
+      const item = DATA.find(x => x.id === st.id);
+      if (item && item.anim) draw();
+    }, 50);
+
+    document.querySelectorAll("#filters button").forEach(btn => {
+      btn.onclick = () => {
+        document.querySelectorAll("#filters button").forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        st.cat = btn.dataset.c;
+        paintUI();
+      };
+    });
+    searchInput.oninput = (e) => { st.query = e.target.value; paintUI(); };
+    document.getElementById("langBtn").onclick = () => { st.lang = st.lang === "tr" ? "en" : "tr"; paintUI(); };
+    document.getElementById("homeBtn").onclick = goHome;
+    document.getElementById("backBtn").onclick = goHome;
+    document.getElementById("pauseBtn").onclick = () => { st.play = !st.play; paintUI(); };
+    document.getElementById("resetBtn").onclick = () => { if (st.id) openSim(st.id); };
+    p1.oninput = draw; p2.oninput = draw;
+    paintUI();
+  </script>
+</body>
+</html>
