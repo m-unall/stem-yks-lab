@@ -1,284 +1,483 @@
+```html
 <!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>STEM Science Lab — 30 Simulations</title>
+  <title>STEM Science Lab — 30 Custom Simulations</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet" />
   <style>
     :root {
-      --bg: #050a14;
-      --card: rgba(13, 22, 40, 0.88);
-      --card2: rgba(23, 37, 66, 0.96);
-      --text: #f8fafc;
-      --muted: #94a3b8;
-      --cyan: #22d3ee;
-      --violet: #a78bfa;
-      --emerald: #34d399;
-      --amber: #fbbf24;
-      --rose: #fb7185;
-      --border: rgba(56, 189, 248, 0.2);
+      --bg-deep: #050a14;
+      --bg-card: rgba(12, 21, 39, 0.86);
+      --bg-card-elevated: rgba(20, 34, 62, 0.96);
+      --text-main: #f8fafc;
+      --text-muted: #94a3b8;
+      --accent-cyan: #22d3ee;
+      --accent-violet: #a78bfa;
+      --accent-emerald: #34d399;
+      --accent-amber: #fbbf24;
+      --accent-rose: #fb7185;
+      --border-subtle: rgba(56, 189, 248, 0.22);
     }
-    * { box-sizing: border-box; margin: 0; padding: 0; font-family: system-ui, -apple-system, sans-serif; }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
     body {
-      background-color: var(--bg);
+      font-family: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: var(--bg-deep);
       background-image:
-        radial-gradient(circle at 15% 12%, rgba(34, 211, 238, 0.14), transparent 38%),
-        radial-gradient(circle at 85% 18%, rgba(167, 139, 250, 0.14), transparent 40%),
-        radial-gradient(circle at 50% 90%, rgba(52, 211, 153, 0.10), transparent 45%),
+        radial-gradient(circle at 14% 12%, rgba(34, 211, 238, 0.16), transparent 36%),
+        radial-gradient(circle at 86% 18%, rgba(167, 139, 250, 0.16), transparent 40%),
+        radial-gradient(circle at 52% 92%, rgba(52, 211, 153, 0.12), transparent 44%),
         linear-gradient(rgba(34, 211, 238, 0.045) 1px, transparent 1px),
         linear-gradient(90deg, rgba(34, 211, 238, 0.045) 1px, transparent 1px);
-      background-size: 100% 100%, 100% 100%, 100% 100%, 34px 34px, 34px 34px;
-      color: var(--text);
+      background-size: 100% 100%, 100% 100%, 100% 100%, 36px 36px, 36px 36px;
+      color: var(--text-main);
       min-height: 100vh;
-      padding: 14px;
-      position: relative;
       overflow-x: hidden;
     }
-    .sci-bg { position: fixed; inset: 0; pointer-events: none; z-index: 0; opacity: 0.22; }
-    .wrap { max-width: 1060px; margin: 0 auto; position: relative; z-index: 1; }
-    header, .box, .sim-card {
-      background: var(--card);
-      backdrop-filter: blur(10px);
-      -webkit-backdrop-filter: blur(10px);
-      border: 1px solid var(--border);
-      border-radius: 16px;
-      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
+
+    .mono {
+      font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
     }
-    header { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; padding: 15px 18px; margin-bottom: 14px; gap: 10px; }
-    h1 {
-      font-size: 1.28rem;
-      background: linear-gradient(90deg, var(--cyan), var(--violet), var(--emerald));
+
+    .sci-backdrop {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+      opacity: 0.22;
+    }
+
+    .glass-panel {
+      background: var(--bg-card);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border: 1px solid var(--border-subtle);
+      border-radius: 16px;
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.38);
+    }
+
+    .sim-card {
+      background: var(--bg-card);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border: 1px solid var(--border-subtle);
+      border-radius: 16px;
+      transition: transform 0.18s ease, border-color 0.18s ease, background-color 0.18s ease, box-shadow 0.18s ease;
+    }
+
+    .sim-card:hover {
+      transform: translateY(-3px);
+      border-color: rgba(34, 211, 238, 0.55);
+      background: var(--bg-card-elevated);
+      box-shadow: 0 16px 34px rgba(2, 132, 199, 0.18);
+    }
+
+    .title-gradient {
+      background: linear-gradient(90deg, #22d3ee 0%, #a78bfa 52%, #34d399 100%);
       -webkit-background-clip: text;
       -webkit-text-fill-color: transparent;
     }
-    .sub { font-size: 0.82rem; color: var(--muted); margin-top: 2px; }
-    button {
-      background: var(--card2); color: var(--text); border: 1px solid var(--border);
-      padding: 8px 13px; border-radius: 10px; cursor: pointer; font-size: 0.84rem; transition: 0.15s;
+
+    .badge-physics {
+      background: rgba(34, 211, 238, 0.15);
+      color: #22d3ee;
+      border: 1px solid rgba(34, 211, 238, 0.3);
     }
-    button:hover { border-color: var(--cyan); }
-    button.active { background: var(--cyan); color: #041018; font-weight: 700; border-color: transparent; }
-    .filters { display: flex; flex-wrap: wrap; gap: 7px; margin-bottom: 12px; }
-    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(225px, 1fr)); gap: 11px; }
-    .sim-card { padding: 15px; cursor: pointer; transition: 0.16s ease; }
-    .sim-card:hover { border-color: var(--cyan); background: var(--card2); transform: translateY(-2px); }
-    .tag {
-      display: inline-block; font-size: 0.68rem; font-weight: 800; letter-spacing: 0.04em;
-      padding: 3px 9px; border-radius: 999px; margin-bottom: 7px;
-      background: rgba(34, 211, 238, 0.15); color: var(--cyan);
+
+    .badge-chemistry {
+      background: rgba(167, 139, 250, 0.16);
+      color: #c4b5fd;
+      border: 1px solid rgba(167, 139, 250, 0.32);
     }
-    .tag.Chemistry { background: rgba(167, 139, 250, 0.16); color: var(--violet); }
-    .tag.Biology { background: rgba(52, 211, 153, 0.16); color: var(--emerald); }
-    .sim-card h3 { font-size: 0.98rem; margin-bottom: 4px; }
-    .hidden { display: none !important; }
-    .top-bar { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 10px; }
-    .readout {
-      font-size: 0.84rem; font-weight: 700; color: var(--cyan);
-      background: rgba(34, 211, 238, 0.12); border: 1px solid rgba(34, 211, 238, 0.25);
-      padding: 6px 11px; border-radius: 999px;
+
+    .badge-biology {
+      background: rgba(52, 211, 153, 0.16);
+      color: #6ee7b7;
+      border: 1px solid rgba(52, 211, 153, 0.32);
     }
-    canvas { width: 100%; height: 310px; background: #040811; border-radius: 13px; border: 1px solid var(--border); display: block; }
-    .row { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px; margin-top: 10px; }
-    .sliders { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 10px; margin-top: 10px; }
-    .box { padding: 13px; font-size: 0.85rem; line-height: 1.5; }
-    .box h4 { color: var(--cyan); margin-bottom: 4px; font-size: 0.9rem; }
-    .box.done { border-color: var(--emerald); background: rgba(52, 211, 153, 0.12); }
-    .box.done h4 { color: var(--emerald); }
-    input[type="range"] { width: 100%; accent-color: var(--cyan); margin-top: 6px; }
-    .notes { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 10px; margin-top: 12px; }
+
+    canvas.lab-canvas {
+      width: 100%;
+      height: 340px;
+      display: block;
+      background: #040812;
+      border-radius: 14px;
+      border: 1px solid rgba(56, 189, 248, 0.25);
+    }
+
+    @media (max-width: 640px) {
+      canvas.lab-canvas {
+        height: 270px;
+      }
+    }
+
+    input[type="range"].lab-slider {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 100%;
+      height: 7px;
+      border-radius: 999px;
+      background: rgba(30, 41, 59, 0.95);
+      outline: none;
+      border: 1px solid rgba(148, 163, 184, 0.25);
+    }
+
+    input[type="range"].lab-slider::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 19px;
+      height: 19px;
+      border-radius: 999px;
+      background: #22d3ee;
+      border: 2px solid #041018;
+      cursor: pointer;
+      box-shadow: 0 0 10px rgba(34, 211, 238, 0.65);
+    }
+
+    input[type="range"].lab-slider::-moz-range-thumb {
+      width: 19px;
+      height: 19px;
+      border-radius: 999px;
+      background: #22d3ee;
+      border: 2px solid #041018;
+      cursor: pointer;
+      box-shadow: 0 0 10px rgba(34, 211, 238, 0.65);
+    }
+
+    .mission-complete {
+      border-color: rgba(52, 211, 153, 0.7) !important;
+      background: rgba(16, 185, 129, 0.14) !important;
+    }
   </style>
 </head>
 <body>
-  <svg class="sci-bg" viewBox="0 0 1200 800" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <!-- Subtle scientific vector background ornaments -->
+  <svg class="sci-backdrop" viewBox="0 0 1200 800" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
     <g stroke="#22d3ee" stroke-width="1.4">
-      <circle cx="1020" cy="170" r="14" fill="#22d3ee" fill-opacity="0.35"/>
-      <ellipse cx="1020" cy="170" rx="135" ry="44" transform="rotate(25 1020 170)"/>
-      <ellipse cx="1020" cy="170" rx="135" ry="44" transform="rotate(-35 1020 170)"/>
-      <ellipse cx="1020" cy="170" rx="135" ry="44" transform="rotate(85 1020 170)"/>
+      <circle cx="1020" cy="165" r="14" fill="#22d3ee" fill-opacity="0.35" />
+      <ellipse cx="1020" cy="165" rx="138" ry="44" transform="rotate(24 1020 165)" />
+      <ellipse cx="1020" cy="165" rx="138" ry="44" transform="rotate(-36 1020 165)" />
+      <ellipse cx="1020" cy="165" rx="138" ry="44" transform="rotate(84 1020 165)" />
     </g>
     <g stroke="#a78bfa" stroke-width="1.3">
-      <polygon points="150,560 195,534 240,560 240,612 195,638 150,612"/>
-      <polygon points="240,560 285,534 330,560 330,612 285,638 240,612"/>
-      <circle cx="195" cy="586" r="24"/>
+      <polygon points="145,550 190,524 235,550 235,602 190,628 145,602" />
+      <polygon points="235,550 280,524 325,550 325,602 280,628 235,602" />
+      <circle cx="190" cy="576" r="24" />
     </g>
-    <path d="M40 160 Q 120 90, 200 160 T 360 160 T 520 160" stroke="#34d399" stroke-width="1.5"/>
+    <path d="M50 155 Q 130 85, 210 155 T 370 155 T 530 155" stroke="#34d399" stroke-width="1.5" />
   </svg>
 
-  <div class="wrap">
-    <header>
+  <div class="relative z-10 max-w-6xl mx-auto px-4 py-4 sm:py-6">
+    <!-- Top Laboratory Header -->
+    <header class="glass-panel p-4 sm:p-5 mb-5 flex flex-wrap items-center justify-between gap-4">
       <div>
-        <h1 id="title">STEM Science Lab</h1>
-        <p class="sub" id="subtitle">30 Distinct Simulations: 10 Physics, 10 Chemistry, 10 Biology</p>
+        <div class="flex items-center gap-2.5">
+          <span class="inline-flex h-8 w-8 items-center justify-center rounded-xl bg-cyan-500/15 border border-cyan-400/30 text-cyan-300 text-sm font-bold mono">Σ</span>
+          <h1 id="uiTitle" class="text-xl sm:text-2xl font-extrabold tracking-tight title-gradient">STEM Science Lab</h1>
+        </div>
+        <p id="uiSubtitle" class="text-xs sm:text-sm text-slate-400 mt-1">
+          30 Custom Simulations: 10 Physics, 10 Chemistry, 10 Biology
+        </p>
       </div>
-      <div style="display:flex;gap:6px;">
-        <button id="homeBtn" class="hidden">Catalog</button>
-        <button id="langBtn">TR</button>
+
+      <div class="flex items-center gap-2">
+        <span id="missionCounter" class="hidden sm:inline-flex items-center px-3 py-1.5 rounded-xl text-xs font-semibold mono bg-emerald-500/15 text-emerald-300 border border-emerald-400/30">
+          0/30
+        </span>
+        <button id="homeBtn" type="button" class="hidden px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-slate-800/90 hover:bg-slate-700 text-slate-100 border border-slate-600/50 transition cursor-pointer">
+          Catalog
+        </button>
+        <button id="langBtn" type="button" class="px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold bg-cyan-400 hover:bg-cyan-300 text-slate-950 transition cursor-pointer">
+          TR
+        </button>
       </div>
     </header>
 
-    <div id="catalogWrap">
-      <div class="filters" id="filters">
-        <button class="active" data-c="ALL" id="fAll">All (30)</button>
-        <button data-c="Physics" id="fPhy">Physics (10)</button>
-        <button data-c="Chemistry" id="fChem">Chemistry (10)</button>
-        <button data-c="Biology" id="fBio">Biology (10)</button>
-      </div>
-      <div id="catalog" class="grid"></div>
-    </div>
-
-    <div id="detail" class="hidden">
-      <div class="box">
-        <div class="top-bar">
-          <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
-            <button id="backBtn">&larr; Catalog</button>
-            <span class="tag" id="dTag">PHYSICS</span>
-            <h2 id="dTitle">Title</h2>
-          </div>
-          <div class="readout" id="dOut">-</div>
+    <!-- Catalog View -->
+    <section id="catalogView">
+      <div class="flex flex-col md:flex-row md:items-center justify-between gap-3 mb-4">
+        <div id="filterBar" class="flex flex-wrap gap-2">
+          <button type="button" data-cat="ALL" id="filterAll" class="px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold bg-cyan-400 text-slate-950 transition cursor-pointer">
+            All (30)
+          </button>
+          <button type="button" data-cat="Physics" id="filterPhysics" class="px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-slate-900/80 hover:border-cyan-400/60 text-slate-200 border border-slate-700/60 transition cursor-pointer">
+            Physics (10)
+          </button>
+          <button type="button" data-cat="Chemistry" id="filterChemistry" class="px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-slate-900/80 hover:border-violet-400/60 text-slate-200 border border-slate-700/60 transition cursor-pointer">
+            Chemistry (10)
+          </button>
+          <button type="button" data-cat="Biology" id="filterBiology" class="px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-slate-900/80 hover:border-emerald-400/60 text-slate-200 border border-slate-700/60 transition cursor-pointer">
+            Biology (10)
+          </button>
         </div>
 
-        <canvas id="cv" width="960" height="310"></canvas>
-
-        <div class="row">
-          <div id="presets" style="display:flex;gap:6px;flex-wrap:wrap;"></div>
-          <div style="display:flex;gap:6px;">
-            <button id="pauseBtn">Pause</button>
-            <button id="resetBtn">Reset</button>
-          </div>
-        </div>
-
-        <div class="sliders">
-          <div class="box">
-            <div style="display:flex;justify-content:space-between;"><span id="p1Lbl">P1</span><strong id="p1Val">0</strong></div>
-            <input id="p1" type="range" min="0" max="100" value="50" />
-          </div>
-          <div class="box">
-            <div style="display:flex;justify-content:space-between;"><span id="p2Lbl">P2</span><strong id="p2Val">0</strong></div>
-            <input id="p2" type="range" min="0" max="100" value="50" />
-          </div>
-        </div>
-
-        <div class="notes">
-          <div class="box"><h4 id="hSum">Summary</h4><p id="dSum"></p></div>
-          <div class="box"><h4 id="hForm">Formula</h4><p id="dForm"></p></div>
-          <div class="box" id="mBox"><h4 id="hMiss">Mission</h4><p id="dMiss"></p></div>
+        <div class="w-full md:w-72">
+          <input
+            id="searchInput"
+            type="search"
+            placeholder="Search simulations..."
+            class="w-full px-3.5 py-2 rounded-xl text-xs sm:text-sm bg-slate-900/85 text-slate-100 placeholder-slate-400 border border-slate-700/70 focus:outline-none focus:border-cyan-400"
+          />
         </div>
       </div>
-    </div>
+
+      <div id="catalogGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3.5"></div>
+      <div id="emptySearch" class="hidden glass-panel p-8 text-center text-slate-400 text-sm mt-4">
+        No matching simulations found.
+      </div>
+    </section>
+
+    <!-- Simulation Detail View -->
+    <section id="detailView" class="hidden">
+      <div class="glass-panel p-4 sm:p-6">
+        <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
+          <div class="flex flex-wrap items-center gap-2.5">
+            <button id="backBtn" type="button" class="px-3 py-1.5 rounded-xl text-xs sm:text-sm font-semibold bg-slate-800/90 hover:bg-slate-700 text-slate-100 border border-slate-600/50 transition cursor-pointer">
+              &larr; Catalog
+            </button>
+            <span id="detailBadge" class="px-2.5 py-1 rounded-full text-[11px] font-extrabold uppercase tracking-wider badge-physics">
+              PHYSICS
+            </span>
+            <h2 id="detailTitle" class="text-lg sm:text-xl font-bold text-white">Simulation Title</h2>
+          </div>
+
+          <div id="liveReadout" class="mono text-xs sm:text-sm font-bold px-3.5 py-1.5 rounded-full bg-cyan-500/15 text-cyan-300 border border-cyan-400/30">
+            -
+          </div>
+        </div>
+
+        <canvas id="labCanvas" class="lab-canvas"></canvas>
+
+        <!-- Presets & Playback Controls -->
+        <div class="flex flex-wrap items-center justify-between gap-3 mt-4">
+          <div id="presetButtons" class="flex flex-wrap gap-2"></div>
+          <div class="flex items-center gap-2">
+            <button id="pauseBtn" type="button" class="px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-slate-800 hover:bg-slate-700 text-slate-100 border border-slate-600/50 transition cursor-pointer">
+              Pause
+            </button>
+            <button id="resetBtn" type="button" class="px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-slate-800 hover:bg-slate-700 text-slate-100 border border-slate-600/50 transition cursor-pointer">
+              Reset
+            </button>
+          </div>
+        </div>
+
+        <!-- Parameter Sliders -->
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-3.5 mt-4">
+          <div class="glass-panel p-3.5">
+            <div class="flex items-center justify-between text-xs sm:text-sm mb-2">
+              <label id="param1Label" for="param1Input" class="font-semibold text-slate-200">Parameter 1</label>
+              <span id="param1Value" class="mono font-bold text-cyan-300">0</span>
+            </div>
+            <input id="param1Input" type="range" min="0" max="100" value="50" class="lab-slider" />
+          </div>
+
+          <div class="glass-panel p-3.5">
+            <div class="flex items-center justify-between text-xs sm:text-sm mb-2">
+              <label id="param2Label" for="param2Input" class="font-semibold text-slate-200">Parameter 2</label>
+              <span id="param2Value" class="mono font-bold text-cyan-300">0</span>
+            </div>
+            <input id="param2Input" type="range" min="0" max="100" value="50" class="lab-slider" />
+          </div>
+        </div>
+
+        <!-- Lesson Summary, Formula, and Lab Mission -->
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-3.5 mt-4">
+          <div class="glass-panel p-4">
+            <h3 id="summaryHeading" class="text-xs font-extrabold uppercase tracking-wider text-cyan-300 mb-1.5">Lesson Summary</h3>
+            <p id="summaryText" class="text-xs sm:text-sm text-slate-300 leading-relaxed"></p>
+          </div>
+
+          <div class="glass-panel p-4">
+            <h3 id="formulaHeading" class="text-xs font-extrabold uppercase tracking-wider text-violet-300 mb-1.5">Core Formula</h3>
+            <p id="formulaText" class="mono text-xs sm:text-sm text-slate-100 leading-relaxed break-words"></p>
+          </div>
+
+          <div id="missionPanel" class="glass-panel p-4 transition-colors">
+            <div class="flex items-center justify-between gap-2 mb-1.5">
+              <h3 id="missionHeading" class="text-xs font-extrabold uppercase tracking-wider text-emerald-300">Lab Mission</h3>
+              <span id="missionBadge" class="hidden text-[11px] font-bold px-2 py-0.5 rounded-full bg-emerald-500/20 text-emerald-300 border border-emerald-400/40">
+                ✓
+              </span>
+            </div>
+            <p id="missionText" class="text-xs sm:text-sm text-slate-200 leading-relaxed"></p>
+          </div>
+        </div>
+      </div>
+    </section>
   </div>
 
   <script>
-    const TXT = {
+    /**
+     * Localized UI labels for English and Turkish.
+     */
+    const UI_STRINGS = {
       en: {
-        title: "STEM Science Lab", sub: "30 Distinct Simulations: 10 Physics, 10 Chemistry, 10 Biology",
-        cat: "Catalog", all: "All (30)", phy: "Physics (10)", chem: "Chemistry (10)", bio: "Biology (10)",
-        pause: "Pause", play: "Play", reset: "Reset", sum: "Lesson Summary", form: "Core Formula", miss: "Lab Mission", done: "Mission Done!"
+        title: "STEM Science Lab",
+        subtitle: "30 Custom Simulations: 10 Physics, 10 Chemistry, 10 Biology",
+        catalog: "Catalog",
+        all: "All (30)",
+        physics: "Physics (10)",
+        chemistry: "Chemistry (10)",
+        biology: "Biology (10)",
+        searchPlaceholder: "Search simulations...",
+        emptySearch: "No simulations match your current filter or search.",
+        pause: "Pause",
+        play: "Play",
+        reset: "Reset",
+        summary: "Lesson Summary",
+        formula: "Core Formula",
+        mission: "Lab Mission",
+        missionDone: "Mission Complete",
+        missionsSolved: "Missions Solved"
       },
       tr: {
-        title: "Fen Bilimleri Laboratuvarı", sub: "30 Farklı Simülasyon: 10 Fizik, 10 Kimya, 10 Biyoloji",
-        cat: "Katalog", all: "Tümü (30)", phy: "Fizik (10)", chem: "Kimya (10)", bio: "Biyoloji (10)",
-        pause: "Duraklat", play: "Oynat", reset: "Sıfırla", sum: "Konu Anlatımı", form: "Temel Formül", miss: "Deney Görevi", done: "Görev Tamam!"
+        title: "Fen Bilimleri Laboratuvarı",
+        subtitle: "30 Özgün Simülasyon: 10 Fizik, 10 Kimya, 10 Biyoloji",
+        catalog: "Katalog",
+        all: "Tümü (30)",
+        physics: "Fizik (10)",
+        chemistry: "Kimya (10)",
+        biology: "Biyoloji (10)",
+        searchPlaceholder: "Simülasyon ara...",
+        emptySearch: "Seçili filtre veya aramaya uygun simülasyon bulunamadı.",
+        pause: "Duraklat",
+        play: "Oynat",
+        reset: "Sıfırla",
+        summary: "Konu Özeti",
+        formula: "Temel Formül",
+        mission: "Deney Görevi",
+        missionDone: "Görev Tamamlandı",
+        missionsSolved: "Tamamlanan Görev"
       }
     };
 
-    const DATA = [
-      // PHYSICS (10)
+    /**
+     * Complete catalog of 30 simulations:
+     * 10 Physics + 10 Chemistry + 10 Biology.
+     */
+    const SIMULATIONS = [
+      // ==================== PHYSICS (10) ====================
       {
-        id: "proj", cat: "Physics", anim: true, r1: [20, 100, 75], r2: [15, 85, 45],
-        pre: [{ en: "45 deg Max", tr: "45 deg Maks.", a: 80, b: 45 }, { en: "70 deg High", tr: "70 deg Yüksek", a: 75, b: 70 }],
-        ok: (a, b) => Math.abs(b - 45) <= 2 && a >= 60,
-        en: { t: "Projectile Motion", d: "Range and parabolic path under gravity.", p1: "Speed", p2: "Angle (deg)", s: "Horizontal velocity stays constant while vertical velocity changes with gravity.", f: "R = (v0^2 * sin 2t) / g", m: "Set Speed >= 60 and Angle ~ 45 deg." },
-        tr: { t: "Eğik Atış Hareketi", d: "Yerçekimi altında menzil ve parabolik yörünge.", p1: "İlk Hız", p2: "Açı (deg)", s: "Yatay hız sabit kalırken düşey hız yerçekimi ivmesiyle düzgün değişir.", f: "Menzil = (v0^2 * sin 2t) / g", m: "İlk Hız >= 60 ve Açı ~ 45 deg yap." }
+        id: "proj",
+        category: "Physics",
+        animated: true,
+        r1: [20, 100, 78],
+        r2: [15, 85, 45],
+        presets: [
+          { en: "45° Max Range", tr: "45° Maks. Menzil", a: 85, b: 45 },
+          { en: "70° High Arc", tr: "70° Yüksek Atış", a: 75, b: 70 }
+        ],
+        checkMission: (a, b) => Math.abs(b - 45) <= 2 && a >= 65,
+        en: {
+          title: "Projectile Motion",
+          desc: "Parabolic trajectory, vx/vy velocity vectors, apex & range ticks.",
+          p1: "Launch Speed (m/s)",
+          p2: "Launch Angle (°)",
+          summary: "Horizontal velocity vx stays constant while vertical velocity vy changes linearly under gravity g.",
+          formula: "R = (v₀² · sin 2θ) / g   |   H = (v₀² · sin²θ) / (2g)",
+          mission: "Set Speed >= 65 and Angle around 45° for maximum range."
+        },
+        tr: {
+          title: "Eğik Atış Hareketi",
+          desc: "Parabolik yörünge, vx/vy hız bileşenleri, tepe noktası ve menzil.",
+          p1: "İlk Hız (m/s)",
+          p2: "Atış Açısı (°)",
+          summary: "Sürtünmesiz ortamda yatay hız (vx) sabit kalırken düşey hız (vy) yerçekimi ivmesiyle düzgün değişir.",
+          formula: "Menzil = (v₀² · sin 2θ) / g   |   Maks. Yükseklik = (v₀² · sin²θ) / (2g)",
+          mission: "Maksimum menzil için Hız >= 65 ve Açı ~ 45° ayarla."
+        }
       },
       {
-        id: "lens", cat: "Physics", anim: false, r1: [25, 170, 115], r2: [30, 95, 55],
-        pre: [{ en: "Beyond 2F", tr: "2F Dışı", a: 155, b: 50 }, { en: "Inside F", tr: "F İçi", a: 35, b: 65 }],
-        ok: (a, b) => a < b * 1.4,
-        en: { t: "Convex Lens Optics", d: "Principal rays, focal points and image formation.", p1: "Object Dist", p2: "Focal Len (f)", s: "Parallel rays refract through focus F; objects inside F produce upright virtual images.", f: "1/f = 1/do + 1/di", m: "Move Object Dist inside focal length f." },
-        tr: { t: "İnce Kenarlı Mercek", d: "Odak noktaları, ışınlar ve görüntü oluşumu.", p1: "Cisim Uzaklığı", p2: "Odak (f)", s: "Asal eksene paralel ışınlar odaktan geçer; odak içindeki cismin düz sanal görüntüsü oluşur.", f: "1/f = 1/do + 1/di", m: "Cisim Uzaklığını Odak'tan küçük yap." }
+        id: "lens",
+        category: "Physics",
+        animated: false,
+        r1: [25, 170, 120],
+        r2: [30, 95, 55],
+        presets: [
+          { en: "Real Inverted", tr: "Gerçek Ters", a: 145, b: 50 },
+          { en: "Virtual Upright", tr: "Sanal Düz", a: 35, b: 65 }
+        ],
+        checkMission: (a, b) => a < b * 0.9,
+        en: {
+          title: "Convex Lens Optics",
+          desc: "Focal points F & 2F, principal rays, real or virtual image.",
+          p1: "Object Distance (d₀)",
+          p2: "Focal Length (f)",
+          summary: "Rays parallel to the optical axis refract through F; objects closer than f form upright virtual images.",
+          formula: "1/f = 1/d₀ + 1/dᵢ   |   m = -dᵢ / d₀",
+          mission: "Place Object Distance strictly inside focal length f (d₀ < f)."
+        },
+        tr: {
+          title: "İnce Kenarlı Mercek",
+          desc: "F ve 2F odak noktaları, asal ışınlar, gerçek veya sanal görüntü.",
+          p1: "Cisim Uzaklığı (d₀)",
+          p2: "Odak Uzaklığı (f)",
+          summary: "Asal eksene paralel ışınlar odaktan kırılır; odak içindeki cisimlerin düz ve sanal görüntüsü oluşur.",
+          formula: "1/f = 1/d₀ + 1/dᵢ   |   Büyütme = -dᵢ / d₀",
+          mission: "Cisim Uzaklığını odak uzaklığından (f) küçük yap."
+        }
       },
       {
-        id: "ohm", cat: "Physics", anim: true, r1: [10, 100, 75], r2: [10, 100, 25],
-        pre: [{ en: "High Current", tr: "Yüksek Akım", a: 95, b: 15 }, { en: "High R", tr: "Yüksek Direnç", a: 30, b: 90 }],
-        ok: (a, b) => (a / Math.max(b, 1)) >= 4.0,
-        en: { t: "Ohm's Law & Circuit", d: "Battery, zig-zag resistor and electron flow.", p1: "Voltage (V)", p2: "Resistance (R)", s: "Current rises with voltage and drops as resistor resistance increases.", f: "I = V / R  |  P = V * I", m: "Reach Current I >= 4.00 A." },
-        tr: { t: "Ohm Yasası ve Devre", d: "Üreteç, direnç ve akım yönü.", p1: "Gerilim (V)", p2: "Direnç (R)", s: "Direnç sabitken gerilim arttıkça akım şiddeti artar.", f: "İ = V / R  |  P = V * İ", m: "Akımı (I) >= 4.00 A yap." }
+        id: "ohm",
+        category: "Physics",
+        animated: true,
+        r1: [10, 100, 75],
+        r2: [10, 100, 25],
+        presets: [
+          { en: "High Current (≥4A)", tr: "Yüksek Akım (≥4A)", a: 95, b: 18 },
+          { en: "High Resistance", tr: "Yüksek Direnç", a: 35, b: 85 }
+        ],
+        checkMission: (a, b) => (a / Math.max(b, 1)) >= 4.0,
+        en: {
+          title: "Ohm's Law & Circuit",
+          desc: "Battery cell, zig-zag resistor, animated charge flow & power.",
+          p1: "Voltage V (V)",
+          p2: "Resistance R (Ω)",
+          summary: "Current I is directly proportional to voltage V and inversely proportional to resistance R.",
+          formula: "I = V / R   |   P = V · I = I² · R",
+          mission: "Adjust V and R so current I >= 4.00 A."
+        },
+        tr: {
+          title: "Ohm Yasası ve Devre",
+          desc: "Üreteç kutupları, zikzak direnç, hareketli yükler ve güç.",
+          p1: "Gerilim V (V)",
+          p2: "Direnç R (Ω)",
+          summary: "Akım şiddeti (I), gerilimle (V) doğru, dirençle (R) ters orantılıdır.",
+          formula: "İ = V / R   |   Güç (P) = V · İ = İ² · R",
+          mission: "Akım şiddetini (İ) >= 4.00 A seviyesine çıkar."
+        }
       },
       {
-        id: "pend", cat: "Physics", anim: true, r1: [20, 100, 65], r2: [8, 45, 24],
-        pre: [{ en: "Long String", tr: "Uzun İp", a: 95, b: 20 }, { en: "Short String", tr: "Kısa İp", a: 25, b: 25 }],
-        ok: (a, b) => a >= 85 && b <= 25,
-        en: { t: "Simple Pendulum", d: "Pivot swing arc and bob motion.", p1: "Length", p2: "Amplitude", s: "Longer pendulum length increases period; amplitude sets maximum swing angle.", f: "T = 2 * pi * sqrt(L / g)", m: "Set Length >= 85 and Amplitude <= 25." },
-        tr: { t: "Basit Sarkaç", d: "Askı noktası, salınım yayı ve sarkaç topu.", p1: "İp Boyu", p2: "Genlik", s: "İp boyu uzadıkça periyot artar; genlik maksimum sapma açısını belirler.", f: "T = 2 * pi * sqrt(L / g)", m: "İp Boyu >= 85 ve Genlik <= 25 yap." }
-      },
-      {
-        id: "wave", cat: "Physics", anim: true, r1: [15, 90, 50], r2: [10, 100, 55],
-        pre: [{ en: "High Freq", tr: "Yüksek Frekans", a: 60, b: 85 }, { en: "Tall Wave", tr: "Yüksek Genlik", a: 85, b: 35 }],
-        ok: (a, b) => a >= 75 && b >= 70,
-        en: { t: "Transverse Wave", d: "Crests, troughs and wavelength markers.", p1: "Amplitude", p2: "Frequency", s: "Amplitude measures crest height from equilibrium; higher frequency packs more crests.", f: "v = lambda * f", m: "Set Amplitude >= 75 and Frequency >= 70." },
-        tr: { t: "Enine Dalga", d: "Tepe, çukur ve dalga boyu göstergesi.", p1: "Genlik", p2: "Frekans", s: "Genlik denge konumundan maksimum uzaklıktır; frekans dalga sıklığını artırır.", f: "v = dalga_boyu * f", m: "Genlik >= 75 ve Frekans >= 70 yap." }
-      },
-      {
-        id: "acc", cat: "Physics", anim: true, r1: [10, 100, 60], r2: [10, 100, 35],
-        pre: [{ en: "Fast Accel", tr: "Hızlı İvme", a: 90, b: 20 }, { en: "Heavy Mass", tr: "Ağır Kütle", a: 40, b: 90 }],
-        ok: (a, b) => (a / Math.max(b, 1)) >= 3.0,
-        en: { t: "Newton's 2nd Law", d: "Force arrow, block mass and speed-up track.", p1: "Force (F)", p2: "Mass (m)", s: "Net force accelerates a block inversely to its inertial mass.", f: "F_net = m * a", m: "Reach acceleration a >= 3.00." },
-        tr: { t: "Newton'un 2. Yasası", d: "Kuvvet vektörü, kütle ve hızlanan cisim.", p1: "Kuvvet (F)", p2: "Kütle (m)", s: "Kuvvet büyüdükçe ivme artar, kütle büyüdükçe aynı kuvvette ivme azalır.", f: "F_net = m * a", m: "İvmeyi (a) >= 3.00 yap." }
-      },
-      {
-        id: "fall", cat: "Physics", anim: true, r1: [10, 100, 70], r2: [0, 100, 20],
-        pre: [{ en: "Vacuum Drop", tr: "Boşlukta Düşüş", a: 80, b: 10 }, { en: "Air Drag", tr: "Hava Direnci", a: 80, b: 85 }],
-        ok: (a, b) => a >= 70 && b <= 25,
-        en: { t: "Free Fall & Drag", d: "Tower drop with upward air drag lines.", p1: "Drop Height", p2: "Air Drag %", s: "Upward air resistance opposes downward gravity and slows fall progression.", f: "h = 0.5 * g * t^2", m: "Set Drop Height >= 70 and Air Drag <= 25%." },
-        tr: { t: "Serbest Düşme ve Direnç", d: "Düşen cisim ve hava direnci çizgileri.", p1: "Yükseklik", p2: "Hava Direnci %", s: "Hava direnci harekete ters yönde etki ederek düşüşü yavaşlatır.", f: "h = 0.5 * g * t^2", m: "Yüksekliği >= 70 ve Hava Direncini <= %25 yap." }
-      },
-      {
-        id: "spr", cat: "Physics", anim: true, r1: [10, 100, 65], r2: [10, 100, 50],
-        pre: [{ en: "Stiff Spring", tr: "Sert Yay", a: 90, b: 70 }, { en: "Soft Spring", tr: "Yumuşak Yay", a: 25, b: 50 }],
-        ok: (a, b) => a >= 80 && b >= 60,
-        en: { t: "Hooke's Law & Spring", d: "Wall anchor, helical coils and oscillating mass.", p1: "Spring k", p2: "Stretch (x)", s: "Stiffer springs (larger k) exert stronger restoring force for a given displacement.", f: "F = -k * x  |  E = 0.5 * k * x^2", m: "Set Spring k >= 80 and Stretch >= 60." },
-        tr: { t: "Hooke Yasası ve Yay", d: "Duvar sabitlemesi, yay sarmalı ve kütle.", p1: "Yay Sabiti (k)", p2: "Uzama (x)", s: "Yay sabiti (k) büyük olan yay aynı uzamada daha büyük geri çağırıcı kuvvet üretir.", f: "F = -k * x  |  E = 0.5 * k * x^2", m: "Yay Sabitini >= 80 ve Uzamayı >= 60 yap." }
-      },
-      {
-        id: "cap", cat: "Physics", anim: false, r1: [10, 100, 60], r2: [10, 100, 55],
-        pre: [{ en: "High Charge", tr: "Yüksek Yük", a: 90, b: 90 }, { en: "Low Charge", tr: "Düşük Yük", a: 25, b: 25 }],
-        ok: (a, b) => (a * b) >= 6400,
-        en: { t: "Parallel-Plate Capacitor", d: "+/- charge plates and electric field lines.", p1: "Capacitance", p2: "Voltage (V)", s: "Opposite charges build on parallel plates, creating an electric field between them.", f: "Q = C * V", m: "Reach C * V >= 6400." },
-        tr: { t: "Paralel Levha Kondansatör", d: "+/- yüklü levhalar ve elektrik alan çizgileri.", p1: "Sığa (C)", p2: "Gerilim (V)", s: "Levhalar arasında potansiyel fark arttıkça + ve - yük birikimi ve elektrik alan güçlenir.", f: "Q = C * V", m: "C * V çarpımını >= 6400 yap." }
-      },
-      {
-        id: "buo", cat: "Physics", anim: false, r1: [10, 100, 40], r2: [20, 100, 75],
-        pre: [{ en: "Floating", tr: "Yüzme", a: 30, b: 85 }, { en: "Sinking", tr: "Batma", a: 90, b: 35 }],
-        ok: (a, b) => b > a + 30,
-        en: { t: "Buoyancy & Fluid Level", d: "Displaced water line and floating/sinking block.", p1: "Object Density", p2: "Fluid Density", s: "When fluid density exceeds object density, upward buoyancy supports the block near the surface.", f: "F_b = rho_fluid * V_sub * g", m: "Set Fluid Density > Object Density + 30." },
-        tr: { t: "Kaldırma Kuvveti ve Sıvı", d: "Sıvı yüzeyi, batan hacim ve denge durumu.", p1: "Cisim Yoğunluğu", p2: "Sıvı Yoğunluğu", s: "Sıvı yoğunluğu arttıkça cisme etki eden kaldırma kuvveti büyür ve cisim yukarı doğru yükselir.", f: "F_k = d_sıvı * V_batan * g", m: "Sıvı Yoğunluğunu Cisim Yoğunluğu + 30'dan büyük yap." }
-      },
-
-      // CHEMISTRY (10)
-      {
-        id: "ph", cat: "Chemistry", anim: false, r1: [0, 100, 80], r2: [0, 100, 20],
-        pre: [{ en: "Acidic", tr: "Asidik", a: 85, b: 20 }, { en: "Basic", tr: "Bazik", a: 20, b: 85 }],
-        ok: (a, b) => (a - b) >= 55,
-        en: { t: "Acid-Base pH Scale", d: "Color gradient ruler from 0 (acidic) to 14 (basic).", p1: "Acid", p2: "Base", s: "pH < 7 indicates acidity, pH = 7 is neutral, and pH > 7 indicates basicity.", f: "pH + pOH = 14", m: "Reach pH <= 3.5." },
-        tr: { t: "Asit-Baz ve pH Skalası", d: "0-14 renk skalası üzerinde pH göstergesi.", p1: "Asit", p2: "Baz", s: "pH < 7 asidik, pH = 7 nötr, pH > 7 bazik çözeltiyi gösterir.", f: "pH + pOH = 14", m: "pH <= 3.5 elde et." }
-      },
-      {
-        id: "gas", cat: "Chemistry", anim: true, r1: [25, 100, 60], r2: [10, 100, 65],
-        pre: [{ en: "Hot & Small", tr: "Sıcak & Dar", a: 30, b: 90 }, { en: "Cool & Wide", tr: "Soğuk & Geniş", a: 95, b: 20 }],
-        ok: (a, b) => (b / Math.max(a, 1)) >= 2.2,
-        en: { t: "Ideal Gas Piston", d: "Movable piston wall and thermal gas molecules.", p1: "Volume (V)", p2: "Temp (T)", s: "Compressing volume or heating gas raises particle speed and wall collisions.", f: "P * V = n * R * T", m: "Reach T/V ratio >= 2.20." },
-        tr: { t: "İdeal Gaz Pistonu", d: "Hareketli piston ve ısıya bağlı gaz tanecikleri.", p1: "Hacim (V)", p2: "Sıcaklık (T)", s: "Hacim daraldıkça veya sıcaklık arttıkça molekül hızı ve çeper çarpışmaları artar.", f: "P * V = n * R * T", m: "T/V oranını >= 2.20 yap." }
-      },
-      {
-        id: "dec", cat: "Chemistry", anim: false, r1: [0, 100, 50], r2: [10, 100, 50],
-        pre: [{ en: "1 Half-Life", tr: "1 Yarı Ömür", a: 50, b: 50 }, { en: "2 Half-Lives", tr: "2 Yarı Ömür", a: 80, b: 40 }],
-        ok: (a, b) => Math.abs((a / Math.max(b, 1)) - 2) <= 0.15,
-        en: { t: "Radioactive Decay", d: "Exponential decay curve and half-life markers.", p1: "Elapsed Time", p2: "Half-Life", s: "Remaining nuclei halve after every half-life interval T.", f: "N = N0 * (1/2)^(t / T)", m: "Set Elapsed Time / Half-Life ~ 2.0." },
-        tr: { t: "Radyoaktif Bozunma", d: "Üstel bozunma eğrisi ve yarı ömür adımları.", p1: "Geçen Süre", p2: "Yarı Ömür", s: "Her yarı ömür (T) sonunda bozunmadan kalan çekirdek sayısı yarıya iner.", f: "N = N0 * (1/2)^(t / T)", m: "Geçen Süre / Yarı Ömür oranını ~ 2.0 yap." }
-      },
-      {
-        id: "col", cat: "Chemistry", anim: true, r1: [15, 100, 65], r2: [20, 100, 70],
-        pre: [{ en: "Fast & Dense", tr: "Hızlı & Yoğun", a: 90, b: 90 }, { en: "Slow & Sparse", tr: "Yavaş & Seyrek", a: 25, b: 30 }],
-        ok: (a, b) => a >= 80 && b >= 80,
-        en: { t: "Collision Theory", d: "Two reactant species colliding inside a vessel.", p1: "Temp", p2: "Concentration", s: "More particles and higher kinetic energy increase successful collisions.", f: "Rate ~ Effective Collisions", m: "Set Temp >= 80 and Concentration >= 80." },
-        tr: { t: "Çarpışma Teorisi", d: "Kap içinde çarpışan iki farklı tan
+        id: "pend",
+        category: "Physics",
+        animated: true,
+        r1: [20, 100, 68],
+        r2: [8, 45, 24],
+        presets: [
+          { en: "Long Pendulum", tr: "Uzun Sarkaç", a: 95, b: 20 },
+          { en: "Short Pendulum", tr: "Kısa Sarkaç", a: 25, b: 22 }
+        ],
+        checkMission: (a, b) => a >= 85 && b <= 25,
+        en: {
+          title: "Simple Pendulum",
+          desc: "Ceiling mount, swing arc guide, tension rod & bob oscillation.",
+          p1: "Rod Length L",
+          p2: "Swing Amplitude (°)",
+          summary: "Pendulum period T grows with the square root of length L and is nearly independent of mass at small angles.",
+          formula: "T = 2π · √(L / g)   |   θ(t) = θ₀ · cos(ωt)",
+          mission: "Set Rod Length >= 85 and Swing Amplitude <= 25°."
+        },
+        tr: {
+          title: "Basit Sarkaç",
+          desc: "Tavan mesnedi, salınım yayı, ip gerilmesi ve sarkaç topu.",
+        
