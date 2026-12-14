@@ -3,322 +3,238 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Global STEM Simulation & Lesson Lab</title>
+  <title>STEM Lab</title>
   <style>
     :root {
-      --bg: #070c17;
-      --surface: #0e1628;
-      --surface-2: #15213b;
-      --text: #f8fafc;
-      --muted: #94a3b8;
-      --cyan: #22d3ee;
-      --violet: #a78bfa;
-      --emerald: #34d399;
-      --amber: #fbbf24;
-      --rose: #fb7185;
-      --border: rgba(255,255,255,0.12);
+      --bg: #070c17; --card: #0e1628; --card2: #15213b;
+      --text: #f8fafc; --muted: #94a3b8; --cyan: #22d3ee;
+      --emerald: #34d399; --amber: #fbbf24; --border: rgba(255,255,255,0.12);
     }
-    * { box-sizing: border-box; margin: 0; padding: 0; font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; }
-    body {
-      background: radial-gradient(circle at 12% 0%, rgba(34,211,238,0.09), transparent 45%),
-                  radial-gradient(circle at 88% 8%, rgba(167,139,250,0.09), transparent 45%),
-                  var(--bg);
-      color: var(--text);
-      min-height: 100vh;
-      padding: 14px;
-    }
-    .wrap { max-width: 1220px; margin: 0 auto; }
-    header {
-      display: flex; flex-wrap: wrap; gap: 10px; justify-content: space-between; align-items: center;
-      margin-bottom: 14px; padding: 14px 16px; background: var(--surface);
-      border: 1px solid var(--border); border-radius: 16px;
-    }
-    h1 {
-      font-size: 1.32rem;
-      background: linear-gradient(90deg, var(--cyan), var(--violet), var(--emerald));
-      -webkit-background-clip: text; -webkit-text-fill-color: transparent;
-    }
-    .sub { font-size: 0.84rem; color: var(--muted); margin-top: 3px; }
-    button, input {
-      background: var(--surface-2); color: var(--text); border: 1px solid var(--border);
-      padding: 8px 12px; border-radius: 10px; font-size: 0.85rem; cursor: pointer; transition: 0.15s ease;
-    }
-    button:hover { border-color: rgba(34,211,238,0.5); }
-    button.active { background: var(--cyan); color: #031018; font-weight: 700; border-color: transparent; }
-    .toolbar { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; }
-    input { flex: 1; min-width: 200px; cursor: text; background: var(--surface); }
-    .grid {
-      display: grid; grid-template-columns: repeat(auto-fill, minmax(225px, 1fr));
-      gap: 10px;
-    }
-    .card {
-      background: var(--surface); border: 1px solid var(--border); border-radius: 14px;
-      padding: 12px 13px; cursor: pointer; transition: 0.16s ease;
-    }
-    .card:hover { border-color: var(--cyan); background: var(--surface-2); transform: translateY(-1px); }
-    .badge {
-      display: inline-block; font-size: 0.68rem; font-weight: 800; letter-spacing: 0.04em;
-      padding: 2px 8px; border-radius: 999px; margin-bottom: 6px;
-      background: rgba(34,211,238,0.14); color: var(--cyan);
-    }
-    .card h3 { font-size: 0.96rem; margin-bottom: 4px; }
-    .card p { font-size: 0.78rem; color: var(--muted); line-height: 1.38; }
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: system-ui, sans-serif; }
+    body { background: var(--bg); color: var(--text); padding: 14px; }
+    .wrap { max-width: 1000px; margin: 0 auto; }
+    header, .box, .sim-card { background: var(--card); border: 1px solid var(--border); border-radius: 14px; }
+    header { display: flex; justify-content: space-between; align-items: center; padding: 14px; margin-bottom: 12px; gap: 8px; }
+    h1 { font-size: 1.2rem; color: var(--cyan); }
+    .sub { font-size: 0.82rem; color: var(--muted); }
+    button { background: var(--card2); color: var(--text); border: 1px solid var(--border); padding: 8px 12px; border-radius: 10px; cursor: pointer; font-size: 0.85rem; }
+    button.active { background: var(--cyan); color: #041018; font-weight: 700; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 10px; }
+    .sim-card { padding: 14px; cursor: pointer; }
+    .sim-card:hover { border-color: var(--cyan); background: var(--card2); }
+    .tag { display: inline-block; font-size: 0.7rem; font-weight: 700; color: var(--cyan); background: rgba(34,211,238,0.14); padding: 2px 8px; border-radius: 999px; margin-bottom: 6px; }
     .hidden { display: none !important; }
-
-    .detail-view {
-      background: var(--surface); border: 1px solid var(--border); border-radius: 18px; padding: 16px;
-    }
-    .detail-top {
-      display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center;
-      gap: 10px; margin-bottom: 12px;
-    }
-    .detail-title-wrap { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
-    .readout {
-      font-size: 0.85rem; font-weight: 700; color: var(--cyan);
-      background: rgba(34,211,238,0.1); border: 1px solid rgba(34,211,238,0.25);
-      padding: 6px 11px; border-radius: 999px;
-    }
-    canvas {
-      width: 100%; height: 330px; background: #050912;
-      border-radius: 14px; border: 1px solid var(--border); display: block;
-    }
-    .subbar {
-      display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px; margin-top: 10px;
-    }
-    .presets { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
-    .controls {
-      display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
-      gap: 10px; margin-top: 10px;
-    }
-    .slider-box {
-      background: rgba(255,255,255,0.03); border: 1px solid var(--border);
-      border-radius: 12px; padding: 10px 12px;
-    }
-    .slider-top {
-      display: flex; justify-content: space-between; font-size: 0.84rem;
-      color: var(--muted); margin-bottom: 6px;
-    }
-    .slider-val { color: var(--text); font-weight: 700; }
-    input[type="range"] { width: 100%; padding: 0; accent-color: var(--cyan); background: transparent; border: none; }
-
-    .lesson-grid {
-      display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-      gap: 10px; margin-top: 14px;
-    }
-    .box {
-      background: rgba(255,255,255,0.03); border: 1px solid var(--border);
-      border-radius: 13px; padding: 13px; font-size: 0.86rem; line-height: 1.55;
-    }
-    .box h4 { font-size: 0.9rem; color: var(--cyan); margin-bottom: 6px; }
+    .top-bar { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 10px; }
+    .readout { font-size: 0.85rem; font-weight: 700; color: var(--cyan); background: rgba(34,211,238,0.12); padding: 6px 10px; border-radius: 999px; }
+    canvas { width: 100%; height: 300px; background: #050912; border-radius: 12px; border: 1px solid var(--border); display: block; }
+    .row { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px; margin-top: 10px; }
+    .sliders { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 10px; margin-top: 10px; }
+    .box { padding: 12px; font-size: 0.85rem; line-height: 1.5; }
+    .box h4 { color: var(--cyan); margin-bottom: 4px; font-size: 0.9rem; }
     .box.done { border-color: var(--emerald); background: rgba(52,211,153,0.1); }
-    .box.done h4 { color: var(--emerald); }
-    .nav-bottom {
-      display: flex; justify-content: space-between; gap: 10px; margin-top: 14px; flex-wrap: wrap;
-    }
+    input[type="range"] { width: 100%; accent-color: var(--cyan); margin-top: 6px; }
+    .notes { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 10px; margin-top: 12px; }
   </style>
 </head>
 <body>
   <div class="wrap">
     <header>
       <div>
-        <h1 id="siteTitle">Global STEM Simulation & Lesson Lab</h1>
-        <p class="sub" id="siteSub">24 Interactive Simulations + Lesson Notes & Lab Challenges (EN / TR)</p>
+        <h1 id="title">Interactive STEM Lab</h1>
+        <p class="sub" id="subtitle">4 Core Simulations with Lesson Notes</p>
       </div>
-      <div style="display:flex;gap:8px;">
+      <div style="display:flex;gap:6px;">
         <button id="homeBtn" class="hidden">Catalog</button>
         <button id="langBtn">TR</button>
       </div>
     </header>
 
-    <div id="catalogView">
-      <div class="toolbar" id="filterBar">
-        <button class="active" data-cat="ALL" id="fAll">All (24)</button>
-        <button data-cat="Physics" id="fPhy">Physics (6)</button>
-        <button data-cat="Chemistry" id="fChem">Chemistry (6)</button>
-        <button data-cat="Biology" id="fBio">Biology (6)</button>
-        <button data-cat="Math" id="fMath">Math (6)</button>
-        <input id="searchBox" type="text" placeholder="Search topic or concept..." />
+    <div id="catalog" class="grid"></div>
+
+    <div id="detail" class="hidden">
+      <div class="box">
+        <div class="top-bar">
+          <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+            <button id="backBtn">&larr; Catalog</button>
+            <span class="tag" id="dTag">PHYSICS</span>
+            <h2 id="dTitle">Title</h2>
+          </div>
+          <div class="readout" id="dOut">-</div>
+        </div>
+
+        <canvas id="cv" width="960" height="300"></canvas>
+
+        <div class="row">
+          <div id="presets" style="display:flex;gap:6px;flex-wrap:wrap;"></div>
+          <div style="display:flex;gap:6px;">
+            <button id="pauseBtn">Pause</button>
+            <button id="resetBtn">Reset</button>
+          </div>
+        </div>
+
+        <div class="sliders">
+          <div class="box">
+            <div style="display:flex;justify-content:space-between;"><span id="p1Lbl">P1</span><strong id="p1Val">0</strong></div>
+            <input id="p1" type="range" min="0" max="100" value="50" />
+          </div>
+          <div class="box">
+            <div style="display:flex;justify-content:space-between;"><span id="p2Lbl">P2</span><strong id="p2Val">0</strong></div>
+            <input id="p2" type="range" min="0" max="100" value="50" />
+          </div>
+        </div>
+
+        <div class="notes">
+          <div class="box"><h4 id="hSum">Summary</h4><p id="dSum"></p></div>
+          <div class="box"><h4 id="hForm">Formula</h4><p id="dForm"></p></div>
+          <div class="box" id="mBox"><h4 id="hMiss">Mission</h4><p id="dMiss"></p></div>
+        </div>
       </div>
-      <div class="grid" id="simGrid"></div>
     </div>
-
-    <section id="detailView" class="detail-view hidden">
-      <div class="detail-top">
-        <div class="detail-title-wrap">
-          <button id="backBtn">&larr; Back</button>
-          <span class="badge" id="dBadge">PHYSICS</span>
-          <h2 id="dTitle">Title</h2>
-        </div>
-        <div class="readout" id="dReadout">-</div>
-      </div>
-
-      <canvas id="canvas" width="1000" height="330"></canvas>
-
-      <div class="subbar">
-        <div class="presets" id="presetBar"></div>
-        <div style="display:flex;gap:6px;">
-          <button id="playBtn">Pause</button>
-          <button id="resetBtn">Reset</button>
-        </div>
-      </div>
-
-      <div class="controls">
-        <div class="slider-box">
-          <div class="slider-top">
-            <span id="p1Name">Param 1</span>
-            <span class="slider-val" id="p1Val">0</span>
-          </div>
-          <input id="p1" type="range" min="0" max="100" value="50" />
-        </div>
-        <div class="slider-box">
-          <div class="slider-top">
-            <span id="p2Name">Param 2</span>
-            <span class="slider-val" id="p2Val">0</span>
-          </div>
-          <input id="p2" type="range" min="0" max="100" value="50" />
-        </div>
-      </div>
-
-      <div class="lesson-grid">
-        <div class="box">
-          <h4 id="hSummary">Lesson Summary</h4>
-          <p id="dSummary"></p>
-        </div>
-        <div class="box">
-          <h4 id="hFormula">Key Relation & Exam Tip</h4>
-          <p><strong id="dFormula"></strong></p>
-          <p class="sub" id="dTip"></p>
-        </div>
-        <div class="box" id="missionBox">
-          <h4 id="hMission">Lab Challenge</h4>
-          <p id="dMission"></p>
-        </div>
-      </div>
-
-      <div class="nav-bottom">
-        <button id="prevBtn">&larr; Previous</button>
-        <button id="nextBtn">Next &rarr;</button>
-      </div>
-    </section>
   </div>
 
   <script>
-    const UI = {
-      en: {
-        title: "Global STEM Simulation & Lesson Lab",
-        sub: "24 Interactive Simulations + Lesson Notes & Lab Challenges (EN / TR)",
-        home: "All Topics", back: "All Topics",
-        all: "All (24)", phy: "Physics (6)", chem: "Chemistry (6)", bio: "Biology (6)", math: "Math (6)",
-        search: "Search topic (lens, wave, gas, pH, osmosis, derivative...)",
-        play: "Pause", paused: "Play", reset: "Reset", presets: "Presets:",
-        hSummary: "Lesson Summary", hFormula: "Core Relation & Tip",
-        hMission: "Lab Challenge", doneMission: "Challenge Completed!",
-        prev: "Previous Topic", next: "Next Topic"
-      },
-      tr: {
-        title: "Global STEM Simülasyon ve Konu Laboratuvarı",
-        sub: "24 İnteraktif Simülasyon + Konu Anlatımı ve Deney Görevleri (EN / TR)",
-        home: "Tüm Konular", back: "Tüm Konular",
-        all: "Tümü (24)", phy: "Fizik (6)", chem: "Kimya (6)", bio: "Biyoloji (6)", math: "Matematik (6)",
-        search: "Konu ara (mercek, dalga, gaz, pH, ozmoz, türev...)",
-        play: "Duraklat", paused: "Oynat", reset: "Sıfırla", presets: "Senaryolar:",
-        hSummary: "Konu Anlatımı", hFormula: "Temel Bağıntı ve İpucu",
-        hMission: "Deney Görevi", doneMission: "Görev Tamamlandı!",
-        prev: "Önceki Konu", next: "Sonraki Konu"
-      }
+    const TXT = {
+      en: { title: "Interactive STEM Lab", sub: "4 Core Simulations with Lesson Notes", cat: "Catalog", pause: "Pause", play: "Play", reset: "Reset", sum: "Lesson Summary", form: "Core Formula", miss: "Lab Mission", done: "Mission Done!" },
+      tr: { title: "İnteraktif STEM Laboratuvarı", sub: "Konu Anlatımlı 4 Temel Simülasyon", cat: "Katalog", pause: "Duraklat", play: "Oynat", reset: "Sıfırla", sum: "Konu Anlatımı", form: "Temel Formül", miss: "Deney Görevi", done: "Görev Tamam!" }
     };
 
-    const SIMS = [
-      { id: "lens", cat: "Physics", anim: false, r1: [25, 170, 115], r2: [30, 95, 55],
-        pr: [{ en: "Beyond 2F", tr: "2F Dışı", v1: 155, v2: 50 }, { en: "Inside F", tr: "F İçi", v1: 35, v2: 65 }],
-        ok: (a, b) => a < b * 1.4,
-        en: { title: "Convex Lens Optics", desc: "Real & virtual image formation and principal rays.", p1: "Object Dist (do)", p2: "Focal Len (f)",
-          sum: "Converging lenses refract parallel rays through the focal point F. Moving the object closer than f produces a virtual, upright, magnified image.",
-          f: "1/f = 1/do + 1/di  |  m = -di/do", tip: "Real images form on the opposite side; virtual images appear on the same side as the object.", m: "Set do < f to form a virtual image." },
-        tr: { title: "İnce Kenarlı Mercek", desc: "Gerçek/sanal görüntü oluşumu ve odak ilişkisi.", p1: "Cisim Uzaklığı", p2: "Odak (f)",
-          sum: "İnce kenarlı (yakınsak) mercek paralel ışınları odaktan geçirir. Cisim odak içine alınırsa düz, büyümüş ve sanal görüntü oluşur.",
-          f: "1/f = 1/do + 1/di  |  b = -di/do", tip: "Gerçek görüntüler ters, sanal görüntüler cisimle aynı yönde ve düzdür.", m: "Sanal görüntü için Cisim Uzaklığını Odak'tan küçük yap." }
-      },
-      { id: "projectile", cat: "Physics", anim: true, r1: [20, 100, 72], r2: [15, 85, 45],
-        pr: [{ en: "45 deg Max", tr: "45 deg Maks.", v1: 80, v2: 45 }, { en: "75 deg High", tr: "75 deg Yüksek", v1: 75, v2: 75 }],
+    const DATA = [
+      {
+        id: "proj", cat: "Physics", anim: true, r1: [20, 100, 75], r2: [15, 85, 45],
+        pre: [{ en: "45 deg", tr: "45 deg", a: 80, b: 45 }, { en: "70 deg", tr: "70 deg", a: 75, b: 70 }],
         ok: (a, b) => Math.abs(b - 45) <= 2 && a >= 60,
-        en: { title: "Projectile Motion", desc: "Parabolic path, horizontal range and max height.", p1: "Speed (v0)", p2: "Angle (deg)",
-          sum: "Under uniform gravity without air resistance, horizontal velocity stays constant while vertical velocity changes linearly.",
-          f: "Range = (v0^2 * sin 2t) / g  |  Hmax = (v0^2 * sin^2 t) / (2g)", tip: "Complementary angles (like 30 deg and 60 deg) give equal horizontal range at equal speed.", m: "Set Speed >= 60 and Angle near 45 deg." },
-        tr: { title: "Eğik Atış Hareketi", desc: "Parabolik yörünge, menzil ve tepe yüksekliği.", p1: "İlk Hız (v0)", p2: "Açı (deg)",
-          sum: "Hava direnci ihmal edildiğinde yatay hız sabit kalır, düşey hız yerçekimi ivmesiyle düzgün değişir.",
-          f: "Menzil = (v0^2 * sin 2t) / g  |  Yükseklik = (v0^2 * sin^2 t) / (2g)", tip: "Toplamı 90 derece olan açılar (örneğin 30 ve 60) eşit hızda aynı menzili verir.", m: "Hız >= 60 ve Açı ~ 45 deg yap." }
+        en: { t: "Projectile Motion", d: "Range and trajectory under gravity.", p1: "Speed", p2: "Angle (deg)", s: "Horizontal speed stays steady while vertical speed changes with gravity.", f: "R = (v0^2 * sin 2t) / g", m: "Set Speed >= 60 and Angle ~ 45 deg." },
+        tr: { t: "Eğik Atış", d: "Yerçekimi altında menzil ve yörünge.", p1: "Hız", p2: "Açı (deg)", s: "Yatay hız sabit kalırken düşey hız yerçekimi ivmesiyle değişir.", f: "Menzil = (v0^2 * sin 2t) / g", m: "Hız >= 60 ve Açı ~ 45 deg yap." }
       },
-      { id: "pendulum", cat: "Physics", anim: true, r1: [20, 100, 65], r2: [8, 45, 24],
-        pr: [{ en: "Long String", tr: "Uzun İp", v1: 95, v2: 20 }, { en: "Short String", tr: "Kısa İp", v1: 25, v2: 25 }],
-        ok: (a, b) => a >= 85 && b <= 25,
-        en: { title: "Simple Pendulum", desc: "Oscillation period, string length and restoring force.", p1: "Length", p2: "Amplitude",
-          sum: "A simple pendulum swings back and forth due to the tangential component of gravity. For small angles, period depends on length and gravity.",
-          f: "T = 2 * pi * sqrt(L / g)", tip: "Increasing string length L increases the period T; mass does not change small-angle period.", m: "Set Length >= 85 and Amplitude <= 25." },
-        tr: { title: "Basit Sarkaç", desc: "Salınım periyodu, ip boyu ve geri çağırıcı kuvvet.", p1: "İp Boyu", p2: "Genlik",
-          sum: "Sarkaç, ağırlığın yörüngeye teğet bileşeni sayesinde denge noktası etrafında periyodik salınım yapar.",
-          f: "T = 2 * pi * sqrt(L / g)", tip: "Küçük açılarda periyot kütleye bağlı değildir; ip boyu uzadıkça periyot artar.", m: "İp Boyu >= 85 ve Genlik <= 25 yap." }
-      },
-      { id: "ohms", cat: "Physics", anim: true, r1: [10, 100, 70], r2: [10, 100, 35],
-        pr: [{ en: "High Current", tr: "Yüksek Akım", v1: 95, v2: 15 }, { en: "High Resistance", tr: "Yüksek Direnç", v1: 40, v2: 90 }],
-        ok: (a, b) => (a / b) >= 4.0,
-        en: { title: "Ohm's Law & Power", desc: "Voltage, resistance, electric current and power.", p1: "Voltage (V)", p2: "Resistance (R)",
-          sum: "Electric current is directly proportional to potential difference (voltage) and inversely proportional to resistance in an ohmic conductor.",
-          f: "I = V / R  |  P = V * I = I^2 * R", tip: "Doubling voltage doubles current if resistance stays constant.", m: "Reach Current I >= 4.00 A." },
-        tr: { title: "Ohm Yasası ve Güç", desc: "Gerilim, direnç, elektrik akımı ve güç.", p1: "Gerilim (V)", p2: "Direnç (R)",
-          sum: "Sabit dirençli bir iletkende akım şiddeti gerilimle doğru, aynı gerilimde dirençle ters orantılıdır.",
-          f: "İ = V / R  |  P = V * İ = İ^2 * R", tip: "Direnç sabitken gerilim iki katına çıkarsa akım da iki katına çıkar.", m: "Akımı (I) >= 4.00 A yap." }
-      },
-      { id: "wave", cat: "Physics", anim: true, r1: [15, 90, 45], r2: [10, 100, 50],
-        pr: [{ en: "Fast Wave", tr: "Hızlı Dalga", v1: 65, v2: 85 }, { en: "Tall Wave", tr: "Yüksek Dalga", v1: 85, v2: 35 }],
-        ok: (a, b) => a >= 75 && b >= 70,
-        en: { title: "Wave Motion & Energy", desc: "Amplitude, frequency, wavelength and wave speed.", p1: "Amplitude", p2: "Frequency",
-          sum: "Waves transfer energy without net transport of medium particles. Amplitude controls energy; frequency sets oscillations per second.",
-          f: "v = lambda * f  |  Energy ~ A^2", tip: "Wave speed in a uniform medium depends on medium properties rather than frequency alone.", m: "Set Amplitude >= 75 and Frequency >= 70." },
-        tr: { title: "Dalga Hareketi ve Enerji", desc: "Genlik, frekans, dalga boyu ve yayılma hızı.", p1: "Genlik", p2: "Frekans",
-          sum: "Dalgalar ortam taneciklerini sürüklemeden enerji taşır. Genlik dalga enerjisini, frekans birim zamandaki titreşimi belirler.",
-          f: "v = dalga_boyu * f  |  Enerji ~ A^2", tip: "Dalga hızı temel olarak ilerlediği ortama bağlıdır.", m: "Genlik >= 75 ve Frekans >= 70 yap." }
-      },
-      { id: "capacitor", cat: "Physics", anim: false, r1: [10, 100, 60], r2: [10, 100, 50],
-        pr: [{ en: "High Charge", tr: "Yüksek Yük", v1: 90, v2: 90 }, { en: "Low Cap", tr: "Düşük Sığa", v1: 30, v2: 20 }],
-        ok: (a, b) => (a * b) >= 6400,
-        en: { title: "Capacitor & Stored Charge", desc: "Capacitance, potential difference and stored energy.", p1: "Capacitance (C)", p2: "Voltage (V)",
-          sum: "A capacitor stores electric charge between conductive plates separated by a dielectric. Higher C or V increases stored charge Q.",
-          f: "Q = C * V  |  E = 0.5 * C * V^2", tip: "Energy grows with the square of voltage, making voltage changes very impactful on stored energy.", m: "Reach C * V >= 6400." },
-        tr: { title: "Kondansatör ve Yük Depolama", desc: "Sığa, potansiyel fark ve depolanan enerji.", p1: "Sığa (C)", p2: "Gerilim (V)",
-          sum: "Kondansatör iki iletken levha arasında elektrik yükü ve enerjisi depolar. Sığa veya gerilim arttıkça depolanan yük artar.",
-          f: "Q = C * V  |  E = 0.5 * C * V^2", tip: "Depolanan enerji gerilimin karesiyle orantılı olarak artar.", m: "C * V çarpımını >= 6400 yap." }
-      },
-
-      { id: "gas", cat: "Chemistry", anim: true, r1: [25, 100, 60], r2: [10, 100, 65],
-        pr: [{ en: "Hot & Small", tr: "Sıcak & Dar", v1: 30, v2: 90 }, { en: "Cool & Wide", tr: "Soğuk & Geniş", v1: 95, v2: 20 }],
-        ok: (a, b) => (b / a) >= 2.2,
-        en: { title: "Ideal Gas Law", desc: "Volume, Kelvin temperature and gas pressure.", p1: "Volume (V)", p2: "Temp (T)",
-          sum: "Gas particles move randomly and collide elastically. Decreasing volume or increasing temperature raises pressure for a fixed gas amount.",
-          f: "P * V = n * R * T", tip: "Always convert Celsius to Kelvin (K = C + 273) in gas law calculations.", m: "Reach T/V ratio >= 2.20." },
-        tr: { title: "İdeal Gaz Yasası", desc: "Hacim, sıcaklık ve gaz basıncı ilişkisi.", p1: "Hacim (V)", p2: "Sıcaklık (T)",
-          sum: "Gaz tanecikleri sürekli hareket eder ve kabın çeperlerine çarparak basınç oluşturur; hacim azalırsa veya sıcaklık artarsa basınç yükselir.",
-          f: "P * V = n * R * T", tip: "Gaz problemlerinde mutlak sıcaklık (Kelvin) kullanılması esastır.", m: "T/V oranını >= 2.20 yap." }
-      },
-      { id: "ph", cat: "Chemistry", anim: false, r1: [0, 100, 75], r2: [0, 100, 20],
-        pr: [{ en: "Acidic", tr: "Asidik", v1: 85, v2: 25 }, { en: "Basic", tr: "Bazik", v1: 25, v2: 85 }],
+      {
+        id: "ph", cat: "Chemistry", anim: false, r1: [0, 100, 80], r2: [0, 100, 20],
+        pre: [{ en: "Acid", tr: "Asit", a: 85, b: 20 }, { en: "Base", tr: "Baz", a: 20, b: 85 }],
         ok: (a, b) => (a - b) >= 55,
-        en: { title: "Acids, Bases & pH", desc: "pH scale, acidity and basicity in aqueous solutions.", p1: "Acid", p2: "Base",
-          sum: "pH measures hydrogen ion activity on a logarithmic scale. At 25 C, pH < 7 is acidic, pH = 7 is neutral, and pH > 7 is basic.",
-          f: "pH = -log10[H+]  |  pH + pOH = 14 (25 C)", tip: "Each 1-unit drop in pH represents a 10-fold increase in [H+].", m: "Reach pH <= 3.5." },
-        tr: { title: "Asitler, Bazlar ve pH", desc: "Sulu çözeltilerde pH skalası, asitlik ve bazlık.", p1: "Asit", p2: "Baz",
-          sum: "pH değeri çözeltideki H+ iyonu derişimiyle ilişkilidir. 25 C'de pH < 7 asidik, pH = 7 nötr, pH > 7 baziktir.",
-          f: "pH = -log10[H+]  |  pH + pOH = 14 (25 C)", tip: "pH'ın 1 birim azalması H+ derişiminin 10 kat artması anlamına gelir.", m: "pH <= 3.5 elde et." }
+        en: { t: "Acid-Base pH", d: "pH balance from 0 to 14.", p1: "Acid", p2: "Base", s: "pH below 7 is acidic, 7 is neutral, and above 7 is basic.", f: "pH + pOH = 14", m: "Reach pH <= 3.5." },
+        tr: { t: "Asit-Baz pH", d: "0-14 arası pH dengesi.", p1: "Asit", p2: "Baz", s: "pH 7'den küçükse asidik, 7 nötr, 7'den büyükse baziktir.", f: "pH + pOH = 14", m: "pH <= 3.5 elde et." }
       },
-      { id: "decay", cat: "Chemistry", anim: false, r1: [0, 100, 50], r2: [10, 100, 50],
-        pr: [{ en: "1 Half-Life", tr: "1 Yarı Ömür", v1: 50, v2: 50 }, { en: "2 Half-Lives", tr: "2 Yarı Ömür", v1: 80, v2: 40 }],
-        ok: (a, b) => Math.abs((a / b) - 2) <= 0.15,
-        en: { title: "Radioactive Decay", desc: "Half-life and exponential decay of nuclei.", p1: "Elapsed Time", p2: "Half-Life",
-          sum: "Unstable nuclei decay spontaneously. One half-life is the time required for half of the remaining radioactive nuclei to decay.",
-          f: "N(t) = N0 * (1/2)^(t / t1/2)", tip: "After n half-lives, the remaining fraction is (1/2)^n.", m: "Set Elapsed Time / Half-Life ~ 2.0." },
-        tr: { title: "Radyoaktif Bozunma", desc: "Yarı ömür ve çekirdek bozunma eğrisi.", p1: "Geçen Süre", p2: "Yarı Ömür",
-          sum: "Kararsız atom çekirdekleri kendiliğinden ışıma yaparak bozunur; her yarı ömürde kalan çekirdeklerin yarısı bozunur.",
-          f: "N(t) = N0 * (1/2)^(t / t1/2)", tip: "n yarı ömür sonunda kalan madde miktarı başlangıcın (1/2)^n katıdır.", m: "Geçen Süre / Yarı Ömür oranını ~ 2.0 yap." }
+      {
+        id: "osm", cat: "Biology", anim: false, r1: [10, 100, 75], r2: [10, 100, 30],
+        pre: [{ en: "Swell", tr: "Şişme", a: 85, b: 25 }, { en: "Shrink", tr: "Büzülme", a: 25, b: 85 }],
+        ok: (a, b) => a >= 80 && b <= 30,
+        en: { t: "Osmosis", d: "Water flow and cell size.", p1: "Outer Water", p2: "Inner Solute", s: "Water moves toward higher solute concentration across a membrane.", f: "Water -> High Solute", m: "Set Outer Water >= 80 and Inner Solute <= 30." },
+        tr: { t: "Ozmoz", d: "Su geçişi ve hücre hacmi.", p1: "Dış Su", p2: "İç Yoğunluk", s: "Su, yarı geçirgen zardan yoğunluğu fazla olan ortama geçer.", f: "Su -> Yoğun Ortam", m: "Dış Su >= 80 ve İç Yoğunluk <= 30 yap." }
       },
-      { id: "collision", cat: "Chemistry", anim: true, r1: [15, 100, 65], r2: [20, 100, 70],
-        pr: [{ en: "Fast & Dense", tr: "Hızlı & Yoğun", v1: 90, v2: 90 }, { en: "Slow & S
+      {
+        id: "circ", cat: "Math", anim: false, r1: [0, 360, 90], r2: [40, 110, 90],
+        pre: [{ en: "90 deg", tr: "90 deg", a: 90, b: 95 }, { en: "180 deg", tr: "180 deg", a: 180, b: 95 }],
+        ok: (a) => Math.abs(a - 90) <= 3,
+        en: { t: "Unit Circle", d: "Sine and cosine on circle.", p1: "Angle (deg)", p2: "Radius", s: "Cosine is horizontal projection and sine is vertical projection.", f: "cos^2(x) + sin^2(x) = 1", m: "Set Angle to 90 deg." },
+        tr: { t: "Birim Çember", d: "Çemberde sinüs ve kosinüs.", p1: "Açı (deg)", p2: "Yarıçap", s: "Kosinüs yatay, sinüs dikey izdüşüme karşılık gelir.", f: "cos^2(x) + sin^2(x) = 1", m: "Açıyı 90 deg yap." }
+      }
+    ];
+
+    const st = { lang: "en", id: null, play: true, tick: 0 };
+    const cv = document.getElementById("cv"), ctx = cv.getContext("2d");
+    const p1 = document.getElementById("p1"), p2 = document.getElementById("p2");
+
+    function paintUI() {
+      const t = TXT[st.lang];
+      document.getElementById("title").textContent = t.title;
+      document.getElementById("subtitle").textContent = t.sub;
+      document.getElementById("homeBtn").textContent = t.cat;
+      document.getElementById("backBtn").innerHTML = "&larr; " + t.cat;
+      document.getElementById("langBtn").textContent = st.lang === "en" ? "TR" : "EN";
+      document.getElementById("pauseBtn").textContent = st.play ? t.pause : t.play;
+      document.getElementById("resetBtn").textContent = t.reset;
+      document.getElementById("hSum").textContent = t.sum;
+      document.getElementById("hForm").textContent = t.form;
+      document.getElementById("catalog").innerHTML = DATA.map(x => `<div class="sim-card" onclick="openSim('${x.id}')"><span class="tag">${x.cat}</span><h3>${x[st.lang].t}</h3><p class="sub">${x[st.lang].d}</p></div>`).join("");
+      if (st.id) openSim(st.id, true);
+    }
+
+    function goHome() {
+      st.id = null;
+      document.getElementById("catalog").classList.remove("hidden");
+      document.getElementById("detail").classList.add("hidden");
+      document.getElementById("homeBtn").classList.add("hidden");
+    }
+
+    function openSim(id, keepVals) {
+      st.id = id;
+      const item = DATA.find(x => x.id === id) || DATA[0], d = item[st.lang];
+      document.getElementById("catalog").classList.add("hidden");
+      document.getElementById("detail").classList.remove("hidden");
+      document.getElementById("homeBtn").classList.remove("hidden");
+      document.getElementById("dTag").textContent = item.cat.toUpperCase();
+      document.getElementById("dTitle").textContent = d.t;
+      document.getElementById("p1Lbl").textContent = d.p1;
+      document.getElementById("p2Lbl").textContent = d.p2;
+      p1.min = item.r1[0]; p1.max = item.r1[1]; if (!keepVals) p1.value = item.r1[2];
+      p2.min = item.r2[0]; p2.max = item.r2[1]; if (!keepVals) p2.value = item.r2[2];
+      document.getElementById("dSum").textContent = d.s;
+      document.getElementById("dForm").textContent = d.f;
+      document.getElementById("presets").innerHTML = item.pre.map((pr, i) => `<button onclick="setPre(${i})">${pr[st.lang]}</button>`).join("");
+      draw();
+    }
+
+    function setPre(i) {
+      const item = DATA.find(x => x.id === st.id);
+      if (item && item.pre[i]) { p1.value = item.pre[i].a; p2.value = item.pre[i].b; draw(); }
+    }
+
+    function draw() {
+      const item = DATA.find(x => x.id === st.id); if (!item) return;
+      const a = Number(p1.value), b = Number(p2.value), W = cv.width, H = cv.height;
+      document.getElementById("p1Val").textContent = a;
+      document.getElementById("p2Val").textContent = b;
+      ctx.fillStyle = "#050912"; ctx.fillRect(0, 0, W, H);
+      let out = "";
+
+      if (item.id === "proj") {
+        const g = 9.8, v = a * 0.85, rad = b * Math.PI / 180, gy = H - 35, sx = 70;
+        const tf = 2 * v * Math.sin(rad) / g, rng = Math.max(1, v * Math.cos(rad) * tf), mh = Math.max(1, v * v * Math.sin(rad) * Math.sin(rad) / (2 * g));
+        const sc = Math.min((W - 140) / rng, (H - 90) / (mh * 2));
+        ctx.strokeStyle = "#475569"; ctx.beginPath(); ctx.moveTo(20, gy); ctx.lineTo(W - 20, gy); ctx.stroke();
+        ctx.strokeStyle = "#22d3ee"; ctx.lineWidth = 2.5; ctx.beginPath();
+        for (let i = 0; i <= 70; i++) { const t = tf * i / 70, x = sx + v * Math.cos(rad) * t * sc, y = gy - (v * Math.sin(rad) * t - 0.5 * g * t * t) * sc; i ? ctx.lineTo(x, y) : ctx.moveTo(x, y); }
+        ctx.stroke();
+        const ct = ((st.tick % 80) / 80) * tf;
+        ctx.fillStyle = "#fbbf24"; ctx.beginPath(); ctx.arc(sx + v * Math.cos(rad) * ct * sc, gy - (v * Math.sin(rad) * ct - 0.5 * g * ct * ct) * sc, 7, 0, Math.PI * 2); ctx.fill();
+        out = "R=" + rng.toFixed(1) + "m | H=" + mh.toFixed(1) + "m";
+      } else if (item.id === "ph") {
+        const ph = Math.min(14, Math.max(0, 7 + ((b - a) / 100) * 7));
+        ctx.fillStyle = ph < 6.5 ? "#fb7185" : ph > 7.5 ? "#38bdf8" : "#34d399";
+        ctx.fillRect(100, 80, W - 200, 140);
+        ctx.fillStyle = "#fff"; ctx.fillRect(100 + (ph / 14) * (W - 200) - 3, 65, 6, 170);
+        out = "pH = " + ph.toFixed(1);
+      } else if (item.id === "osm") {
+        const r = Math.max(35, Math.min(110, 72 + ((a - b) / 100) * 40));
+        ctx.strokeStyle = "#34d399"; ctx.lineWidth = 4; ctx.beginPath(); ctx.arc(W / 2, H / 2, r, 0, Math.PI * 2); ctx.stroke();
+        out = "Radius = " + r.toFixed(0) + "px";
+      } else {
+        const cx = W / 2, cy = H / 2, rad = a * Math.PI / 180;
+        ctx.strokeStyle = "#64748b"; ctx.lineWidth = 2; ctx.beginPath(); ctx.arc(cx, cy, b, 0, Math.PI * 2); ctx.stroke();
+        ctx.strokeStyle = "#22d3ee"; ctx.lineWidth = 3; ctx.beginPath(); ctx.moveTo(cx, cy); ctx.lineTo(cx + b * Math.cos(rad), cy - b * Math.sin(rad)); ctx.stroke();
+        out = "cos=" + Math.cos(rad).toFixed(2) + " | sin=" + Math.sin(rad).toFixed(2);
+      }
+
+      document.getElementById("dOut").textContent = out;
+      const ok = Boolean(item.ok(a, b)), t = TXT[st.lang];
+      document.getElementById("mBox").className = "box" + (ok ? " done" : "");
+      document.getElementById("hMiss").textContent = ok ? t.done : t.miss;
+      document.getElementById("dMiss").textContent = item[st.lang].m;
+    }
+
+    setInterval(() => {
+      if (!st.play || !st.id) return;
+      st.tick++;
+      const item = DATA.find(x => x.id === st.id);
+      if (item && item.anim) draw();
+    }, 50);
+
+    document.getElementById("langBtn").onclick = () => { st.lang = st.lang === "en" ? "tr" : "en"; paintUI(); };
+    document.getElementById("homeBtn").onclick = goHome;
+    document.getElementById("backBtn").onclick = goHome;
+    document.getElementById("pauseBtn").onclick = () => { st.play = !st.play; paintUI(); };
+    document.getElementById("resetBtn").onclick = () => { if (st.id) openSim(st.id); };
+    p1.oninput = draw; p2.oninput = draw;
+    paintUI();
+  </script>
+</body>
+</html>
