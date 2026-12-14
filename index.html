@@ -1,270 +1,215 @@
 <!DOCTYPE html>
-<html lang="tr">
+<html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#070b16">
-<title>ATLAS LAB — Global Science Experience</title>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/0.160.0/three.min.js"></script>
+<meta name="theme-color" content="#080d18">
+<title>NEXUS SCIENCE — Explore. Experiment. Discover.</title>
+<script src="https://cdn.tailwindcss.com"></script>
 <style>
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap');
-
-:root{--bg:#070b16;--panel:#0e1627;--panel2:#131f34;--line:#24334b;--blue:#5daaff;--cyan:#36e6cf;--white:#edf4ff;--muted:#8496b2}
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap');
+:root{--bg:#080d18;--panel:#101a2b;--line:#24334b;--cyan:#55e6ff;--blue:#6688ff;--muted:#8b9bb5}
 *{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--white);font-family:Inter,Arial,sans-serif}
-button,select,input{font:inherit}
+body{margin:0;background:var(--bg);color:#edf5ff;font-family:'DM Sans',sans-serif}
+h1,h2,h3,.brand{font-family:'Space Grotesk',sans-serif}
 button{cursor:pointer}
-header{height:76px;position:sticky;top:0;z-index:50;background:#080d1bf5;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;padding:0 5%}
-.logo{font-weight:900;font-size:23px;letter-spacing:2px}
-.logo span{color:var(--cyan)}
-.logo small{display:block;font-size:9px;color:var(--muted);letter-spacing:4px;margin-top:3px}
-.nav{display:flex;gap:25px;align-items:center}
-.nav a{font-size:12px;color:#a9b8ce;text-decoration:none}
-.nav a:hover{color:var(--cyan)}
-.lang{background:#17243a;border:1px solid var(--line);color:white;border-radius:8px;padding:10px 15px}
-.hero{min-height:480px;padding:85px 8%;position:relative;overflow:hidden;background:radial-gradient(ellipse at 78% 40%,#173c65 0%,transparent 40%),linear-gradient(120deg,#0b1428,#080d19)}
-.hero:after{content:"";position:absolute;width:360px;height:360px;border:1px solid #428ed944;border-radius:50%;right:12%;top:50px;box-shadow:0 0 70px #248fff22,inset 0 0 80px #248fff22;pointer-events:none}
-.eyebrow{color:var(--cyan);font-size:11px;letter-spacing:4px;font-weight:700}
-.hero h1{font-size:clamp(40px,6.5vw,76px);line-height:1.05;max-width:850px;margin:25px 0}
-.hero h1 span{color:var(--cyan)}
-.hero p{color:#a8b8d0;line-height:1.8;max-width:620px;font-size:14px}
-.hero-actions{display:flex;gap:12px;margin-top:30px;flex-wrap:wrap}
-.btn{padding:13px 20px;border-radius:8px;border:1px solid var(--line);background:#16243a;color:white;font-weight:600;font-size:12px}
-.btn.primary{background:#168bd1;border-color:#168bd1}
-.btn:hover{filter:brightness(1.2)}
-.stats{display:flex;gap:40px;margin-top:48px;flex-wrap:wrap}
-.stat strong{display:block;font-size:27px}
-.stat span{font-size:10px;color:var(--muted);letter-spacing:1px}
-main{max-width:1500px;margin:auto;padding:50px 5%}
-.section-heading{display:flex;align-items:end;justify-content:space-between;margin-bottom:22px;gap:15px}
-.section-heading h2{font-size:22px;margin:0}
-.section-heading p{font-size:11px;color:var(--muted)}
-.subjects{display:grid;grid-template-columns:repeat(3,1fr);gap:15px;margin-bottom:45px}
-.subject{background:var(--panel);border:1px solid var(--line);padding:22px;border-radius:13px;color:white;text-align:left;transition:.2s}
-.subject:hover,.subject.active{border-color:var(--blue);background:#142944;transform:translateY(-3px)}
-.subject .icon{font-size:30px}
-.subject h3{margin:14px 0 5px;font-size:17px}
-.subject p{margin:0;color:var(--muted);font-size:11px;line-height:1.6}
-.subject .count{color:var(--cyan);font-size:10px;margin-top:15px}
-.lab-layout{display:grid;grid-template-columns:260px minmax(0,1fr);gap:18px}
-.sidebar,.laboratory{background:var(--panel);border:1px solid var(--line);border-radius:13px;overflow:hidden}
-.sidebar{padding:18px;height:fit-content}
-.sidebar h3{font-size:13px;margin:5px 0 17px}
-.search{width:100%;background:#080f1d;border:1px solid var(--line);border-radius:7px;padding:11px;color:white;font-size:12px;margin-bottom:12px;outline:none}
-.topic-list{display:flex;flex-direction:column;gap:4px;max-height:600px;overflow-y:auto}
-.topic{border:0;background:transparent;text-align:left;padding:11px;border-radius:7px;color:#9caec9;font-size:11px}
-.topic:hover,.topic.active{background:#1b3657;color:white}
-.topic.active{border-left:3px solid var(--cyan)}
-.lab-header{padding:18px 22px;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid var(--line);gap:10px}
-.lab-header h2{font-size:16px;margin:0}
-.live{font-size:10px;color:var(--cyan)}
-#scene{height:470px;background:radial-gradient(ellipse at center,#152c49,#080e1d 80%);position:relative;touch-action:none}
-#scene canvas{width:100%;height:100%;display:block}
-.scene-info{position:absolute;top:16px;left:18px;color:#9bb5d7;font-size:10px;pointer-events:none}
-.scene-help{position:absolute;bottom:14px;left:18px;right:18px;display:flex;justify-content:space-between;color:#8da4c3;font-size:9px;pointer-events:none}
-.controls{padding:17px 20px;border-top:1px solid var(--line);display:flex;align-items:center;gap:9px;flex-wrap:wrap}
-.control{border:1px solid var(--line);border-radius:7px;padding:10px 14px;background:#192b45;color:white;font-size:11px}
-.control.primary{background:#117bc0;border-color:#117bc0}
-.control:hover{filter:brightness(1.2)}
-.parameter{display:flex;align-items:center;gap:9px;margin-left:auto;color:var(--muted);font-size:10px}
-input[type=range]{accent-color:var(--cyan);width:110px}
-.description{padding:20px;border-top:1px solid var(--line)}
-.description h3{font-size:14px}
-.description p{font-size:12px;line-height:1.8;color:#9eafc9}
-.parameter-panel{padding:18px 20px;border-top:1px solid var(--line)}
-.parameter-panel h3{font-size:12px;margin:0 0 15px}
-.parameter-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
-.parameter-item{font-size:10px;color:var(--muted)}
-.parameter-item input{display:block;width:100%;margin-top:10px}
-.reading{color:var(--cyan);float:right}
-.features{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:45px}
-.feature{padding:22px;background:var(--panel);border:1px solid var(--line);border-radius:12px}
-.feature .emoji{font-size:23px}
-.feature h3{font-size:13px}
-.feature p{font-size:11px;color:var(--muted);line-height:1.7}
-footer{padding:35px 5%;border-top:1px solid var(--line);color:#70829d;font-size:10px;text-align:center}
-@media(max-width:800px){
- .nav{gap:10px}.nav a{display:none}
- .hero{padding:60px 6%;min-height:420px}
- .subjects{grid-template-columns:1fr}
- .lab-layout{grid-template-columns:1fr}
- .sidebar{order:2}.laboratory{order:1}
- .topic-list{display:grid;grid-template-columns:repeat(2,1fr);max-height:300px}
- #scene{height:350px}
- .features{grid-template-columns:1fr}
- .parameter{margin-left:0}
-}
+.app{min-height:100vh;background:radial-gradient(ellipse at 70% -20%,#1c3155 0,transparent 45%),var(--bg)}
+.topbar{height:72px;border-bottom:1px solid #ffffff12;display:flex;align-items:center;justify-content:space-between;padding:0 5%;position:sticky;top:0;background:#080d18eF;backdrop-filter:blur(18px);z-index:10}
+.brand{font-weight:800;letter-spacing:2px;font-size:21px}.brand span{color:var(--cyan)}
+.nav{display:flex;align-items:center;gap:24px;color:#a9b8ce;font-size:13px}
+.pill{border:1px solid var(--line);padding:9px 14px;border-radius:10px;background:#101a2b;color:#dceaff}
+.hero{padding:62px 5% 38px;max-width:1500px;margin:auto}
+.eyebrow{color:var(--cyan);font-size:11px;letter-spacing:3px;font-weight:800}
+.hero h1{font-size:clamp(38px,6vw,72px);line-height:1.02;max-width:850px;margin:18px 0}
+.gradient{background:linear-gradient(90deg,#fff,#61ddff,#8794ff);background-clip:text;color:transparent}
+.hero p{color:#9eacc2;max-width:620px;line-height:1.8;font-size:15px}
+.layout{display:grid;grid-template-columns:260px minmax(0,1fr);gap:22px;padding:0 5% 60px;max-width:1600px;margin:auto}
+.panel{background:linear-gradient(145deg,#111d30,#0c1422);border:1px solid var(--line);border-radius:18px}
+.sidebar{padding:18px;height:fit-content;position:sticky;top:90px}
+.side-title{font-size:10px;letter-spacing:2px;color:#778aa7;font-weight:800;margin:8px 0 14px}
+.discipline{width:100%;display:flex;align-items:center;gap:12px;padding:13px;border:1px solid transparent;background:transparent;color:#aebdd2;border-radius:11px;text-align:left;margin:5px 0}
+.discipline.active{background:#1a2d47;border-color:#36577e;color:white}
+.discipline .emoji{font-size:20px}
+.topic-list{margin-top:20px;border-top:1px solid var(--line);padding-top:16px}
+.topic{width:100%;padding:10px 11px;border:0;border-radius:8px;background:transparent;color:#91a2bb;text-align:left;font-size:12px;margin:2px 0}
+.topic:hover,.topic.active{background:#172941;color:var(--cyan)}
+.content{min-width:0}
+.toolbar{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:14px;flex-wrap:wrap}
+.search{background:#101a2b;border:1px solid var(--line);padding:11px 14px;border-radius:10px;color:white;outline:none;width:min(280px,100%)}
+.sim-layout{display:grid;grid-template-columns:minmax(0,1fr) 270px;gap:14px}
+.sim-panel{overflow:hidden}
+.sim-head{padding:20px 22px;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;gap:15px;align-items:center}
+.sim-head h2{font-size:21px;margin:0 0 5px}
+.sim-head p{font-size:12px;color:#91a2bb;margin:0}
+.live{font-size:10px;color:#6fffc0;border:1px solid #245a4b;background:#123126;padding:7px 10px;border-radius:20px;white-space:nowrap}
+#stage{height:430px;position:relative;background:radial-gradient(ellipse at center,#142947,#080f1c 70%);overflow:hidden}
+#stage canvas{display:block;width:100%;height:100%}
+.stage-label{position:absolute;bottom:14px;left:16px;font-size:10px;color:#8fa4c1;letter-spacing:1px;pointer-events:none}
+.sim-controls{padding:16px 20px;border-top:1px solid var(--line);display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.action{padding:10px 15px;border-radius:9px;background:#1b2c45;border:1px solid #344d70;color:white;font-size:12px}
+.action.primary{background:linear-gradient(100deg,#168caa,#5369dd);border:0;font-weight:700}
+.action:hover{filter:brightness(1.2)}
+.control-side{padding:18px;height:fit-content}
+.control-side h3{font-size:15px;margin:0 0 16px}
+.control-group{margin:17px 0}
+.control-group label{font-size:11px;color:#aabbd1;display:flex;justify-content:space-between;margin-bottom:9px}
+input[type=range]{width:100%;accent-color:var(--cyan)}
+.info{padding:18px;margin-top:14px}
+.info h3{margin:0 0 10px;font-size:15px}
+.info p{font-size:12px;line-height:1.8;color:#9eacc2}
+.info .tag{display:inline-block;color:var(--cyan);font-size:10px;background:#142a3b;padding:6px 9px;border-radius:7px;margin:3px 4px 0 0}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin-top:14px}
+.stat{background:#0b1423;border:1px solid var(--line);padding:12px;border-radius:10px}
+.stat small{font-size:9px;color:#8294ae;display:block}.stat strong{font-size:16px;display:block;margin-top:6px}
+.footer{border-top:1px solid #ffffff12;padding:24px 5%;color:#72839d;font-size:11px;display:flex;justify-content:space-between;gap:15px;flex-wrap:wrap}
+@media(max-width:1000px){.layout{grid-template-columns:1fr}.sidebar{position:relative;top:auto}.sim-layout{grid-template-columns:1fr}.control-side{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}.control-side h3{grid-column:1/-1}}
+@media(max-width:600px){.topbar{padding:0 4%;height:62px}.nav{gap:8px}.nav a{display:none}.hero{padding:42px 5% 28px}.layout{padding:0 4% 40px}.sidebar{padding:13px}.sim-head{padding:16px}.sim-head h2{font-size:18px}#stage{height:340px}.control-side{grid-template-columns:1fr}.stats{grid-template-columns:repeat(3,1fr)}}
 </style>
 </head>
 <body>
-<header>
- <div class="logo">ATLAS<span>LAB</span><small>GLOBAL SCIENCE EXPERIENCE</small></div>
- <nav class="nav"><a href="#disciplines" data-i="nav1">Disciplines</a><a href="#laboratory" data-i="nav2">Laboratory</a><a href="#features" data-i="nav3">About</a></nav>
- <button class="lang" onclick="toggleLanguage()">EN / TR</button>
+<div class="app">
+<header class="topbar">
+  <div class="brand">NEXUS<span>SCIENCE</span></div>
+  <nav class="nav"><a>Explore</a><a>Simulations</a><a>Discover</a><button class="pill" id="langBtn">EN / TR</button></nav>
 </header>
 
 <section class="hero">
- <div class="eyebrow" data-i="eyebrow">THE NEXT GENERATION OF SCIENCE</div>
- <h1 id="heroTitle">Discover the universe.<br><span>Understand everything.</span></h1>
- <p data-i="heroText">Enter an interactive science environment. Explore physics, chemistry and biology through three-dimensional experiments, dynamic models and scientific discoveries.</p>
- <div class="hero-actions">
-  <button class="btn primary" onclick="document.getElementById('laboratory').scrollIntoView({behavior:'smooth'})" data-i="start">ENTER LABORATORY →</button>
-  <button class="btn" onclick="selectSubject('biology')" data-i="explore">EXPLORE BIOLOGY</button>
- </div>
- <div class="stats">
-  <div class="stat"><strong>45</strong><span data-i="stat1">SCIENCE TOPICS</span></div>
-  <div class="stat"><strong>3D</strong><span data-i="stat2">INTERACTIVE MODELS</span></div>
-  <div class="stat"><strong>02</strong><span data-i="stat3">LANGUAGES</span></div>
-  <div class="stat"><strong>∞</strong><span data-i="stat4">DISCOVERIES</span></div>
- </div>
+  <div class="eyebrow" id="heroEyebrow">THE INTERACTIVE SCIENCE EXPERIENCE</div>
+  <h1 id="heroTitle">Understand the universe.<br><span class="gradient">One experiment at a time.</span></h1>
+  <p id="heroDesc">Explore physics, chemistry and biology through interactive 3D experiments. Change variables, observe results and discover the science behind everything.</p>
 </section>
 
-<main>
- <section id="disciplines">
-  <div class="section-heading"><h2 data-i="discTitle">Explore the disciplines</h2><p data-i="discSub">SELECT YOUR SCIENCE LABORATORY</p></div>
-  <div class="subjects">
-   <button class="subject active" onclick="selectSubject('physics')"><div class="icon">⚛️</div><h3 data-i="physics">Physics</h3><p data-i="physicsDesc">Motion, energy, forces, electricity and the universe.</p><div class="count">15 EXPERIMENTS</div></button>
-   <button class="subject" onclick="selectSubject('chemistry')"><div class="icon">🧪</div><h3 data-i="chemistry">Chemistry</h3><p data-i="chemDesc">Atoms, molecular structures, reactions and matter.</p><div class="count">15 EXPERIMENTS</div></button>
-   <button class="subject" onclick="selectSubject('biology')"><div class="icon">🧬</div><h3 data-i="biology">Biology</h3><p data-i="bioDesc">Cells, DNA, organs, ecosystems and life.</p><div class="count">15 EXPERIMENTS</div></button>
-  </div>
- </section>
+<main class="layout">
+  <aside class="panel sidebar">
+    <div class="side-title" id="discLabel">DISCIPLINES</div>
+    <button class="discipline active" data-d="physics"><span class="emoji">⚛️</span><span>Physics</span></button>
+    <button class="discipline" data-d="chemistry"><span class="emoji">🧪</span><span>Chemistry</span></button>
+    <button class="discipline" data-d="biology"><span class="emoji">🧬</span><span>Biology</span></button>
+    <div class="topic-list">
+      <div class="side-title" id="topicLabel">EXPLORE TOPICS</div>
+      <div id="topics"></div>
+    </div>
+  </aside>
 
- <section id="laboratory">
-  <div class="section-heading"><h2 data-i="labTitle">Interactive 3D Laboratory</h2><p data-i="labSub">REAL-TIME THREE-DIMENSIONAL ENVIRONMENT</p></div>
-  <div class="lab-layout">
-   <aside class="sidebar">
-    <h3 id="topicHeading">PHYSICS LABORATORY</h3>
-    <input class="search" id="topicSearch" placeholder="Search experiments..." oninput="filterTopics()">
-    <div class="topic-list" id="topicList"></div>
-   </aside>
-   <section class="laboratory">
-    <div class="lab-header"><h2 id="experimentTitle">Solar System</h2><span class="live">● 3D SIMULATION</span></div>
-    <div id="scene">
-     <div class="scene-info">ATLAS LAB / INTERACTIVE ENVIRONMENT</div>
-     <div class="scene-help"><span>DRAG TO ROTATE</span><span>SCROLL TO ZOOM</span><span>REAL-TIME RENDERING</span></div>
+  <section class="content">
+    <div class="toolbar">
+      <div><div class="eyebrow" id="labLabel">VIRTUAL LABORATORY</div><div style="font-size:13px;color:#a7b7cc;margin-top:5px" id="topicCount">45 interactive learning experiences</div></div>
+      <input class="search" id="search" placeholder="Search experiments...">
     </div>
-    <div class="controls">
-     <button class="control primary" id="playButton" onclick="togglePlay()">Ⅱ PAUSE</button>
-     <button class="control" onclick="resetSimulation()" data-i="reset">↻ RESET</button>
-     <button class="control" onclick="toggleWireframe()" data-i="wire">◈ WIREFRAME</button>
-     <button class="control" onclick="changeCamera()" data-i="camera">◉ CAMERA</button>
-     <div class="parameter"><span data-i="speed">SPEED</span><input type="range" id="speed" min="0" max="3" step=".1" value="1"><span id="speedValue">1.0x</span></div>
+    <div class="sim-layout">
+      <div>
+        <div class="panel sim-panel">
+          <div class="sim-head">
+            <div><h2 id="simTitle">Projectile Motion</h2><p id="simSubtitle">Explore the motion of a launched object.</p></div>
+            <div class="live">● INTERACTIVE 3D</div>
+          </div>
+          <div id="stage"><div class="stage-label">DRAG TO ROTATE · SCROLL TO ZOOM</div></div>
+          <div class="sim-controls">
+            <button class="action primary" id="playBtn">▶ Play</button>
+            <button class="action" id="resetBtn">↻ Reset</button>
+            <button class="action" id="viewBtn">◎ Reset view</button>
+            <span style="margin-left:auto;color:#8194ae;font-size:10px" id="status">READY TO EXPLORE</span>
+          </div>
+        </div>
+        <div class="panel info">
+          <h3 id="aboutTitle">About this experiment</h3>
+          <p id="description"></p>
+          <div id="tags"></div>
+          <div class="stats">
+            <div class="stat"><small id="stat1Label">VARIABLE</small><strong id="stat1">Speed</strong></div>
+            <div class="stat"><small id="stat2Label">DISCIPLINE</small><strong id="stat2">Physics</strong></div>
+            <div class="stat"><small id="stat3Label">MODE</small><strong>3D Lab</strong></div>
+          </div>
+        </div>
+      </div>
+      <aside>
+        <div class="panel control-side">
+          <h3 id="controlTitle">Experiment controls</h3>
+          <div id="sliders"></div>
+          <div style="font-size:10px;color:#7186a3;line-height:1.7;margin-top:16px" id="controlHint">Adjust the variables and observe how the experiment changes in real time.</div>
+        </div>
+        <div class="panel info">
+          <h3 id="learnTitle">Learning objective</h3>
+          <p id="learning"></p>
+        </div>
+      </aside>
     </div>
-    <div class="parameter-panel">
-     <h3 data-i="parameters">SIMULATION PARAMETERS</h3>
-     <div class="parameter-grid" id="parameters"></div>
-    </div>
-    <div class="description"><h3 data-i="about">About the experiment</h3><p id="experimentDesc">Explore the solar system in an interactive 3D environment.</p></div>
-   </section>
-  </div>
- </section>
-
- <section id="features" class="features">
-  <div class="feature"><div class="emoji">🌐</div><h3 data-i="f1">Global Science Education</h3><p data-i="f1p">An accessible science learning environment designed for curious minds around the world.</p></div>
-  <div class="feature"><div class="emoji">🔬</div><h3 data-i="f2">Interactive Experiments</h3><p data-i="f2p">Explore scientific concepts with dynamic three-dimensional models and adjustable parameters.</p></div>
-  <div class="feature"><div class="emoji">🎓</div><h3 data-i="f3">Learning Through Discovery</h3><p data-i="f3p">Understand complex scientific concepts through exploration and experimentation.</p></div>
- </section>
+  </section>
 </main>
-<footer>ATLAS LAB © 2026 · GLOBAL INTERACTIVE SCIENCE PLATFORM</footer>
+<footer class="footer"><span>© 2026 NEXUS SCIENCE</span><span>Explore. Experiment. Discover.</span><span>Built for curious minds everywhere.</span></footer>
+</div>
 
-<script>
-const database={
+<script type="module">
+import * as THREE from 'https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js';
+import {OrbitControls} from 'https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/controls/OrbitControls.js';
+
+const topics={
 physics:[
-["Solar System","Güneş Sistemi","Explore the planets, orbital motion and the structure of our solar system.","Gezegenleri, yörünge hareketlerini ve Güneş sistemimizin yapısını keşfet."],
-["Gravity","Yerçekimi","Observe gravitational attraction and the motion of objects.","Kütleler arasındaki çekim kuvvetini ve cisimlerin hareketini incele."],
-["Pendulum","Sarkaç","Investigate oscillation, amplitude and periodic motion.","Salınımı, genliği ve periyodik hareketi incele."],
-["Electric Field","Elektrik Alanı","Explore the electric field around charged particles.","Yüklü parçacıkların çevresindeki elektrik alanını keşfet."],
-["Magnetic Field","Manyetik Alan","Visualize magnetic field patterns.","Manyetik alan çizgilerini görselleştir."],
-["Wave Motion","Dalga Hareketi","Investigate wave propagation and frequency.","Dalga yayılımını ve frekansı incele."],
-["Sound Waves","Ses Dalgaları","Explore sound frequency and wave motion.","Ses frekansını ve dalga hareketini keşfet."],
-["Optics","Optik","Explore light rays and reflection.","Işık ışınlarını ve yansımayı keşfet."],
-["Refraction","Kırılma","Investigate the bending of light.","Işığın kırılmasını incele."],
-["Kinetic Energy","Kinetik Enerji","Explore energy associated with motion.","Hareketle ilişkili enerjiyi keşfet."],
-["Potential Energy","Potansiyel Enerji","Explore stored gravitational energy.","Depolanmış çekim potansiyel enerjisini keşfet."],
-["Newton's Laws","Newton Yasaları","Investigate force, mass and acceleration.","Kuvvet, kütle ve ivmeyi incele."],
-["Fluid Pressure","Sıvı Basıncı","Investigate pressure at different depths.","Farklı derinliklerde basıncı incele."],
-["Density","Yoğunluk","Compare the density of different materials.","Farklı maddelerin yoğunluklarını karşılaştır."],
-["Simple Machines","Basit Makineler","Explore levers, pulleys and mechanical advantage.","Kaldıraçları, makaraları ve kuvvet kazancını keşfet."]
+['Projectile Motion','Explore the trajectory of a launched object.','Observe how launch speed and angle determine the path of a projectile.','Speed','Launch angle', 'Gravity','Motion,Trajectory'],
+['Gravity','Explore gravitational attraction between objects.','Change mass and distance to investigate gravitational interaction.','Mass','Distance','Gravity','Force,Orbits'],
+['Solar System','Explore planetary motion in a 3D solar system.','Observe orbital motion and compare the paths of planets.','Orbital speed','Scale','Gravity','Space,Planets'],
+['Pendulum','Investigate periodic motion.','Change pendulum length and observe how its motion changes.','Length','Amplitude','Gravity','Oscillation,Period'],
+['Wave Motion','Explore travelling waves.','Adjust frequency and amplitude to observe wave behaviour.','Frequency','Amplitude','Speed','Waves,Energy'],
+['Magnetism','Explore magnetic field patterns.','Visualize the field around a magnet and investigate its structure.','Strength','Field density','Polarity','Fields,Magnetic force'],
+['Electric Circuit','Build a simple electrical circuit.','Change voltage and resistance and observe current in a circuit.','Voltage','Resistance','Current','Electricity,Ohm law'],
+['Refraction','Explore how light bends between materials.','Change the angle of incidence and observe the refracted ray.','Incident angle','Refractive index','Light','Optics,Light'],
+['Reflection','Investigate reflection of light.','Change the incoming ray and observe the reflected direction.','Incident angle','Mirror angle','Light','Optics,Mirrors'],
+['Sound Waves','Explore sound wave propagation.','Adjust frequency and amplitude to investigate sound waves.','Frequency','Amplitude','Medium','Acoustics,Sound'],
+['Buoyancy','Investigate floating and sinking.','Change object density and fluid density to observe buoyancy.','Object density','Fluid density','Gravity','Fluids,Density'],
+['Friction','Explore friction on different surfaces.','Adjust surface friction and applied force to observe motion.','Applied force','Friction','Mass','Forces,Motion'],
+['Newton Laws','Investigate force and acceleration.','Change mass and applied force to explore Newton’s second law.','Force','Mass','Acceleration','Mechanics,Force'],
+['Circular Motion','Explore motion along a circular path.','Change speed and radius to investigate centripetal acceleration.','Speed','Radius','Mass','Rotation,Force'],
+['Energy Transfer','Explore energy transformations.','Observe how potential and kinetic energy change during motion.','Height','Speed','Mass','Energy,Conservation']
 ],
 chemistry:[
-["Atomic Structure","Atomun Yapısı","Explore the nucleus and electron arrangement.","Çekirdeği ve elektronların dizilimini keşfet."],
-["Molecular Structure","Molekül Yapısı","Build and explore three-dimensional molecules.","Üç boyutlu molekülleri oluştur ve keşfet."],
-["Chemical Bonds","Kimyasal Bağlar","Explore ionic and covalent bonding.","İyonik ve kovalent bağları keşfet."],
-["Water Molecule","Su Molekülü","Explore the geometry of the H2O molecule.","H2O molekülünün geometrisini keşfet."],
-["Periodic Table","Periyodik Tablo","Discover the organization of chemical elements.","Kimyasal elementlerin düzenini keşfet."],
-["Acids and Bases","Asitler ve Bazlar","Explore pH and acid-base properties.","pH ve asit-baz özelliklerini incele."],
-["Chemical Reactions","Kimyasal Tepkimeler","Explore reactants, products and conservation of mass.","Girenleri, ürünleri ve kütlenin korunmasını keşfet."],
-["States of Matter","Maddenin Halleri","Explore solid, liquid and gas structures.","Katı, sıvı ve gaz yapılarını keşfet."],
-["Gas Laws","Gaz Yasaları","Investigate pressure, volume and temperature.","Basınç, hacim ve sıcaklık ilişkisini incele."],
-["Solutions","Çözeltiler","Explore solutions and concentration.","Çözeltileri ve derişimi keşfet."],
-["Reaction Energy","Tepkime Enerjisi","Explore energy changes in reactions.","Tepkimelerde enerji değişimini incele."],
-["Combustion","Yanma","Understand combustion as a chemical reaction.","Yanmayı kimyasal tepkime olarak anla."],
-["Electrochemistry","Elektrokimya","Explore electrochemical processes.","Elektrokimyasal süreçleri keşfet."],
-["Organic Chemistry","Organik Kimya","Explore carbon-based molecular structures.","Karbon temelli molekül yapılarını keşfet."],
-["Crystal Structures","Kristal Yapılar","Explore repeating atomic arrangements.","Tekrarlayan atomik dizilimleri keşfet."]
+['Atomic Structure','Explore the structure of an atom.','Investigate the relationship between protons, neutrons and electrons.','Protons','Neutrons','Electrons','Atom,Particles'],
+['Molecular Geometry','Explore three-dimensional molecular shapes.','Observe how atoms form different molecular structures.','Bond angle','Bond length','Scale','Molecules,Bonds'],
+['Water Molecule','Explore the structure of H₂O.','Investigate the bent geometry and polarity of a water molecule.','Bond angle','Bond length','Scale','Water,Polarity'],
+['Chemical Bonding','Explore ionic and covalent bonding.','Compare how atoms interact through different types of chemical bonds.','Bond strength','Distance','Charge','Atoms,Bonds'],
+['States of Matter','Explore solids, liquids and gases.','Change temperature and observe particle movement and arrangement.','Temperature','Particle speed','Density','Matter,Temperature'],
+['Diffusion','Observe particles spreading through a space.','Investigate how temperature affects the speed of diffusion.','Temperature','Concentration','Speed','Particles,Mixtures'],
+['Acid and Base','Explore the pH scale.','Investigate how acidity and alkalinity relate to pH.','pH value','Concentration','Indicator','pH,Chemistry'],
+['Reaction Energy','Explore energy changes during a reaction.','Observe the energy difference between reactants and products.','Activation energy','Reaction progress','Energy','Reactions,Energy'],
+['Reaction Rate','Investigate factors affecting reaction speed.','Change temperature and concentration to explore reaction rates.','Temperature','Concentration','Catalyst','Kinetics,Reactions'],
+['Periodic Table','Explore chemical elements.','Discover atomic structure and trends across the periodic table.','Atomic number','Electron shells','Scale','Elements,Atoms'],
+['Crystal Structure','Explore repeating atomic arrangements.','Investigate the ordered structure of a crystal lattice.','Spacing','Layers','Scale','Crystals,Solids'],
+['Gas Laws','Explore gas particle behaviour.','Change pressure and temperature to investigate gas behaviour.','Temperature','Pressure','Volume','Gases,Pressure'],
+['Electrochemistry','Explore electrochemical processes.','Observe charge transfer and the operation of an electrochemical cell.','Voltage','Electrode distance','Ion speed','Electrons,Cells'],
+['Solutions','Explore dissolving and concentration.','Change solute amount and observe how a solution changes.','Concentration','Temperature','Particle count','Solutions,Mixtures'],
+['Isomerism','Explore molecular isomers.','Compare different arrangements of atoms with the same formula.','Rotation','Bond length','Scale','Organic chemistry,Structure']
 ],
 biology:[
-["Animal Cell","Hayvan Hücresi","Explore the organelles of an animal cell.","Hayvan hücresinin organellerini keşfet."],
-["Plant Cell","Bitki Hücresi","Explore the structures of a plant cell.","Bitki hücresinin yapılarını keşfet."],
-["DNA Structure","DNA Yapısı","Explore the double helix and nucleotide pairs.","Çift sarmal yapıyı ve nükleotit çiftlerini keşfet."],
-["Human Heart","İnsan Kalbi","Explore the structure of the heart.","Kalbin yapısını keşfet."],
-["Human Brain","İnsan Beyni","Explore major regions of the brain.","Beynin temel bölgelerini keşfet."],
-["Respiratory System","Solunum Sistemi","Explore the lungs and gas exchange.","Akciğerleri ve gaz alışverişini keşfet."],
-["Digestive System","Sindirim Sistemi","Explore the organs involved in digestion.","Sindirimde görevli organları keşfet."],
-["Photosynthesis","Fotosentez","Explore how plants convert light energy.","Bitkilerin ışık enerjisini nasıl dönüştürdüğünü keşfet."],
-["Mitosis","Mitoz","Explore the stages of cell division.","Hücre bölünmesinin evrelerini keşfet."],
-["Meiosis","Mayoz","Explore reproductive cell division.","Üreme hücrelerinin bölünmesini keşfet."],
-["Neurons","Nöronlar","Explore nerve cells and signal transmission.","Sinir hücrelerini ve sinyal iletimini keşfet."],
-["Bacteria","Bakteriler","Explore bacterial cell structures.","Bakteri hücrelerinin yapılarını keşfet."],
-["Viruses","Virüsler","Explore the basic structure of viruses.","Virüslerin temel yapılarını keşfet."],
-["Ecosystems","Ekosistemler","Explore food webs and ecological relationships.","Besin ağlarını ve ekolojik ilişkileri keşfet."],
-["Evolution","Evrim","Explore biological diversity and adaptation.","Biyolojik çeşitliliği ve adaptasyonu keşfet."]
+['Animal Cell','Explore a three-dimensional animal cell.','Discover the major structures inside a eukaryotic cell.','Cell size','Organelle scale','Rotation','Cells,Organelles'],
+['Plant Cell','Explore the structures of a plant cell.','Investigate the cell wall, chloroplasts and central vacuole.','Cell size','Chloroplast count','Rotation','Plants,Cells'],
+['DNA Structure','Explore the double helix.','Investigate the structure of DNA and its paired bases.','Helix twist','Base pairs','Scale','Genetics,DNA'],
+['Heart','Explore the human heart.','Observe a simplified model of the heart and its chambers.','Heart rate','Flow speed','Scale','Circulation,Organs'],
+['Neuron','Explore a nerve cell.','Discover the main parts of a neuron and how signals travel.','Signal speed','Branch count','Scale','Nervous system,Cells'],
+['Photosynthesis','Explore the process of photosynthesis.','Investigate how light and carbon dioxide affect the process.','Light intensity','CO₂ level','Temperature','Plants,Energy'],
+['Respiration','Explore cellular respiration.','Investigate how cells release energy from glucose.','Oxygen level','Glucose','Rate','Cells,Energy'],
+['Mitosis','Explore the stages of cell division.','Observe a simplified sequence of mitosis.','Stage','Cell size','Chromosomes','Division,Genetics'],
+['Meiosis','Explore the formation of gametes.','Discover how chromosome number changes during meiosis.','Stage','Chromosomes','Scale','Genetics,Division'],
+['Blood Cells','Explore the components of blood.','Compare red blood cells, white blood cells and platelets.','Cell count','Scale','Flow speed','Blood,Transport'],
+['Human Lungs','Explore the respiratory system.','Observe a simplified model of lung expansion and contraction.','Breathing rate','Air volume','Scale','Respiration,Organs'],
+['Digestive System','Explore the human digestive system.','Follow the path of food through the digestive tract.','Movement speed','Scale','Rotation','Digestion,Organs'],
+['Ecosystem','Explore interactions in an ecosystem.','Investigate relationships between organisms and their environment.','Population','Energy flow','Scale','Ecology,Environment'],
+['Bacterial Cell','Explore a prokaryotic cell.','Discover the main structures of a bacterial cell.','Cell size','Flagellum speed','Rotation','Microbiology,Cells'],
+['Protein Synthesis','Explore how proteins are made.','Observe a simplified model of transcription and translation.','Process speed','Amino acids','Scale','Genetics,Proteins']
 ]};
 
-const translations={
-tr:{
-nav1:"Bilim Dalları",nav2:"Laboratuvar",nav3:"Hakkında",
-eyebrow:"BİLİM EĞİTİMİNDE YENİ NESİL",
-hero:"Evreni keşfet.<br><span>Her şeyi anla.</span>",
-heroText:"Etkileşimli bir bilim ortamına gir. Fizik, kimya ve biyolojiyi üç boyutlu deneyler, dinamik modeller ve bilimsel keşiflerle deneyimle.",
-start:"LABORATUVARA GİR →",explore:"BİYOLOJİYİ KEŞFET",
-stat1:"BİLİM KONUSU",stat2:"ETKİLEŞİMLİ MODEL",stat3:"DİL",stat4:"KEŞİF",
-discTitle:"Bilim dallarını keşfet",discSub:"BİLİM LABORATUVARINI SEÇ",
-physics:"Fizik",chemistry:"Kimya",biology:"Biyoloji",
-physicsDesc:"Hareket, enerji, kuvvet, elektrik ve evren.",
-chemDesc:"Atomlar, moleküler yapılar, tepkimeler ve madde.",
-bioDesc:"Hücreler, DNA, organlar, ekosistemler ve yaşam.",
-labTitle:"Etkileşimli 3D Laboratuvar",labSub:"GERÇEK ZAMANLI ÜÇ BOYUTLU ORTAM",
-reset:"↻ SIFIRLA",wire:"◈ TEL KAFES",camera:"◉ KAMERA",speed:"HIZ",
-parameters:"SİMÜLASYON PARAMETRELERİ",about:"Deney hakkında",
-f1:"Küresel Bilim Eğitimi",f1p:"Dünyanın dört bir yanındaki meraklı zihinler için erişilebilir bilim öğrenme ortamı.",
-f2:"Etkileşimli Deneyler",f2p:"Dinamik üç boyutlu modeller ve değiştirilebilir parametrelerle bilimsel kavramları keşfet.",
-f3:"Keşfederek Öğrenme",f3p:"Karmaşık bilimsel kavramları keşif ve deney yoluyla anla.",
-search:"Deney ara...",pause:"Ⅱ DURAKLAT",play:"▶ BAŞLAT"
-},
-en:{
-nav1:"Disciplines",nav2:"Laboratory",nav3:"About",
-eyebrow:"THE NEXT GENERATION OF SCIENCE",
-hero:"Discover the universe.<br><span>Understand everything.</span>",
-heroText:"Enter an interactive science environment. Explore physics, chemistry and biology through three-dimensional experiments, dynamic models and scientific discoveries.",
-start:"ENTER LABORATORY →",explore:"EXPLORE BIOLOGY",
-stat1:"SCIENCE TOPICS",stat2:"INTERACTIVE MODELS",stat3:"LANGUAGES",stat4:"DISCOVERIES",
-discTitle:"Explore the disciplines",discSub:"SELECT YOUR SCIENCE LABORATORY",
-physics:"Physics",chemistry:"Chemistry",biology:"Biology",
-physicsDesc:"Motion, energy, forces, electricity and the universe.",
-chemDesc:"Atoms, molecular structures, reactions and matter.",
-bioDesc:"Cells, DNA, organs, ecosystems and life.",
-labTitle:"Interactive 3D Laboratory",labSub:"REAL-TIME THREE-DIMENSIONAL ENVIRONMENT",
-reset:"↻ RESET",wire:"◈ WIREFRAME",camera:"◉ CAMERA",speed:"SPEED",
-parameters:"SIMULATION PARAMETERS",about:"About the experiment",
-f1:"Global Science Education",f1p:"An accessible science learning environment designed for curious minds around the world.",
-f2:"Interactive Experiments",f2p:"Explore scientific concepts with dynamic three-dimensional models and adjustable parameters.",
-f3:"Learning Through Discovery",f3p:"Understand complex scientific concepts through exploration and experimentation.",
-search:"Search experiments...",pause:"Ⅱ PAUSE",play:"▶ PLAY"
-}};
+const tr={
+'Projectile Motion':'Atış Hareketi','Gravity':'Yerçekimi','Solar System':'Güneş Sistemi','Pendulum':'Sarkaç','Wave Motion':'Dalga Hareketi','Magnetism':'Manyetizma','Electric Circuit':'Elektrik Devresi','Refraction':'Kırılma','Reflection':'Yansıma','Sound Waves':'Ses Dalgaları','Buoyancy':'Kaldırma Kuvveti','Friction':'Sürtünme','Newton Laws':'Newton Yasaları','Circular Motion':'Dairesel Hareket','Energy Transfer':'Enerji Dönüşümü',
+'Atomic Structure':'Atomun Yapısı','Molecular Geometry':'Molekül Geometrisi','Water Molecule':'Su Molekülü','Chemical Bonding':'Kimyasal Bağlar','States of Matter':'Maddenin Halleri','Diffusion':'Difüzyon','Acid and Base':'Asit ve Baz','Reaction Energy':'Tepkime Enerjisi','Reaction Rate':'Tepkime Hızı','Periodic Table':'Periyodik Tablo','Crystal Structure':'Kristal Yapı','Gas Laws':'Gaz Yasaları','Electrochemistry':'Elektrokimya','Solutions':'Çözeltiler','Isomerism':'İzomerlik',
+'Animal Cell':'Hayvan Hücresi','Plant Cell':'Bitki Hücresi','DNA Structure':'DNA Yapısı','Heart':'Kalp','Neuron':'Nöron','Photosynthesis':'Fotosentez','Respiration':'Hücresel Solunum','Mitosis':'Mitoz','Meiosis':'Mayoz','Blood Cells':'Kan Hücreleri','Human Lungs':'İnsan Akciğerleri','Digestive System':'Sindirim Sistemi','Ecosystem':'Ekosistem','Bacterial Cell':'Bakteri Hücresi','Protein Synthesis':'Protein Sentezi'
+};
 
-let language="en",subject="physics",selected=0,playing=true,wire=false,speed=1,scene,camera,renderer,world,clock,dragging=false,lastX=0,lastY=0,rotX=-.2,rotY=0,zoom=1,cameraMode=0,params={};
-let animated=[];
-
-function t(key){return translations[language][key]||key}
-function t
+let lang='en',discipline='physics',selected=0,playing=true,elapsed=0,scene,camera,renderer,controls,clock,root,objects=[],animationId,params=[5,5,5];
+const stage=document.getElementById('stage');
+const $=id=>document.getElementById(id);
+const colors=[0x55e6ff,0x6688ff,0xffbb65,0x71edbb,0xff729c,0xb58bff];
+const mat=(color,metalness=.3,roughness=.35)=>new THREE.MeshStandardMaterial({color,metalness,roughness});
+function sphere(r,c,x=0,y=0,z=0){const o=new THREE.Mesh(new THREE.SphereGeometry(r,32,24),mat(c));o.position.set(x,y,z);root.add(o);objects.push(o);return o}
+function line(points,color=0x55e6ff,opacity=1){const g=new THREE.BufferGeometry().setFromPoints(points.map(p=>new THREE.Vector3(...p)));const m=new THREE.Line(g,new THREE.LineBasicMaterial({color,transparent:true,opacity}));root.add(m);objects.push(m);return m}
+function ring(r,t,c,x=0,y=0,z=0){const o=new THREE.Mesh(new THREE.TorusGeometry(r,t,12,90),mat(c));o.position.set(x,y,z);root.add(o);objects.push(o);return o}
+function cylinder(r1,r2,h,c,x,y,z){const o=new THREE.Mesh(new THREE.CylinderGeometry(r1,r2,h,24),mat(c));o.position.set(x,y,z);root.add(o);objects.push(o);return o}
+function box(w,h,d,c,x,y,z){const o=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),mat(c));o.position.set(x,y,z);root.add(o);objects.push(o);return o}
+function textSprite(txt){const c
